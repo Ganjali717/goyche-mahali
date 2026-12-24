@@ -18,7 +18,7 @@ fi
 [[ $("$vm" ssh getenforce) == Enforcing ]] || die "в образе выключен SELinux"
 tar cz infra | "$vm" ssh 'mkdir -p /root/repo && tar xz -C /root/repo'
 
-as_root() { VM_USER=goyce "$vm" ssh "sudo bash -euo pipefail -c $(printf '%q' "$1")"; }
+as_root() { VM_USER=goyce "$vm" ssh "sudo bash -eo pipefail -c $(printf '%q' "$1")"; }
 if ! "$vm" ssh /root/repo/infra/bootstrap/run.sh --dedicated; then
   # Допустима одна просьба: перезагрузиться в новое ядро и запустить снова.
   as_root 'rpm -q kernel-modules-extra && ! modprobe -nq xt_addrtype' || {

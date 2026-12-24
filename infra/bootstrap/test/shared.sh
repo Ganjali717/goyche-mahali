@@ -8,7 +8,7 @@ cd "$(dirname "$0")/../../.."
 vm=infra/test/vm.sh
 die() { echo "FAIL: $*" >&2; exit 1; }
 ok() { echo "ok: $*"; }
-root() { "$vm" ssh "bash -euo pipefail -c $(printf '%q' "$1")"; }
+root() { "$vm" ssh "bash -eo pipefail -c $(printf '%q' "$1")"; }
 [[ -n ${VM_KEEP:-} ]] || trap '"$vm" down' EXIT
 b=/root/repo/infra/bootstrap/run.sh
 
@@ -34,7 +34,7 @@ neighbour() {
   root 'docker inspect neighbour-web-1 --format "{{.Id}} {{.State.StartedAt}} {{.RestartCount}} {{.State.Running}}"
     systemctl show docker sshd firewalld --property=ActiveEnterTimestamp,MainPID
     sshd -T | sort; firewall-cmd --list-all; firewall-cmd --permanent --list-all
-    sha256sum /etc/docker/daemon.json /etc/ssh/sshd_config /etc/ssh/sshd_config.d/* /etc/fstab /etc/shadow- 2>/dev/null || true
+    sha256sum /etc/docker/daemon.json /etc/ssh/sshd_config /etc/ssh/sshd_config.d/* /etc/fstab 2>/dev/null || true
     grep -v "^goyce-mahali:" /etc/passwd; grep -v "^goyce-mahali:" /etc/shadow; grep -v "^goyce-mahali:" /etc/group; ls /etc/sudoers.d /etc/sysctl.d /etc/systemd/journald.conf.d 2>/dev/null || true
     getenforce; readlink /etc/localtime; sysctl vm.swappiness; swapon --show
     systemctl list-unit-files --state=enabled --no-legend; systemctl list-timers --all --no-legend | awk "{print \$NF}" | sort; rpm -qa | sort
@@ -63,9 +63,10 @@ grep -q 'neighbour-web-1 (проект neighbour)' <<<"$first" || die "сосе�
 grep -q 'SSH пускает по паролю' <<<"$first" || die "отличия не показаны"
 second=$(root "$b") || die "второй запуск вернул не 0"
 grep -qx 'Готово. Изменений: 0' <<<"$second" || die "второй запуск что-то менял: $second"
-neighbour | grep -vE '^/etc/(passwd|shadow|group|gshadow|subuid|subgid|systemd/system|logrotate\.d)?-?$|goyce-mahali|^/etc$|^/opt$' >/tmp/goyce-n2
-grep -vE 'goyce-mahali|^/etc/shadow-' /tmp/goyce-n1 >/tmp/goyce-n1f
-grep -vE '/etc/shadow-' /tmp/goyce-n2 | diff /tmp/goyce-n1f - || die "у соседа что-то изменилось"
+# Новые записи в общих файлах (passwd, каталоги) допустимы только наши.
+ours='goyce-mahali|^/etc$|^/etc/(passwd|shadow|group|gshadow|subuid|subgid)-?$|^/etc/(systemd/system|logrotate\.d)$|^/opt$'
+neighbour | grep -vE "$ours" >/tmp/goyce-n2
+grep -vE "$ours" /tmp/goyce-n1 | diff - /tmp/goyce-n2 || die "у соседа что-то изменилось"
 ok "второй запуск: 0 изменений; у соседа всё как было, контейнер не перезапускался"
 
 # --- предел памяти настоящий

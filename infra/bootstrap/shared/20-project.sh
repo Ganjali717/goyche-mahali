@@ -39,11 +39,8 @@ MemorySwapMax=512M
 CPUWeight=80
 IOWeight=80
 CONF
+# Запускать slice не нужно: systemd поднимет его вместе с первым контейнером.
 if ((FILE_CHANGED)); then systemctl daemon-reload; fi
-if ! systemctl is-active --quiet "$SLICE"; then
-  systemctl start "$SLICE"
-  changed "$SLICE"
-fi
 
 if [[ -d /etc/logrotate.d ]]; then
   put_file /etc/logrotate.d/goyce-mahali 644 <<'CONF'
