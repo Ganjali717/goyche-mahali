@@ -53,9 +53,11 @@ export async function buckets(api, c, n) {
     ];
     if (kind === "quarantine")
       rules.push({
-        id: `${PREFIX}expire`,
+        // Только части загрузок. В submission/ лежат присланные читателями файлы, часто
+        // единственные: заявка может ждать разбора сколько угодно.
+        id: `${PREFIX}expire-upload`,
         enabled: true,
-        conditions: { prefix: "" },
+        conditions: { prefix: "upload/" },
         deleteObjectsTransition: { condition: { type: "Age", maxAge: 30 * DAY } },
       });
     const current = fresh ? [] : ((await api.getOrNull(`${base}/${name}/lifecycle`))?.rules ?? []);

@@ -71,6 +71,17 @@ test("CMS закрыта дважды: приложением Access и пров
   for (const p of ["/", "/cmsx", "/kend/cms", "/api/v1/villages", "/api/cmsx"]) assert.doesNotMatch(p, re);
 });
 
+test("сами удаляются только части загрузок, файлы людей никогда", async () => {
+  const fake = new Fake();
+  await run(fake);
+  const n = `${PREFIX}staging-`;
+  const doomed = (bucket, key) =>
+    fake.db.buckets[n + bucket].lifecycle.rules.some((r) => r.enabled && r.deleteObjectsTransition && key.startsWith(r.conditions.prefix ?? ""));
+  assert.ok(doomed("quarantine", "upload/6f1c/00001"));
+  for (const key of ["submission/12/foto.jpg", "submission", "s", "другое"]) assert.ok(!doomed("quarantine", key), key);
+  for (const b of ["public", "protected", "masters"]) for (const key of ["upload/x", "2026/a.jpg"]) assert.ok(!doomed(b, key), `${b}/${key}`);
+});
+
 test("отклонения исправляются, чужие правила в наборе остаются", async () => {
   const fake = new Fake();
   fake.db.rulesets.http_request_firewall_custom = { id: "rs-old", phase: "http_request_firewall_custom", rules: [{ id: "x", ref: "someone", action: "log", expression: "true" }] };
