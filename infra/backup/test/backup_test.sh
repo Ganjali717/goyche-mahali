@@ -30,16 +30,18 @@ psql() { docker exec -i $p-pg psql -U goyce -d goyce -Atq -v ON_ERROR_STOP=1; }
 s3() { docker exec -i $p-s3 "$@"; }
 
 tool() { docker run --rm --entrypoint "$1" goyce-backup:dev "${@:2}"; }
-owner=$(tool age-keygen 2>/dev/null)
-server=$(tool age-keygen 2>/dev/null)
+owner=$(tool age-keygen -pq=false 2>/dev/null)
+server=$(tool age-keygen -pq=false 2>/dev/null)
 owner_id=$(grep SECRET <<<"$owner")
 server_id=$(grep SECRET <<<"$server")
 recipient=$(sed -n 's/^# public key: //p' <<<"$owner")
+# Второй ключ владельца: обычный SSH, с комментарием, как в ~/.ssh/id_ed25519.pub
+ssh-keygen -q -t ed25519 -N '' -C 'owner laptop' -f "$tmp/ssh"
 cat >"$tmp/env" <<EOF
 DATABASE_URL=$db
 BACKUP_BUCKET=m-backups
 BACKUP_IDENTITY=$server_id
-BACKUP_RECIPIENTS=$recipient
+BACKUP_RECIPIENTS=$recipient;$(<"$tmp/ssh.pub")
 R2_BUCKET_MASTERS=m-masters
 R2_BUCKET_PROTECTED=m-protected
 R2_BUCKET_QUARANTINE=m-quarantine
@@ -90,6 +92,9 @@ ok "снят во время записи, зашифрован, скачан о
 # --- ключи
 names=$(docker run --rm -i --entrypoint sh -e K="$owner_id" goyce-backup:dev -c 'echo "$K" >/tmp/k; cat >/tmp/f; age -d -i /tmp/k /tmp/f | tar -t' <"$tmp/b.age")
 [[ $names == *db.dump* ]] || die "ключ владельца не открывает бэкап"
+chmod 755 "$tmp"
+docker run --rm -v "$tmp:/k:ro,z" --user 0 --entrypoint sh goyce-backup:dev -c 'age -d -i /k/ssh /k/b.age | tar -t' >"$tmp/names" || die "SSH-ключ владельца не открывает бэкап"
+grep -q db.dump "$tmp/names" || die "SSH-ключ: в архиве нет дампа"
 echo 'TOTP_KEY=проверка-секретов-длиннее-чем-ничего' | backup secrets 2>/dev/null
 s3 sh -c 'cat /data/m-backups/secrets/*' >"$tmp/s.age"
 opens() { docker run --rm -i --entrypoint sh -e K="$1" goyce-backup:dev -c 'echo "$K" >/tmp/k; cat >/tmp/f; age -d -i /tmp/k /tmp/f' <"$tmp/s.age" 2>/dev/null; }
@@ -104,7 +109,7 @@ EXTRA=(-e "BACKUP_RECIPIENTS=age1испорчен")
 fails 'проверьте ключ владельца' backup run
 EXTRA=(-e "BACKUP_IDENTITY=$owner_id")
 backup verify 2>/dev/null || die "ключом владельца тоже должно проверяться"
-EXTRA=(-e "BACKUP_IDENTITY=$(tool age-keygen 2>/dev/null | grep SECRET)")
+EXTRA=(-e "BACKUP_IDENTITY=$(tool age-keygen -pq=false 2>/dev/null | grep SECRET)")
 fails 'не расшифровывается' backup verify
 EXTRA=()
 s3 sh -c "cd /data/m-backups/db/daily && head -c 20000 $file >z && cp z 9999-short.tar.age && rm z"
