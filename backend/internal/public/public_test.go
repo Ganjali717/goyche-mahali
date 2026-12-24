@@ -125,6 +125,41 @@ func TestLivingPeopleNeedConsent(t *testing.T) {
 	if slices.ContainsFunc(tree.Nodes, func(n public.TreeNode) bool { return n.Slug == "azer-kerimov" }) || tree.Hidden != 1 {
 		t.Errorf("живой человек в дереве, скрыто %d", tree.Hidden)
 	}
+	// источник не должен выдать то, что скрыто
+	exec(t, s, `INSERT INTO citation (source_id, entity_type, entity_id, field, page, claim)
+		SELECT (SELECT min(id) FROM source), 'person', p.id, f, 's. 5', 'təvəllüdü 1950' FROM person p, unnest(ARRAY['', 'born_year', 'family_id']) f WHERE p.slug = 'azer-kerimov'`)
+	for _, src := range must[public.Person](t)(s.Person(ctx, "az", "azer-kerimov")).Sources {
+		if src.Claim != "" || src.Page != "" || src.Field != "" {
+			t.Errorf("источник выдаёт скрытое: %+v", src)
+		}
+	}
+	// род назван по живому основателю: без согласия его нет нигде
+	const slug = "qelender-canbaxisov-nesli"
+	seen := func() (out []string) {
+		for _, f := range must[[]public.FamilyRef](t)(s.Families(ctx, "az")) {
+			out = append(out, "/nesil/"+f.Slug)
+		}
+		for _, f := range must[public.Village](t)(s.Village(ctx, "az", "daskend")).Families {
+			out = append(out, "/nesil/"+f.Slug)
+		}
+		for _, h := range must[[]public.Hit](t)(s.Search(ctx, "az", "Canbaxışov nəsli")) {
+			out = append(out, h.Path)
+		}
+		for _, e := range must[[]public.SitemapEntry](t)(s.Sitemap(ctx)) {
+			out = append(out, e.Path)
+		}
+		if _, err := s.Family(ctx, "az", slug); err == nil {
+			out = append(out, "/nesil/"+slug)
+		}
+		return out
+	}
+	if slices.Contains(seen(), "/nesil/"+slug) {
+		t.Error("род живого человека виден без согласия")
+	}
+	exec(t, s, "UPDATE person SET consent_by = 'özü', consent_on = '2026-12-01' WHERE slug = 'qelender-canbaxisov'")
+	if !slices.Contains(seen(), "/nesil/"+slug) {
+		t.Error("согласие есть, а рода нет")
+	}
 	exec(t, s, "UPDATE person SET consent_by = 'özü', consent_on = '2026-12-01' WHERE slug = 'azer-kerimov'")
 	son = must[public.Person](t)(s.Person(ctx, "az", "azer-kerimov"))
 	if son.Private || son.Born == nil || len(son.Parents) != 1 {
