@@ -10,6 +10,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/jackc/pgx/v5"
 	"golang.org/x/term"
 
 	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/postgres"
@@ -103,7 +104,7 @@ type demoUser struct {
 	TOTP     string      `json:"totp"`
 }
 
-// demoUsers создаёт по пользователю на каждую роль и пишет пароли в файл.
+// demoUsers создаёт по пользователю на каждую роль и пишет пароли в файл. Повторный запуск выдаёт новые пароли.
 // Работает только в development: без этого e2e пришлось бы вводить коды руками.
 func demoUsers(ctx context.Context, args []string) error {
 	if os.Getenv("APP_ENV") != "development" {
@@ -127,7 +128,14 @@ func demoUsers(ctx context.Context, args []string) error {
 			return err
 		}
 		q := gen.New(auth.Store.Pool)
-		id, err := q.CreateUser(ctx, gen.CreateUserParams{Email: u.Email, Name: "Demo " + string(role), Role: string(role), PasswordHash: secure.HashPassword(u.Password)})
+		var id int64
+		old, err := q.UserByEmail(ctx, u.Email)
+		switch {
+		case err == nil:
+			id, err = old.ID, q.SetPassword(ctx, gen.SetPasswordParams{ID: old.ID, PasswordHash: secure.HashPassword(u.Password)})
+		case errors.Is(err, pgx.ErrNoRows):
+			id, err = q.CreateUser(ctx, gen.CreateUserParams{Email: u.Email, Name: "Demo " + string(role), Role: string(role), PasswordHash: secure.HashPassword(u.Password)})
+		}
 		if err != nil {
 			return fmt.Errorf("%s: %w", u.Email, err)
 		}

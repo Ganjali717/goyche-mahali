@@ -435,11 +435,12 @@ type reviewRow struct {
 }
 
 type dashboard struct {
-	Review []reviewRow            `json:"review"`
-	Recent []gen.RecentChangesRow `json:"recent"`
-	Drafts []gen.MyDraftsRow      `json:"drafts"`
-	Gaps   gen.GapsRow            `json:"gaps"`
-	Counts map[string]int         `json:"counts"`
+	Review      []reviewRow            `json:"review"`
+	Recent      []gen.RecentChangesRow `json:"recent"`
+	Drafts      []gen.MyDraftsRow      `json:"drafts"`
+	Gaps        gen.GapsRow            `json:"gaps"`
+	Counts      map[string]int         `json:"counts"`
+	Submissions *int64                 `json:"submissions"` // новые заявки; null, если роль их не разбирает
 }
 
 func (s *Server) dashboard(r *http.Request) (dashboard, error) {
@@ -469,6 +470,13 @@ func (s *Server) dashboard(r *http.Request) (dashboard, error) {
 	}
 	if out.Drafts, err = s.queries().MyDrafts(ctx, actorOf(r).ID); err != nil {
 		return out, err
+	}
+	if actorOf(r).Role.Can(domain.PermSubmissions) {
+		var n int64
+		if err := s.Store.Pool.QueryRow(ctx, "SELECT count(*) FROM submission WHERE state = 'new'").Scan(&n); err != nil {
+			return out, err
+		}
+		out.Submissions = &n
 	}
 	out.Gaps, err = s.queries().Gaps(ctx)
 	return out, err

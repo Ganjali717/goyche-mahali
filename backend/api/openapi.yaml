@@ -172,6 +172,16 @@ components:
                 - done
                 - failed
             type: object
+        CmsAccepted:
+            properties:
+                entity:
+                    type: string
+                id:
+                    type: integer
+            required:
+                - entity
+                - id
+            type: object
         CmsAuditPageRow:
             properties:
                 action:
@@ -219,6 +229,27 @@ components:
                 - field
                 - page
                 - claim
+            type: object
+        CmsDecision:
+            properties:
+                body:
+                    type: string
+                note:
+                    type: string
+                rights_checked:
+                    type: boolean
+                title:
+                    type: string
+                village_id:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+            required:
+                - note
+                - rights_checked
+                - title
+                - village_id
+                - body
             type: object
         CmsEnrollment:
             properties:
@@ -301,6 +332,35 @@ components:
                 - name
                 - kind
                 - label
+            type: object
+        CmsFile:
+            properties:
+                height:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                mime:
+                    type: string
+                name:
+                    type: string
+                public:
+                    type: boolean
+                size:
+                    type: integer
+                url:
+                    type: string
+                width:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+            required:
+                - name
+                - url
+                - mime
+                - width
+                - height
+                - size
+                - public
             type: object
         CmsGapsRow:
             properties:
@@ -398,6 +458,19 @@ components:
                 - az
                 - ru
                 - en
+            type: object
+        CmsMediaUsageRow:
+            properties:
+                entity:
+                    type: string
+                id:
+                    type: integer
+                title:
+                    type: string
+            required:
+                - entity
+                - id
+                - title
             type: object
         CmsMyDraftsRow:
             properties:
@@ -585,6 +658,50 @@ components:
                 - fact
                 - citations
             type: object
+        CmsSubmissionsRow:
+            properties:
+                body:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                file_name:
+                    type: string
+                handled_at:
+                    anyOf:
+                        - format: date-time
+                          type: string
+                        - type: "null"
+                handled_by_name:
+                    type: string
+                id:
+                    type: integer
+                kind:
+                    type: string
+                scan:
+                    type: string
+                sender_name:
+                    type: string
+                state:
+                    type: string
+                village:
+                    type: string
+                village_text:
+                    type: string
+            required:
+                - id
+                - kind
+                - sender_name
+                - village_text
+                - body
+                - file_name
+                - scan
+                - state
+                - created_at
+                - handled_at
+                - handled_by_name
+                - village
+            type: object
         CmsTree:
             properties:
                 cut:
@@ -665,6 +782,24 @@ components:
                 - status
                 - fact
             type: object
+        CmsUpload:
+            properties:
+                have:
+                    items:
+                        type: integer
+                    type: array
+                id:
+                    type: string
+                part_size:
+                    type: integer
+                parts:
+                    type: integer
+            required:
+                - id
+                - part_size
+                - parts
+                - have
+            type: object
         CmsUserSessionsRow:
             properties:
                 created_at:
@@ -734,6 +869,13 @@ components:
             required:
                 - code
             type: object
+        Created:
+            properties:
+                id:
+                    type: integer
+            required:
+                - id
+            type: object
         Dashboard:
             properties:
                 counts:
@@ -754,12 +896,17 @@ components:
                     items:
                         $ref: '#/components/schemas/ReviewRow'
                     type: array
+                submissions:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
             required:
                 - review
                 - recent
                 - drafts
                 - gaps
                 - counts
+                - submissions
             type: object
         Document:
             properties:
@@ -854,6 +1001,16 @@ components:
                 - base_version
                 - data
                 - updated_at
+            type: object
+        Duplicate:
+            properties:
+                id:
+                    type: integer
+                title:
+                    type: string
+            required:
+                - id
+                - title
             type: object
         EnrollOut:
             properties:
@@ -1029,6 +1186,18 @@ components:
                 - founder
                 - members
                 - fact
+            type: object
+        FinishOut:
+            properties:
+                duplicates:
+                    items:
+                        $ref: '#/components/schemas/Duplicate'
+                    type: array
+                item:
+                    $ref: '#/components/schemas/ItemOut'
+            required:
+                - item
+                - duplicates
             type: object
         Here:
             properties:
@@ -1336,6 +1505,13 @@ components:
         None:
             properties: {}
             required: []
+            type: object
+        NoteIn:
+            properties:
+                note:
+                    type: string
+            required:
+                - note
             type: object
         OkBody:
             properties:
@@ -1780,6 +1956,98 @@ components:
                 - version
                 - status
             type: object
+        SubmissionList:
+            properties:
+                counts:
+                    additionalProperties:
+                        type: integer
+                    type: object
+                items:
+                    items:
+                        $ref: '#/components/schemas/CmsSubmissionsRow'
+                    type: array
+            required:
+                - items
+                - counts
+            type: object
+        SubmissionOut:
+            properties:
+                body:
+                    type: string
+                contact:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                file_mime:
+                    type: string
+                file_name:
+                    type: string
+                file_size:
+                    type: integer
+                file_url:
+                    type: string
+                handled_at:
+                    anyOf:
+                        - format: date-time
+                          type: string
+                        - type: "null"
+                handled_by:
+                    type: string
+                id:
+                    type: integer
+                kind:
+                    type: string
+                lang:
+                    type: string
+                note:
+                    type: string
+                result_id:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                result_type:
+                    type: string
+                rights_checked:
+                    type: boolean
+                scan:
+                    type: string
+                sender_name:
+                    type: string
+                state:
+                    type: string
+                village:
+                    type: string
+                village_id:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                village_text:
+                    type: string
+            required:
+                - id
+                - kind
+                - sender_name
+                - contact
+                - village_text
+                - village_id
+                - village
+                - body
+                - lang
+                - state
+                - file_name
+                - file_mime
+                - file_size
+                - file_url
+                - scan
+                - rights_checked
+                - note
+                - result_type
+                - result_id
+                - handled_by
+                - handled_at
+                - created_at
+            type: object
         TransferIn:
             properties:
                 password:
@@ -1831,6 +2099,16 @@ components:
                 - born
                 - died
                 - fact
+            type: object
+        UploadIn:
+            properties:
+                file_name:
+                    type: string
+                size:
+                    type: integer
+            required:
+                - file_name
+                - size
             type: object
         UsageRow:
             properties:
@@ -2846,6 +3124,61 @@ paths:
                 - session: []
             summary: Закрыть свой сеанс
             x-permission: self
+    /api/cms/v1/media-files:
+        get:
+            parameters:
+                - in: query
+                  name: ids
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                additionalProperties:
+                                    items:
+                                        $ref: '#/components/schemas/CmsFile'
+                                    type: array
+                                type: object
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Ссылки на копии файлов, ids через запятую
+            x-permission: content.read
+    /api/cms/v1/media-usage/{id}:
+        get:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/CmsMediaUsageRow'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Где используется файл
+            x-permission: content.read
     /api/cms/v1/ownership:
         post:
             requestBody:
@@ -2957,6 +3290,173 @@ paths:
                 - session: []
             summary: Где используется источник
             x-permission: content.read
+    /api/cms/v1/submissions:
+        get:
+            parameters:
+                - in: query
+                  name: state
+                  schema:
+                    type: string
+                - in: query
+                  name: kind
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SubmissionList'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Очередь народного архива
+            x-permission: submissions
+    /api/cms/v1/submissions/{id}:
+        get:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SubmissionOut'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Заявка
+            x-permission: submissions
+    /api/cms/v1/submissions/{id}/accept:
+        post:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CmsDecision'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CmsAccepted'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Превратить заявку в материал
+            x-permission: submissions
+    /api/cms/v1/submissions/{id}/file:
+        get:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Файл заявки
+            x-permission: submissions
+    /api/cms/v1/submissions/{id}/reject:
+        post:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/NoteIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Отклонить с причиной
+            x-permission: submissions
+    /api/cms/v1/submissions/{id}/take:
+        post:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/NoteIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Взять в работу
+            x-permission: submissions
     /api/cms/v1/tree:
         get:
             parameters:
@@ -3010,6 +3510,117 @@ paths:
                 - session: []
             summary: Добавить родителя, ребёнка или супруга
             x-permission: content.write
+    /api/cms/v1/uploads:
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UploadIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CmsUpload'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Начать загрузку файла частями
+            x-permission: media.write
+    /api/cms/v1/uploads/{id}:
+        get:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CmsUpload'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Какие части уже приняты
+            x-permission: media.write
+    /api/cms/v1/uploads/{id}/finish:
+        post:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CmsSaveInput'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/FinishOut'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Собрать файл и создать материал
+            x-permission: media.write
+    /api/cms/v1/uploads/{id}/parts/{n}:
+        put:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+                - in: path
+                  name: "n"
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Часть файла, тело — байты
+            x-permission: media.write
     /api/cms/v1/users:
         get:
             responses:
@@ -3741,6 +4352,22 @@ paths:
                                 $ref: '#/components/schemas/ErrorBody'
                     description: Готово
             summary: 'Меню, тема, тексты, районы и сёла: всё, что нужно каждой странице'
+    /api/v1/submissions:
+        post:
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Created'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Форма «Поделитесь», multipart/form-data
     /api/v1/villages/{slug}:
         get:
             parameters:

@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -11,6 +12,9 @@ import (
 
 	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/postgres"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/postgres/gen"
+	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/scanner"
+	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/storage"
+	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/turnstile"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/app"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/config"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/domain"
@@ -45,7 +49,10 @@ func newBench(t *testing.T) *bench {
 }
 
 func newTestServer(cfg config.Config, store *postgres.Store, auth *app.Auth) *Server {
-	return &Server{Config: cfg, DB: store.Pool, Store: store, Auth: auth, Content: &app.Content{Store: store}, Site: &public.Site{Store: store, ShowUnreviewed: cfg.ShowUnreviewed}}
+	content := &app.Content{Store: store}
+	media := &app.Media{Store: store, Files: storage.FS{Dir: cfg.StorageDir}, Scanner: scanner.Off{}, Content: content, Key: cfg.MediaKey, Now: auth.Now}
+	content.AfterChange = map[string]func(context.Context, int64) error{"media": media.AfterChange}
+	return &Server{Config: cfg, DB: store.Pool, Store: store, Auth: auth, Content: content, Media: media, Captcha: turnstile.Off{}, Limiter: auth.Attempts, Site: &public.Site{Store: store, ShowUnreviewed: cfg.ShowUnreviewed}}
 }
 
 // agent: браузер одного пользователя.

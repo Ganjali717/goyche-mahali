@@ -1205,6 +1205,102 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/cms/v1/media-files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ссылки на копии файлов, ids через запятую */
+        get: {
+            parameters: {
+                query?: {
+                    ids?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            [key: string]: components["schemas"]["CmsFile"][];
+                        };
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/media-usage/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Где используется файл */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CmsMediaUsageRow"][];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/cms/v1/ownership": {
         parameters: {
             query?: never;
@@ -1398,6 +1494,299 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/cms/v1/submissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Очередь народного архива */
+        get: {
+            parameters: {
+                query?: {
+                    state?: string;
+                    kind?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SubmissionList"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/submissions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Заявка */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SubmissionOut"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/submissions/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Превратить заявку в материал */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CmsDecision"];
+                };
+            };
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CmsAccepted"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/submissions/{id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Файл заявки */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/submissions/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Отклонить с причиной */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["NoteIn"];
+                };
+            };
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OkBody"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/submissions/{id}/take": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Взять в работу */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["NoteIn"];
+                };
+            };
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OkBody"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/cms/v1/tree": {
         parameters: {
             query?: never;
@@ -1489,6 +1878,201 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Начать загрузку файла частями */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UploadIn"];
+                };
+            };
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CmsUpload"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/uploads/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Какие части уже приняты */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CmsUpload"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/uploads/{id}/finish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Собрать файл и создать материал */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CmsSaveInput"];
+                };
+            };
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FinishOut"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/uploads/{id}/parts/{n}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Часть файла, тело — байты */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    n: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OkBody"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2821,6 +3405,51 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/submissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Форма «Поделитесь», multipart/form-data */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Created"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/villages/{slug}": {
         parameters: {
             query?: never;
@@ -2935,6 +3564,10 @@ export interface components {
                 [key: string]: string;
             };
         };
+        CmsAccepted: {
+            entity: string;
+            id: number;
+        };
         CmsAuditPageRow: {
             action: string;
             /** Format: date-time */
@@ -2952,6 +3585,13 @@ export interface components {
             page: string;
             source_id: number;
             source_title?: string;
+        };
+        CmsDecision: {
+            body: string;
+            note: string;
+            rights_checked: boolean;
+            title: string;
+            village_id: number | null;
         };
         CmsEnrollment: {
             qr: string;
@@ -2982,6 +3622,15 @@ export interface components {
             ref?: string;
             required?: boolean;
             translate?: boolean;
+        };
+        CmsFile: {
+            height: number | null;
+            mime: string;
+            name: string;
+            public: boolean;
+            size: number;
+            url: string;
+            width: number | null;
         };
         CmsGapsRow: {
             media_without_rights: number;
@@ -3020,6 +3669,11 @@ export interface components {
             az: string;
             en: string;
             ru: string;
+        };
+        CmsMediaUsageRow: {
+            entity: string;
+            id: number;
+            title: string;
         };
         CmsMyDraftsRow: {
             entity_id: number;
@@ -3090,6 +3744,21 @@ export interface components {
             fact: string;
             version: number;
         };
+        CmsSubmissionsRow: {
+            body: string;
+            /** Format: date-time */
+            created_at: string;
+            file_name: string;
+            handled_at: string | null;
+            handled_by_name: string;
+            id: number;
+            kind: string;
+            scan: string;
+            sender_name: string;
+            state: string;
+            village: string;
+            village_text: string;
+        };
         CmsTree: {
             cut: boolean;
             links: components["schemas"]["CmsTreeLink"][];
@@ -3115,6 +3784,12 @@ export interface components {
             name: string;
             status: string;
             village: string;
+        };
+        CmsUpload: {
+            have: number[];
+            id: string;
+            part_size: number;
+            parts: number;
         };
         CmsUserSessionsRow: {
             /** Format: date-time */
@@ -3142,6 +3817,9 @@ export interface components {
         CodeIn: {
             code: string;
         };
+        Created: {
+            id: number;
+        };
         Dashboard: {
             counts: {
                 [key: string]: number;
@@ -3150,6 +3828,7 @@ export interface components {
             gaps: components["schemas"]["CmsGapsRow"];
             recent: components["schemas"]["CmsRecentChangesRow"][];
             review: components["schemas"]["ReviewRow"][];
+            submissions: number | null;
         };
         Document: {
             body: string;
@@ -3181,6 +3860,10 @@ export interface components {
             data: unknown;
             found: boolean;
             updated_at: string | null;
+        };
+        Duplicate: {
+            id: number;
+            title: string;
         };
         EnrollOut: {
             csrf: string;
@@ -3241,6 +3924,10 @@ export interface components {
             slug: string;
             village: string;
             village_slug: string;
+        };
+        FinishOut: {
+            duplicates: components["schemas"]["Duplicate"][];
+            item: components["schemas"]["ItemOut"];
         };
         Here: {
             name: string;
@@ -3347,6 +4034,9 @@ export interface components {
             year_to: number | null;
         };
         None: Record<string, never>;
+        NoteIn: {
+            note: string;
+        };
         OkBody: {
             ok: boolean;
         };
@@ -3490,6 +4180,37 @@ export interface components {
             status: string;
             version: number;
         };
+        SubmissionList: {
+            counts: {
+                [key: string]: number;
+            };
+            items: components["schemas"]["CmsSubmissionsRow"][];
+        };
+        SubmissionOut: {
+            body: string;
+            contact: string;
+            /** Format: date-time */
+            created_at: string;
+            file_mime: string;
+            file_name: string;
+            file_size: number;
+            file_url: string;
+            handled_at: string | null;
+            handled_by: string;
+            id: number;
+            kind: string;
+            lang: string;
+            note: string;
+            result_id: number | null;
+            result_type: string;
+            rights_checked: boolean;
+            scan: string;
+            sender_name: string;
+            state: string;
+            village: string;
+            village_id: number | null;
+            village_text: string;
+        };
         TransferIn: {
             password: string;
             user_id: number;
@@ -3507,6 +4228,10 @@ export interface components {
             id: number;
             name: string;
             slug: string;
+        };
+        UploadIn: {
+            file_name: string;
+            size: number;
         };
         UsageRow: {
             entity: string;
