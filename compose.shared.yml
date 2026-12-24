@@ -1,0 +1,36 @@
+# Общее для staging и prod: антивирус. В простое 6 МБ, во время проверки около 1 ГБ.
+# Запускает infra/deploy/deploy.sh.
+name: goyce-mahali-shared
+
+services:
+  clamav:
+    image: ${IMAGE_CLAMAV:?}
+    restart: unless-stopped
+    cgroup_parent: goyce-mahali.slice
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    read_only: true
+    environment:
+      IDLE: 3m
+      # Не запускаться, если на сервере свободно меньше: соседу нужнее.
+      NEED_MB: "1200"
+    tmpfs: ["/tmp:uid=1000,gid=1000"]
+    volumes: ["db:/var/lib/clamav", "scan:/scan"]
+    networks:
+      scan: { aliases: [clamav] }
+      out: {}
+    # Базы 974 МБ, остальное под кэш проверяемого файла: впритык ядро убивает clamd.
+    mem_limit: 1280m
+    # Если памяти всё же не хватит, ядро выберет его, а не базу и не сайт.
+    oom_score_adj: 900
+    logging:
+      driver: local
+      options: { max-size: "5m", max-file: "2" }
+
+networks:
+  scan: { name: goyce-mahali-scan, internal: true }
+  out: {}
+
+volumes:
+  db:
+  scan:

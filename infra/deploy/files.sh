@@ -1,0 +1,11 @@
+# shellcheck shell=bash
+# shellcheck disable=SC2034 # читают install.sh и config-hash.sh
+# Что попадает на сервер в /opt/goyce-mahali/app.
+FILES=(
+  compose.prod.yml
+  compose.shared.yml
+  infra/caddy/Caddyfile
+  infra/server/lib.sh
+  infra/deploy/goyce-mahali
+  infra/deploy/ci-gate
+)

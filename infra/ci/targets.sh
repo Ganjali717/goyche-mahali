@@ -50,7 +50,7 @@ for t in "${TARGETS[@]}"; do
 done
 
 images=()
-for app in backend frontend; do
+for app in backend frontend infra/clamav; do
   if [[ -f $app/Dockerfile ]]; then
     images+=("\"$app\"")
   elif [[ -n $(at_base "$app/Dockerfile") ]]; then
@@ -60,6 +60,6 @@ for app in backend frontend; do
     note warning "$app/Dockerfile ещё нет: сборка образа ПРОПУЩЕНА"
   fi
 done
-(IFS=,; echo "images=[${images[*]}]")
+(IFS=,; echo "images=[${images[*]//infra\//}]")
 
 exit "$failed"

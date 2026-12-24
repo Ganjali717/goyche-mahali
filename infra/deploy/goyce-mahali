@@ -1,0 +1,266 @@
+#!/usr/bin/env bash
+# Управление стеком на сервере. Ставит infra/deploy/install.sh, запускать от root.
+#
+#   goyce-mahali deploy staging <sha коммита>    обновить staging
+#   goyce-mahali deploy prod vX.Y.Z              обновить prod
+#   goyce-mahali rollback staging|prod           вернуть предыдущую версию
+#   goyce-mahali status [staging|prod]           что работает, сколько памяти
+#   goyce-mahali logs staging|prod [сервис]      последние записи
+#   goyce-mahali run staging|prod <команда>      команда goyce, например: run staging admin create
+#   goyce-mahali restart staging|prod            пересоздать контейнеры с текущими секретами
+#   goyce-mahali stop staging|prod               остановить, данные остаются
+set -euo pipefail
+APP=${GOYCE_OPT:-/opt/goyce-mahali}/app
+STATE=${GOYCE_OPT:-/opt/goyce-mahali}/state
+BACKUPS=${GOYCE_BACKUPS:-/var/backups/goyce-mahali}
+RUN=${GOYCE_RUN:-/run/goyce-mahali}
+# shellcheck source=infra/server/lib.sh
+source "$APP/lib.sh"
+
+IMAGE_REPO=$(env_get "$ETC/deploy.conf" IMAGE_REPO)
+IMAGE_REPO=${IMAGE_REPO:-ghcr.io/ganjali717/goyche-mahali}
+HEALTH_WAIT=${HEALTH_WAIT:-90}
+
+say() { echo "$(date -u +%H:%M:%S) $*"; }
+
+usage() { sed -n '4,11s/^# \{0,1\}//p' "$0"; exit 2; }
+
+# --- compose -----------------------------------------------------------------
+
+# Значения для compose собираются на время команды в файле 0600 на tmpfs.
+prepare() { # файл выпуска
+  local k v host
+  install -d -m 700 "$RUN"
+  VARS=$(mktemp "$RUN/$ENV_NAME.XXXXXX")
+  trap 'rm -f "$VARS"' EXIT
+  check_file "$ENV_FILE"
+  for k in SITE_HOST CF_ACCOUNT_ID SESSION_KEY TOTP_KEY MEDIA_SIGNING_KEY POSTGRES_PASSWORD R2_ACCESS_KEY_ID \
+    R2_SECRET_ACCESS_KEY R2_BUCKET_PUBLIC R2_BUCKET_PROTECTED R2_BUCKET_MASTERS R2_BUCKET_QUARANTINE \
+    TURNSTILE_SITE_KEY TURNSTILE_SECRET_KEY; do
+    v=$(env_get "$ENV_FILE" "$k")
+    [[ -n $v ]] || die "в $ENV_FILE нет $k. Чего не хватает: infra/server/secrets.sh $ENV_NAME --status"
+    printf '%s=%s\n' "$k" "$v"
+  done >"$VARS"
+  for k in SMTP_URL TUNNEL_TOKEN SHOW_UNREVIEWED; do
+    printf '%s=%s\n' "$k" "$(env_get "$ENV_FILE" "$k")"
+  done >>"$VARS"
+  host=$(env_get "$ENV_FILE" SITE_HOST)
+  {
+    if [[ $ENV_NAME == prod ]]; then echo APP_ENV=production; else
+      echo APP_ENV=staging
+      echo 'ROBOTS=noindex,nofollow'
+    fi
+    echo "PUBLIC_URL=https://$host"
+    echo "DATABASE_URL=postgres://goyce:$(env_get "$ENV_FILE" POSTGRES_PASSWORD)@postgres:5432/goyce?sslmode=disable"
+    v=$(env_get "$ENV_FILE" R2_ENDPOINT)
+    echo "R2_ENDPOINT=${v:-https://$(env_get "$ENV_FILE" CF_ACCOUNT_ID).r2.cloudflarestorage.com}"
+    echo "CADDYFILE=$APP/Caddyfile"
+    # Меняется файл, меняется переменная, и compose пересоздаёт Caddy.
+    echo "CADDYFILE_HASH=$(sha256sum <"$APP/Caddyfile" | cut -c1-16)"
+  } >>"$VARS"
+  use_release "$1"
+}
+
+use_release() {
+  RELEASE=$1
+  PROFILES=()
+  if [[ -n $(env_get "$ENV_FILE" TUNNEL_TOKEN) ]]; then PROFILES=(--profile tunnel); fi
+}
+
+dc() {
+  docker compose --project-name "goyce-mahali-$ENV_NAME" --project-directory "$APP" -f "$APP/compose.prod.yml" \
+    --env-file "$VARS" --env-file "$RELEASE" "${PROFILES[@]}" "$@"
+}
+
+shared() { docker compose --project-directory "$APP" -f "$APP/compose.shared.yml" --env-file "$RELEASE" "$@"; }
+
+inside() { dc exec -T caddy wget -q -T 5 -O /dev/null "$1"; }
+
+healthy() { # ждать, пока новая версия ответит через те же двери, что и посетителю
+  local end=$((SECONDS + HEALTH_WAIT)) url
+  for url in http://api:8080/readyz http://web:3000/healthz http://127.0.0.1:8080/healthz http://127.0.0.1:8080/; do
+    until inside "$url" 2>/dev/null; do
+      if ((SECONDS >= end)); then echo "не отвечает: $url" >&2; return 1; fi
+      sleep 1
+    done
+  done
+}
+
+switch() { dc up -d --no-build --remove-orphans --quiet-pull && healthy; }
+
+# --- проверки ----------------------------------------------------------------
+
+mem_available() { awk '$1 == "MemAvailable:" { print int($2 / 1024) }' /proc/meminfo; }
+
+preflight() {
+  local disk
+  disk=$(df -Pm "$(docker info --format '{{.DockerRootDir}}')" | awk 'NR == 2 { print $4 }')
+  ((disk >= 3072)) || die "на диске свободно $disk МБ, нужно 3072. Ничего не изменено"
+  if [[ -z $(docker ps -q --filter "label=com.docker.compose.project=goyce-mahali-$ENV_NAME") ]]; then
+    (($(mem_available) >= 700)) || die "доступно $(mem_available) МБ памяти, для первого запуска нужно 700. Ничего не изменено"
+  fi
+}
+
+# --- команды -----------------------------------------------------------------
+
+resolve() { # имя образа, метка -> репозиторий@digest
+  local ref=$IMAGE_REPO/$1:$2 digest
+  docker pull -q "$ref" >/dev/null || return 1
+  digest=$(docker image inspect "$ref" --format '{{range .RepoDigests}}{{println .}}{{end}}' | grep -F "$IMAGE_REPO/$1@" | head -n1)
+  [[ -n $digest ]] || return 1
+  printf '%s' "$digest"
+}
+
+dump_before() { # версия: копия базы перед миграцией, храним пять последних
+  local dir=$BACKUPS/$ENV_NAME/before-deploy file
+  if [[ $(dc exec -T postgres psql -U goyce -d goyce -Atc "select count(*) from pg_class where relkind = 'r' and relnamespace = 'public'::regnamespace") == 0 ]]; then
+    say "база пустая, копировать нечего"
+    return 0
+  fi
+  install -d -m 700 "$dir"
+  file=$dir/$(date -u +%Y%m%dT%H%M%SZ)-$1.dump
+  (umask 077 && dc exec -T postgres pg_dump -U goyce -d goyce -Fc >"$file.part")
+  mv "$file.part" "$file"
+  say "копия базы: $file"
+  find "$dir" -name '*.dump' -printf '%T@ %p\n' | sort -rn | tail -n +6 | cut -d' ' -f2- | xargs -r rm -f --
+}
+
+cmd_deploy() {
+  local version=${1:-} tag dir next ref
+  if [[ $ENV_NAME == prod ]]; then
+    [[ $version =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "prod обновляется только по тегу vX.Y.Z"
+    tag=$version
+  else
+    [[ $version =~ ^[0-9a-f]{40}$ ]] || die "для staging нужен полный sha коммита"
+    tag=sha-$version
+  fi
+  dir=$STATE/$ENV_NAME
+  install -d -m 700 "$dir"
+  preflight
+
+  say "образы $tag"
+  next=$dir/next
+  {
+    echo "VERSION=$version"
+    echo "DEPLOYED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    for ref in backend frontend clamav; do
+      printf 'IMAGE_%s=' "${ref^^}"
+      resolve "$ref" "$tag" || die "образа $IMAGE_REPO/$ref:$tag нет или он недоступен. Ничего не изменено"
+      echo
+    done
+  } >"$next"
+  prepare "$next"
+  dc config -q || die "конфигурация не принята. Ничего не изменено"
+
+  shared up -d --quiet-pull --remove-orphans
+  dc up -d --wait --wait-timeout 90 --quiet-pull postgres
+  dump_before "$version"
+
+  # Миграции идут до переключения: пока они работают, посетителей обслуживает старая версия.
+  say "миграции"
+  if ! dc run --rm --no-deps migrate; then
+    rm -f "$next"
+    cleanup_images
+    die "миграция не прошла, работает прежняя версия"
+  fi
+
+  say "переключение"
+  if switch; then
+    if [[ -f $dir/current ]] && [[ $(env_get "$dir/current" VERSION) != "$version" ]]; then mv -f "$dir/current" "$dir/previous"; fi
+    mv -f "$next" "$dir/current"
+    use_release "$dir/current"
+    cleanup_images
+    [[ ${#PROFILES[@]} -gt 0 ]] || say "внимание: TUNNEL_TOKEN не задан, сайт снаружи не виден"
+    say "готово: $ENV_NAME $version"
+    return 0
+  fi
+  dc logs --tail 40 api web caddy >&2 || true
+  rm -f "$next"
+  if [[ -f $dir/current ]]; then
+    say "новая версия не заработала, возвращаю $(env_get "$dir/current" VERSION)"
+    use_release "$dir/current"
+    switch || die "и прежняя версия не отвечает, нужен человек: goyce-mahali logs $ENV_NAME"
+    cleanup_images
+    die "версия $version не заработала. Работает прежняя, $(env_get "$dir/current" VERSION)"
+  fi
+  die "первый запуск не удался, прежней версии нет"
+}
+
+cmd_rollback() {
+  local dir=$STATE/$ENV_NAME
+  [[ -f $dir/previous ]] || die "предыдущей версии нет"
+  prepare "$dir/previous"
+  say "откат: $(env_get "$dir/current" VERSION) -> $(env_get "$dir/previous" VERSION)"
+  if ! switch; then
+    use_release "$dir/current"
+    switch || true
+    die "предыдущая версия не отвечает, оставил текущую"
+  fi
+  mv "$dir/current" "$dir/swap"
+  mv "$dir/previous" "$dir/current"
+  mv "$dir/swap" "$dir/previous"
+  use_release "$dir/current"
+  say "готово: $ENV_NAME $(env_get "$dir/current" VERSION). База не откатывалась: копии в $BACKUPS/$ENV_NAME/before-deploy"
+}
+
+cleanup_images() { # только свои образы и только те, на которые не ссылается ни один выпуск
+  local id refs used
+  refs=$(find "$STATE" -type f \( -name current -o -name previous \) -exec sed -n 's/^IMAGE_[A-Z]*=//p' {} +)
+  while read -r id; do
+    [[ -n $id ]] || continue
+    used=$(docker image inspect "$id" --format '{{range .RepoDigests}}{{println .}}{{end}}' | grep -cxFf <(echo "$refs") || true)
+    [[ $used == 0 ]] || continue
+    docker image rm -f "$id" >/dev/null 2>&1 || true
+  done <<<"$(docker image ls --no-trunc --format '{{.Repository}} {{.ID}}' | awk -v r="$IMAGE_REPO/" 'index($1, r) == 1 { print $2 }' | sort -u)"
+}
+
+cmd_status() {
+  local e f
+  for e in ${1:-staging prod}; do
+    f=$STATE/$e/current
+    if [[ ! -f $f ]]; then echo "$e: не установлен"; continue; fi
+    echo "$e: $(env_get "$f" VERSION), с $(env_get "$f" DEPLOYED_AT)"
+    if [[ -f $STATE/$e/previous ]]; then echo "  для отката: $(env_get "$STATE/$e/previous" VERSION)"; fi
+    docker ps -a --filter "label=com.docker.compose.project=goyce-mahali-$e" --format '{{.Label "com.docker.compose.service"}}: {{.Status}}' | sed 's/^/  /'
+  done
+  echo "Память:"
+  docker ps --filter "name=^goyce-mahali-" --format '{{.Names}}' |
+    xargs -r docker stats --no-stream --format '{{.Name}}: {{.MemUsage}}' | sed 's/^/  /'
+}
+
+main() {
+  local cmd=${1:-} svc
+  [[ -n $cmd ]] || usage
+  shift
+  [[ $cmd != status ]] || { [[ -z ${1:-} ]] || need_env "$1"; cmd_status "${1:-}"; return; }
+  case $cmd in deploy | rollback | logs | run | restart | stop) ;; *) usage ;; esac
+  need_env "${1:-}"
+  shift
+  if [[ $cmd == deploy || $cmd == rollback || $cmd == restart || $cmd == stop ]]; then
+    install -d -m 700 "$RUN"
+    exec 9>"$RUN/lock"
+    flock -n 9 || die "уже идёт другая операция"
+  fi
+  case $cmd in
+    deploy) cmd_deploy "$@" ;;
+    rollback) cmd_rollback ;;
+    *)
+      [[ -f $STATE/$ENV_NAME/current ]] || die "$ENV_NAME не установлен"
+      prepare "$STATE/$ENV_NAME/current"
+      case $cmd in
+        logs) dc logs --tail 100 "$@" ;;
+        run) dc run --rm tool "$@" ;;
+        restart)
+          # База не перезапускается: её настройки меняет только обычный деплой.
+          svc=(api web caddy)
+          if ((${#PROFILES[@]})); then svc+=(cloudflared); fi
+          dc up -d --no-build --no-deps --force-recreate "${svc[@]}"
+          healthy || die "после перезапуска не отвечает: goyce-mahali logs $ENV_NAME"
+          say "готово"
+          ;;
+        stop) dc --profile tunnel stop ;;
+      esac
+      ;;
+  esac
+}
+main "$@"
