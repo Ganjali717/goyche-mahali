@@ -153,19 +153,27 @@ cmd_fetch() {
 # --- медиа и секреты -----------------------------------------------------------
 
 cmd_media() {
-  local b src n flags
-  for b in "${R2_BUCKET_MASTERS:?}" "${R2_BUCKET_PROTECTED:?}"; do
-    src=${b##*-}
-    # Исходник никогда не меняется. Если изменился, это порча: не затираем ею копию.
-    flags=()
-    if [[ $b == "$R2_BUCKET_MASTERS" ]]; then flags=(--immutable); fi
-    # Только добавляем: удалённое на сайте в копии остаётся.
-    r copy "${flags[@]}" --transfers 2 --checkers 4 --buffer-size 4M "r2:$b" "$(bucket)/media/$src"
-    # Каждый файл источника должен быть в копии с тем же размером и суммой.
-    r check --one-way "r2:$b" "$(bucket)/media/$src" || die "копия $src неполная"
-    n=$(r lsf -R --files-only "r2:$b" | wc -l)
-    say "медиа $src: в источнике $n, все есть в копии"
-  done
+  local q=${R2_BUCKET_QUARANTINE:?}
+  # Исходник никогда не меняется. Если изменился, это порча: не затираем ею копию.
+  copy_new "$R2_BUCKET_MASTERS" masters --immutable
+  copy_new "$R2_BUCKET_PROTECTED" protected
+  # Файлы народного архива: до разбора заявки они существуют только здесь.
+  copy_new "$q/submission" submission
+}
+
+copy_new() { # источник, папка в копии, ключи rclone
+  local n
+  # Папки submission нет, пока никто ничего не прислал.
+  if [[ $1 == */* && -z $(r lsf "r2:${1%%/*}" --dirs-only --include "/${1#*/}/**" 2>/dev/null) ]]; then
+    say "медиа $2: пока пусто"
+    return 0
+  fi
+  # Только добавляем: удалённое на сайте в копии остаётся.
+  r copy "${@:3}" --transfers 2 --checkers 4 --buffer-size 4M "r2:$1" "$(bucket)/media/$2" || die "медиа $2: копирование не прошло"
+  # Каждый файл источника должен быть в копии с тем же размером и суммой.
+  r check --one-way "r2:$1" "$(bucket)/media/$2" || die "копия $2 неполная"
+  n=$(r lsf -R --files-only "r2:$1" | wc -l)
+  say "медиа $2: в источнике $n, все есть в копии"
 }
 
 cmd_secrets() {

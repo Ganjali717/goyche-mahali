@@ -124,7 +124,7 @@ docker rm -f test-storage >/dev/null 2>&1 || true
 env_set "$ENV_FILE" BACKUP_R2_ACCESS_KEY_ID <<<"${r2:0:32}"
 env_set "$ENV_FILE" BACKUP_R2_SECRET_ACCESS_KEY <<<"$r2"
 docker run -d --name test-storage --network goyce-mahali-staging_out -e ROOT_ACCESS_KEY="${r2:0:32}" -e ROOT_SECRET_KEY="$r2" --entrypoint /bin/sh \
-  versity/versitygw:v1.12.0 -c 'mkdir -p /data/t-masters /data/t-protected /data/t-backups && echo foto >/data/t-masters/a.jpg && exec versitygw --port :7070 --allow-any-region posix /data' >/dev/null
+  versity/versitygw:v1.12.0 -c 'mkdir -p /data/t-masters /data/t-protected /data/t-quarantine /data/t-backups && echo foto >/data/t-masters/a.jpg && exec versitygw --port :7070 --allow-any-region posix /data' >/dev/null
 docker run --rm --entrypoint age-keygen goyce-backup:dev 2>/dev/null | sed -n 's/^# public key: //p' >"$etc/backup-recipients.txt"
 $g backup staging >"$tmp/o" 2>&1 || die "$(cat "$tmp/o")"
 grep -q 'всё сошлось' "$tmp/o" || die "бэкап без сверки: $(cat "$tmp/o")"

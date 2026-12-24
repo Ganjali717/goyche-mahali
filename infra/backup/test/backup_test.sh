@@ -23,7 +23,7 @@ ak=$(openssl rand -hex 10)
 sk=$(openssl rand -hex 20)
 docker run -d --name $p-pg --network $p -e POSTGRES_USER=goyce -e POSTGRES_HOST_AUTH_METHOD=trust postgres:18-alpine >/dev/null
 docker run -d --name $p-s3 --network $p -e ROOT_ACCESS_KEY="$ak" -e ROOT_SECRET_KEY="$sk" --entrypoint /bin/sh \
-  versity/versitygw:v1.12.0 -c 'mkdir -p /data/m-masters /data/m-protected /data/m-backups && exec versitygw --port :7070 --allow-any-region posix /data' >/dev/null
+  versity/versitygw:v1.12.0 -c 'mkdir -p /data/m-masters /data/m-protected /data/m-quarantine /data/m-backups && exec versitygw --port :7070 --allow-any-region posix /data' >/dev/null
 for _ in $(seq 60); do docker exec $p-pg pg_isready -q -U goyce -h 127.0.0.1 && break; sleep 0.5; done
 db="postgres://goyce@$p-pg:5432/goyce?sslmode=disable"
 psql() { docker exec -i $p-pg psql -U goyce -d goyce -Atq -v ON_ERROR_STOP=1; }
@@ -42,6 +42,7 @@ BACKUP_IDENTITY=$server_id
 BACKUP_RECIPIENTS=$recipient
 R2_BUCKET_MASTERS=m-masters
 R2_BUCKET_PROTECTED=m-protected
+R2_BUCKET_QUARANTINE=m-quarantine
 RCLONE_CONFIG_R2_TYPE=s3
 RCLONE_CONFIG_R2_PROVIDER=Other
 RCLONE_CONFIG_R2_ENDPOINT=http://$p-s3:7070
@@ -129,6 +130,10 @@ ok "дамп из хранилища разворачивается в нову�
 # --- медиа
 s3 sh -c 'mkdir -p /data/m-masters/2026 && head -c 300000 /dev/urandom >"/data/m-masters/2026/şəkil 1.jpg" && head -c 1000 /dev/urandom >/data/m-protected/a.webp'
 backup media 2>&1 | sed 's/^/   /'
+s3 sh -c 'mkdir -p /data/m-quarantine/submission/7 /data/m-quarantine/upload/x && echo nene >/data/m-quarantine/submission/7/ailə.jpg && echo part >/data/m-quarantine/upload/x/00001'
+backup media 2>&1 | sed 's/^/   /'
+s3 test -f /data/m-backups/media/submission/7/ailə.jpg || die "файл заявки не скопирован"
+if s3 test -e /data/m-backups/media/submission/x -o -e /data/m-backups/media/upload; then die "скопированы части загрузок"; fi
 s3 cmp '/data/m-masters/2026/şəkil 1.jpg' '/data/m-backups/media/masters/2026/şəkil 1.jpg' || die "копия отличается"
 s3 rm '/data/m-masters/2026/şəkil 1.jpg'
 backup media >/dev/null 2>&1

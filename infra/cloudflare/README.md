@@ -16,7 +16,8 @@ sudo infra/cloudflare/cf.sh apply staging   # сделать
 |---|---|
 | Tunnel | `goyce-mahali-<env>` |
 | Access: приложение и политика для `/cms` и `/api/cms` | `goyce-mahali-<env>-cms`, `goyce-mahali-<env>-editors` |
-| R2, четыре бакета | `goyce-mahali-<env>-public`, `-protected`, `-masters`, `-quarantine` |
+| R2, четыре бакета приложения | `goyce-mahali-<env>-public`, `-protected`, `-masters`, `-quarantine` |
+| R2, бакет бэкапов | `goyce-mahali-<env>-backups` |
 | Worker для `/media/*` | `goyce-mahali-<env>-media` |
 | Turnstile | `goyce-mahali-<env>` |
 | DNS `SITE_HOST` → туннель | комментарий записи `goyce-mahali-<env>` |
@@ -26,6 +27,7 @@ sudo infra/cloudflare/cf.sh apply staging   # сделать
 - **CMS закрыта двумя замками.** Access спрашивает почту и код, а cloudflared отдельно проверяет пропуск. Если приложение Access случайно удалят, CMS перестанет открываться, а не откроется всем.
 - **Бакеты закрыты**, адрес r2.dev выключен. Файлы отдаёт только Worker: публичные из `public`, остальные по подписанной ссылке.
 - `quarantine`: сами удаляются только части загрузок (`upload/`) старше 30 дней. Файлы народного архива (`submission/`) не удаляются никогда. Недокачанные части во всех бакетах живут 7 дней.
+- `backups`: дневные копии базы живут 35 дней, месячные 370, медиа всегда. Первые 30 дней копию базы не может стереть или подменить никто, даже взломанный сервер.
 
 ## Когда код откажется работать
 
@@ -56,7 +58,14 @@ sudo infra/cloudflare/cf.sh apply staging   # сделать
 
 Account Resources: только ваш аккаунт. Zone Resources: **только** `goychemahali.az`, не «All zones». Права уровня Account ограничить одним проектом Cloudflare не позволяет, поэтому префикс проверяет сам код (`lib/guard.mjs`).
 
-Приложению нужен другой ключ, для R2: панель → R2 → Manage API Tokens → Object Read & Write, **только четыре бакета** `goyce-mahali-<env>-*`. Его спросит `secrets.sh`, когда бакеты уже есть.
+Нужны ещё два ключа R2: панель → R2 → Manage API Tokens → Object Read & Write, только перечисленные бакеты. Их спросит `secrets.sh`, когда бакеты уже есть.
+
+| Ключ | Бакеты |
+|---|---|
+| приложение | `-public`, `-protected`, `-masters`, `-quarantine` |
+| бэкапы | `-backups`, `-protected`, `-masters`, `-quarantine` |
+
+У приложения нет доступа к бэкапам: взлом сайта до них не дотянется.
 
 ## Проверки
 
