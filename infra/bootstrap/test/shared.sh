@@ -18,7 +18,7 @@ tar cz infra | root 'mkdir -p /root/repo && tar xz -C /root/repo'
 
 # --- сосед
 root "$b --dedicated docker >/dev/null"
-root 'printf "{\"log-driver\": \"json-file\", \"log-opts\": {\"max-size\": \"7m\"}}\n" >/etc/docker/daemon.json
+root 'printf "{\"log-driver\": \"json-file\", \"log-opts\": {\"max-size\": \"7m\"}, \"registry-mirrors\": [\"https://mirror.gcr.io\"]}\n" >/etc/docker/daemon.json
   systemctl restart docker
   dnf -y -q install firewalld >/dev/null 2>&1; systemctl enable -q --now firewalld
   firewall-cmd -q --permanent --add-port=8443/tcp; firewall-cmd -q --permanent --add-service=http; firewall-cmd -q --reload
