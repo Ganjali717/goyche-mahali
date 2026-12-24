@@ -1,0 +1,9 @@
+.git
+**/node_modules
+**/dist
+backend/bin
+var
+design/images
+design/pages
+docs
+e2e

@@ -1,0 +1,13 @@
+version: "2"
+linters:
+  enable: [bodyclose, errorlint, gosec, misspell, nilerr, rowserrcheck, sqlclosecheck, unconvert, unparam]
+  exclusions:
+    paths: [internal/adapters/postgres/gen]
+    rules:
+      - path: _test\.go
+        linters: [gosec, unparam]
+formatters:
+  enable: [gofmt, goimports]
+  settings:
+    goimports:
+      local-prefixes: [github.com/Ganjali717/goyche-mahali]
