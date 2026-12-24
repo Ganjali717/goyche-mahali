@@ -24,7 +24,7 @@ func TestHealth(t *testing.T) {
 	} {
 		w := httptest.NewRecorder()
 		mux := http.NewServeMux()
-		health(mux, ping{c.err})
+		(&Server{DB: ping{c.err}}).health(mux)
 		mux.ServeHTTP(w, httptest.NewRequest(http.MethodGet, c.path, nil))
 		if w.Code != c.want {
 			t.Errorf("%s при %v: %d, ждали %d", c.path, c.err, w.Code, c.want)
