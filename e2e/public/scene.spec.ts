@@ -3,12 +3,15 @@ import { canvasColors, countGl, sceneReady, site } from './site';
 
 test.setTimeout(300_000);
 
+// без видеокарты один кадр на сервере проверок рисуется несколько секунд
+const slow = { timeout: 60_000 };
+
 const total = (live: Record<string, number>) => Object.values(live).reduce((a, b) => a + b, 0);
 
 test('без движения: полёта нет, готовый кадр есть', async ({ page }) => {
   await page.goto('/');
   await sceneReady(page);
-  await expect.poll(() => canvasColors(page)).toBeGreaterThan(20);
+  await expect.poll(() => canvasColors(page), slow).toBeGreaterThan(20);
   const shot = () =>
     page.evaluate(() => document.querySelector<HTMLCanvasElement>('.hero-canvas canvas')!.toDataURL());
   await page.waitForTimeout(1500);
@@ -112,7 +115,7 @@ test('уход со сцены освобождает контекст, возв
   for (let i = 0; i < 2; i++) {
     await page.getByRole('link', { name: 'Tarix', exact: true }).click();
     await expect(page).toHaveURL('/tarix');
-    await expect.poll(() => page.evaluate(() => window.gl.contexts())).toBe(0);
+    await expect.poll(() => page.evaluate(() => window.gl.contexts()), slow).toBe(0);
     await expect(page.locator('canvas')).toHaveCount(0);
     await page.goBack();
     await sceneReady(page);
