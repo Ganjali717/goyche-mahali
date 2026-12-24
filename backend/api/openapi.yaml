@@ -84,6 +84,20 @@ components:
                 - village_slug
                 - fact
             type: object
+        AuditOut:
+            properties:
+                items:
+                    items:
+                        $ref: '#/components/schemas/CmsAuditPageRow'
+                    type: array
+                users:
+                    items:
+                        $ref: '#/components/schemas/UserName'
+                    type: array
+            required:
+                - items
+                - users
+            type: object
         Bootstrap:
             properties:
                 contact:
@@ -123,6 +137,913 @@ components:
                 - villages
                 - people
                 - turnstile_site_key
+            type: object
+        BulkIn:
+            properties:
+                items:
+                    items:
+                        properties:
+                            id:
+                                type: integer
+                            version:
+                                type: integer
+                        required:
+                            - id
+                            - version
+                        type: object
+                    type: array
+                status:
+                    type: string
+            required:
+                - items
+                - status
+            type: object
+        BulkOut:
+            properties:
+                done:
+                    items:
+                        type: integer
+                    type: array
+                failed:
+                    additionalProperties:
+                        type: string
+                    type: object
+            required:
+                - done
+                - failed
+            type: object
+        CmsAccepted:
+            properties:
+                entity:
+                    type: string
+                id:
+                    type: integer
+            required:
+                - entity
+                - id
+            type: object
+        CmsAuditPageRow:
+            properties:
+                action:
+                    type: string
+                at:
+                    format: date-time
+                    type: string
+                detail: {}
+                entity_id:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                entity_type:
+                    type: string
+                id:
+                    type: integer
+                title:
+                    type: string
+                user_name:
+                    type: string
+            required:
+                - id
+                - at
+                - user_name
+                - action
+                - entity_type
+                - entity_id
+                - title
+                - detail
+            type: object
+        CmsCitation:
+            properties:
+                claim:
+                    type: string
+                field:
+                    type: string
+                page:
+                    type: string
+                source_id:
+                    type: integer
+                source_title:
+                    type: string
+            required:
+                - source_id
+                - field
+                - page
+                - claim
+            type: object
+        CmsDecision:
+            properties:
+                body:
+                    type: string
+                note:
+                    type: string
+                rights_checked:
+                    type: boolean
+                title:
+                    type: string
+                village_id:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+            required:
+                - note
+                - rights_checked
+                - title
+                - village_id
+                - body
+            type: object
+        CmsEnrollment:
+            properties:
+                qr:
+                    type: string
+                secret:
+                    type: string
+            required:
+                - secret
+                - qr
+            type: object
+        CmsEntity:
+            properties:
+                fact:
+                    type: boolean
+                fields:
+                    items:
+                        $ref: '#/components/schemas/CmsField'
+                    type: array
+                group:
+                    type: string
+                label:
+                    $ref: '#/components/schemas/CmsL'
+                name:
+                    type: string
+                one:
+                    $ref: '#/components/schemas/CmsL'
+                path:
+                    type: string
+                write:
+                    type: string
+            required:
+                - name
+                - label
+                - one
+                - group
+                - fields
+                - fact
+                - write
+            type: object
+        CmsField:
+            properties:
+                filter:
+                    type: boolean
+                help:
+                    anyOf:
+                        - $ref: '#/components/schemas/CmsL'
+                        - type: "null"
+                kind:
+                    type: string
+                label:
+                    $ref: '#/components/schemas/CmsL'
+                list:
+                    type: boolean
+                max:
+                    anyOf:
+                        - type: number
+                        - type: "null"
+                maxLen:
+                    type: integer
+                min:
+                    anyOf:
+                        - type: number
+                        - type: "null"
+                name:
+                    type: string
+                options:
+                    items:
+                        $ref: '#/components/schemas/CmsOption'
+                    type: array
+                readOnly:
+                    type: boolean
+                ref:
+                    type: string
+                required:
+                    type: boolean
+                translate:
+                    type: boolean
+            required:
+                - name
+                - kind
+                - label
+            type: object
+        CmsFieldTranslation:
+            properties:
+                field:
+                    type: string
+                is_machine:
+                    type: boolean
+                pending:
+                    anyOf:
+                        - type: string
+                        - type: "null"
+                source:
+                    type: string
+                stale:
+                    type: boolean
+                status:
+                    type: string
+                value:
+                    type: string
+            required:
+                - field
+                - source
+                - value
+                - pending
+                - is_machine
+                - status
+                - stale
+            type: object
+        CmsFile:
+            properties:
+                height:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                mime:
+                    type: string
+                name:
+                    type: string
+                public:
+                    type: boolean
+                size:
+                    type: integer
+                url:
+                    type: string
+                width:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+            required:
+                - name
+                - url
+                - mime
+                - width
+                - height
+                - size
+                - public
+            type: object
+        CmsGapsRow:
+            properties:
+                media_without_rights:
+                    type: integer
+                people_unreviewed:
+                    type: integer
+                people_without_source:
+                    type: integer
+                villages_unreviewed:
+                    type: integer
+                villages_without_history:
+                    type: integer
+                villages_without_population:
+                    type: integer
+            required:
+                - villages_without_population
+                - villages_without_history
+                - people_without_source
+                - people_unreviewed
+                - villages_unreviewed
+                - media_without_rights
+            type: object
+        CmsInvite:
+            properties:
+                link:
+                    type: string
+                user_id:
+                    type: integer
+            required:
+                - user_id
+                - link
+            type: object
+        CmsItem:
+            properties:
+                created_at:
+                    format: date-time
+                    type: string
+                created_by:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                data:
+                    additionalProperties: {}
+                    type: object
+                fact:
+                    type: string
+                id:
+                    type: integer
+                labels:
+                    additionalProperties:
+                        type: string
+                    type: object
+                published_at:
+                    anyOf:
+                        - format: date-time
+                          type: string
+                        - type: "null"
+                sources:
+                    type: integer
+                status:
+                    type: string
+                title:
+                    type: string
+                updated_at:
+                    format: date-time
+                    type: string
+                updated_by:
+                    type: string
+                version:
+                    type: integer
+            required:
+                - id
+                - title
+                - data
+                - status
+                - version
+                - created_by
+                - updated_by
+                - created_at
+                - updated_at
+                - published_at
+                - labels
+                - sources
+            type: object
+        CmsL:
+            properties:
+                az:
+                    type: string
+                en:
+                    type: string
+                ru:
+                    type: string
+            required:
+                - az
+                - ru
+                - en
+            type: object
+        CmsMediaUsageRow:
+            properties:
+                entity:
+                    type: string
+                id:
+                    type: integer
+                title:
+                    type: string
+            required:
+                - entity
+                - id
+                - title
+            type: object
+        CmsMenuRow:
+            properties:
+                href:
+                    type: string
+                label_az:
+                    type: string
+                label_en:
+                    type: string
+                label_ru:
+                    type: string
+                place:
+                    type: string
+                visible:
+                    type: boolean
+            required:
+                - place
+                - label_az
+                - label_ru
+                - label_en
+                - href
+                - visible
+            type: object
+        CmsMyDraftsRow:
+            properties:
+                entity_id:
+                    type: integer
+                entity_type:
+                    type: string
+                updated_at:
+                    format: date-time
+                    type: string
+            required:
+                - entity_type
+                - entity_id
+                - updated_at
+            type: object
+        CmsOption:
+            properties:
+                label:
+                    $ref: '#/components/schemas/CmsL'
+                value:
+                    type: string
+            required:
+                - value
+                - label
+            type: object
+        CmsPopRow:
+            properties:
+                fact:
+                    type: string
+                female:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                households:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                imported:
+                    type: boolean
+                male:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                note:
+                    type: string
+                page:
+                    type: string
+                source_id:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                source_title:
+                    type: string
+                total:
+                    type: integer
+                year:
+                    type: integer
+            required:
+                - year
+                - total
+                - male
+                - female
+                - households
+                - source_id
+                - page
+                - note
+                - fact
+                - imported
+            type: object
+        CmsPopulation:
+            properties:
+                by:
+                    type: string
+                rows:
+                    items:
+                        $ref: '#/components/schemas/CmsPopRow'
+                    type: array
+                version:
+                    type: integer
+            required:
+                - version
+                - by
+                - rows
+            type: object
+        CmsRecentChangesRow:
+            properties:
+                action:
+                    type: string
+                at:
+                    format: date-time
+                    type: string
+                entity_id:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                entity_type:
+                    type: string
+                id:
+                    type: integer
+                title:
+                    type: string
+                user_name:
+                    type: string
+            required:
+                - id
+                - at
+                - user_name
+                - action
+                - entity_type
+                - entity_id
+                - title
+            type: object
+        CmsRedirect:
+            properties:
+                created_at:
+                    format: date-time
+                    type: string
+                from_path:
+                    type: string
+                id:
+                    type: integer
+                permanent:
+                    type: boolean
+                to_path:
+                    type: string
+            required:
+                - id
+                - from_path
+                - to_path
+                - permanent
+                - created_at
+            type: object
+        CmsRelative:
+            properties:
+                link_id:
+                    type: integer
+                person_id:
+                    type: integer
+            required:
+                - person_id
+                - link_id
+            type: object
+        CmsRelativeInput:
+            properties:
+                citations:
+                    items:
+                        $ref: '#/components/schemas/CmsCitation'
+                    type: array
+                existing_id:
+                    type: integer
+                fact:
+                    type: string
+                new:
+                    additionalProperties: {}
+                    type: object
+                person_id:
+                    type: integer
+                relation:
+                    type: string
+            required:
+                - person_id
+                - relation
+                - existing_id
+                - new
+                - fact
+                - citations
+            type: object
+        CmsRevision:
+            properties:
+                action:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                id:
+                    type: integer
+                snapshot: {}
+                user_name:
+                    type: string
+                version:
+                    type: integer
+            required:
+                - id
+                - version
+                - action
+                - user_name
+                - created_at
+            type: object
+        CmsSaveInput:
+            properties:
+                citations:
+                    items:
+                        $ref: '#/components/schemas/CmsCitation'
+                    type: array
+                data:
+                    additionalProperties: {}
+                    type: object
+                fact:
+                    type: string
+                version:
+                    type: integer
+            required:
+                - version
+                - data
+                - fact
+                - citations
+            type: object
+        CmsSubmissionsRow:
+            properties:
+                body:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                file_name:
+                    type: string
+                handled_at:
+                    anyOf:
+                        - format: date-time
+                          type: string
+                        - type: "null"
+                handled_by_name:
+                    type: string
+                id:
+                    type: integer
+                kind:
+                    type: string
+                scan:
+                    type: string
+                sender_name:
+                    type: string
+                state:
+                    type: string
+                village:
+                    type: string
+                village_text:
+                    type: string
+            required:
+                - id
+                - kind
+                - sender_name
+                - village_text
+                - body
+                - file_name
+                - scan
+                - state
+                - created_at
+                - handled_at
+                - handled_by_name
+                - village
+            type: object
+        CmsTranslationInput:
+            properties:
+                field:
+                    type: string
+                is_machine:
+                    type: boolean
+                value:
+                    type: string
+            required:
+                - field
+                - value
+                - is_machine
+            type: object
+        CmsTranslationRow:
+            properties:
+                done:
+                    type: integer
+                entity:
+                    type: string
+                id:
+                    type: integer
+                stale:
+                    type: integer
+                title:
+                    type: string
+                total:
+                    type: integer
+                waiting:
+                    type: integer
+            required:
+                - entity
+                - id
+                - title
+                - total
+                - done
+                - waiting
+                - stale
+            type: object
+        CmsTranslations:
+            properties:
+                langs:
+                    additionalProperties:
+                        items:
+                            $ref: '#/components/schemas/CmsFieldTranslation'
+                        type: array
+                    type: object
+                no_machine:
+                    type: boolean
+                title:
+                    type: string
+            required:
+                - title
+                - no_machine
+                - langs
+            type: object
+        CmsTree:
+            properties:
+                cut:
+                    type: boolean
+                links:
+                    items:
+                        $ref: '#/components/schemas/CmsTreeLink'
+                    type: array
+                persons:
+                    items:
+                        $ref: '#/components/schemas/CmsTreePerson'
+                    type: array
+            required:
+                - persons
+                - links
+                - cut
+            type: object
+        CmsTreeLink:
+            properties:
+                a:
+                    type: integer
+                b:
+                    type: integer
+                fact:
+                    type: string
+                id:
+                    type: integer
+                kind:
+                    type: string
+                sources:
+                    type: integer
+                status:
+                    type: string
+                version:
+                    type: integer
+            required:
+                - id
+                - kind
+                - a
+                - b
+                - version
+                - status
+                - fact
+                - sources
+            type: object
+        CmsTreePerson:
+            properties:
+                born_year:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                died_year:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                fact:
+                    type: string
+                gender:
+                    type: string
+                id:
+                    type: integer
+                living:
+                    type: string
+                name:
+                    type: string
+                status:
+                    type: string
+                village:
+                    type: string
+            required:
+                - id
+                - name
+                - born_year
+                - died_year
+                - living
+                - gender
+                - village
+                - status
+                - fact
+            type: object
+        CmsUiText:
+            properties:
+                key:
+                    type: string
+                lang:
+                    type: string
+                value:
+                    type: string
+            required:
+                - key
+                - lang
+                - value
+            type: object
+        CmsUpload:
+            properties:
+                have:
+                    items:
+                        type: integer
+                    type: array
+                id:
+                    type: string
+                part_size:
+                    type: integer
+                parts:
+                    type: integer
+            required:
+                - id
+                - part_size
+                - parts
+                - have
+            type: object
+        CmsUserSessionsRow:
+            properties:
+                created_at:
+                    format: date-time
+                    type: string
+                id:
+                    type: integer
+                ip:
+                    type: string
+                last_seen_at:
+                    format: date-time
+                    type: string
+                user_agent:
+                    type: string
+            required:
+                - id
+                - user_agent
+                - ip
+                - created_at
+                - last_seen_at
+            type: object
+        CmsUsersRow:
+            properties:
+                active:
+                    type: boolean
+                created_at:
+                    format: date-time
+                    type: string
+                email:
+                    type: string
+                has_password:
+                    type: boolean
+                has_totp:
+                    type: boolean
+                id:
+                    type: integer
+                lang:
+                    type: string
+                last_login_at:
+                    anyOf:
+                        - format: date-time
+                          type: string
+                        - type: "null"
+                name:
+                    type: string
+                role:
+                    type: string
+                sessions:
+                    type: integer
+            required:
+                - id
+                - email
+                - name
+                - role
+                - active
+                - lang
+                - created_at
+                - last_login_at
+                - has_password
+                - has_totp
+                - sessions
+            type: object
+        CodeIn:
+            properties:
+                code:
+                    type: string
+            required:
+                - code
+            type: object
+        Created:
+            properties:
+                id:
+                    type: integer
+            required:
+                - id
+            type: object
+        Dashboard:
+            properties:
+                counts:
+                    additionalProperties:
+                        type: integer
+                    type: object
+                drafts:
+                    items:
+                        $ref: '#/components/schemas/CmsMyDraftsRow'
+                    type: array
+                gaps:
+                    $ref: '#/components/schemas/CmsGapsRow'
+                recent:
+                    items:
+                        $ref: '#/components/schemas/CmsRecentChangesRow'
+                    type: array
+                review:
+                    items:
+                        $ref: '#/components/schemas/ReviewRow'
+                    type: array
+                submissions:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+            required:
+                - review
+                - recent
+                - drafts
+                - gaps
+                - counts
+                - submissions
             type: object
         Document:
             properties:
@@ -190,6 +1111,81 @@ components:
                 - village
                 - village_slug
                 - fact
+            type: object
+        DraftIn:
+            properties:
+                base_version:
+                    type: integer
+                data: {}
+            required:
+                - base_version
+                - data
+            type: object
+        DraftOut:
+            properties:
+                base_version:
+                    type: integer
+                data: {}
+                found:
+                    type: boolean
+                updated_at:
+                    anyOf:
+                        - format: date-time
+                          type: string
+                        - type: "null"
+            required:
+                - found
+                - base_version
+                - data
+                - updated_at
+            type: object
+        Duplicate:
+            properties:
+                id:
+                    type: integer
+                title:
+                    type: string
+            required:
+                - id
+                - title
+            type: object
+        EnrollOut:
+            properties:
+                csrf:
+                    type: string
+                email:
+                    type: string
+                id:
+                    type: integer
+                lang:
+                    type: string
+                name:
+                    type: string
+                perms:
+                    items:
+                        type: string
+                    type: array
+                recovery_codes:
+                    items:
+                        type: string
+                    type: array
+                role:
+                    type: string
+                session_id:
+                    type: integer
+                stage:
+                    type: string
+            required:
+                - stage
+                - csrf
+                - id
+                - session_id
+                - name
+                - email
+                - role
+                - lang
+                - perms
+                - recovery_codes
             type: object
         ErrorBody:
             properties:
@@ -328,6 +1324,29 @@ components:
                 - members
                 - fact
             type: object
+        FinishOut:
+            properties:
+                duplicates:
+                    items:
+                        $ref: '#/components/schemas/Duplicate'
+                    type: array
+                item:
+                    $ref: '#/components/schemas/ItemOut'
+            required:
+                - item
+                - duplicates
+            type: object
+        Here:
+            properties:
+                name:
+                    type: string
+                seen_at:
+                    format: date-time
+                    type: string
+            required:
+                - name
+                - seen_at
+            type: object
         History:
             properties:
                 articles:
@@ -367,6 +1386,135 @@ components:
                 - title
                 - note
                 - path
+            type: object
+        InviteIn:
+            properties:
+                password:
+                    type: string
+                token:
+                    type: string
+            required:
+                - token
+                - password
+            type: object
+        ItemOut:
+            properties:
+                can_edit:
+                    type: boolean
+                citations:
+                    items:
+                        $ref: '#/components/schemas/CmsCitation'
+                    type: array
+                created_at:
+                    format: date-time
+                    type: string
+                created_by:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                data:
+                    additionalProperties: {}
+                    type: object
+                fact:
+                    type: string
+                id:
+                    type: integer
+                labels:
+                    additionalProperties:
+                        type: string
+                    type: object
+                next:
+                    items:
+                        type: string
+                    type: array
+                published_at:
+                    anyOf:
+                        - format: date-time
+                          type: string
+                        - type: "null"
+                sources:
+                    type: integer
+                status:
+                    type: string
+                title:
+                    type: string
+                updated_at:
+                    format: date-time
+                    type: string
+                updated_by:
+                    type: string
+                url:
+                    type: string
+                version:
+                    type: integer
+            required:
+                - id
+                - title
+                - data
+                - status
+                - version
+                - created_by
+                - updated_by
+                - created_at
+                - updated_at
+                - published_at
+                - labels
+                - sources
+                - citations
+                - can_edit
+                - next
+                - url
+            type: object
+        LangIn:
+            properties:
+                lang:
+                    type: string
+            required:
+                - lang
+            type: object
+        ListOut:
+            properties:
+                items:
+                    items:
+                        $ref: '#/components/schemas/CmsItem'
+                    type: array
+                page:
+                    type: integer
+                per:
+                    type: integer
+                total:
+                    type: integer
+            required:
+                - items
+                - total
+                - page
+                - per
+            type: object
+        LoginIn:
+            properties:
+                email:
+                    type: string
+                password:
+                    type: string
+            required:
+                - email
+                - password
+            type: object
+        LookupRow:
+            properties:
+                id:
+                    type: integer
+                note:
+                    type: string
+                status:
+                    type: string
+                title:
+                    type: string
+            required:
+                - id
+                - title
+                - note
+                - status
             type: object
         Media:
             properties:
@@ -422,6 +1570,15 @@ components:
                 - village_slug
                 - fact
                 - variants
+            type: object
+        MenuBody:
+            properties:
+                items:
+                    items:
+                        $ref: '#/components/schemas/CmsMenuRow'
+                    type: array
+            required:
+                - items
             type: object
         MenuItem:
             properties:
@@ -491,6 +1648,24 @@ components:
                 - note
                 - fact
             type: object
+        None:
+            properties: {}
+            required: []
+            type: object
+        NoteIn:
+            properties:
+                note:
+                    type: string
+            required:
+                - note
+            type: object
+        OkBody:
+            properties:
+                ok:
+                    type: boolean
+            required:
+                - ok
+            type: object
         Page:
             properties:
                 body:
@@ -506,6 +1681,16 @@ components:
                 - title
                 - summary
                 - body
+            type: object
+        PasswordIn:
+            properties:
+                old_password:
+                    type: string
+                password:
+                    type: string
+            required:
+                - old_password
+                - password
             type: object
         Person:
             properties:
@@ -732,6 +1917,18 @@ components:
                 - page
                 - fact
             type: object
+        PopulationIn:
+            properties:
+                rows:
+                    items:
+                        $ref: '#/components/schemas/CmsPopRow'
+                    type: array
+                version:
+                    type: integer
+            required:
+                - version
+                - rows
+            type: object
         Rayon:
             properties:
                 center_now:
@@ -793,6 +1990,82 @@ components:
                 - to
                 - permanent
             type: object
+        RedirectIn:
+            properties:
+                from_path:
+                    type: string
+                permanent:
+                    type: boolean
+                to_path:
+                    type: string
+            required:
+                - from_path
+                - to_path
+                - permanent
+            type: object
+        RestoreIn:
+            properties:
+                revision_id:
+                    type: integer
+                version:
+                    type: integer
+            required:
+                - revision_id
+                - version
+            type: object
+        ReviewRow:
+            properties:
+                by:
+                    type: string
+                entity:
+                    type: string
+                id:
+                    type: integer
+                title:
+                    type: string
+                updated_at:
+                    format: date-time
+                    type: string
+            required:
+                - entity
+                - id
+                - title
+                - by
+                - updated_at
+            type: object
+        SessionInfo:
+            properties:
+                csrf:
+                    type: string
+                email:
+                    type: string
+                id:
+                    type: integer
+                lang:
+                    type: string
+                name:
+                    type: string
+                perms:
+                    items:
+                        type: string
+                    type: array
+                role:
+                    type: string
+                session_id:
+                    type: integer
+                stage:
+                    type: string
+            required:
+                - stage
+                - csrf
+                - id
+                - session_id
+                - name
+                - email
+                - role
+                - lang
+                - perms
+            type: object
         Source:
             properties:
                 archive_ref:
@@ -831,6 +2104,155 @@ components:
                 - field
                 - page
                 - claim
+            type: object
+        StatusIn:
+            properties:
+                status:
+                    type: string
+                version:
+                    type: integer
+            required:
+                - version
+                - status
+            type: object
+        SubmissionList:
+            properties:
+                counts:
+                    additionalProperties:
+                        type: integer
+                    type: object
+                items:
+                    items:
+                        $ref: '#/components/schemas/CmsSubmissionsRow'
+                    type: array
+            required:
+                - items
+                - counts
+            type: object
+        SubmissionOut:
+            properties:
+                body:
+                    type: string
+                contact:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                file_mime:
+                    type: string
+                file_name:
+                    type: string
+                file_size:
+                    type: integer
+                file_url:
+                    type: string
+                handled_at:
+                    anyOf:
+                        - format: date-time
+                          type: string
+                        - type: "null"
+                handled_by:
+                    type: string
+                id:
+                    type: integer
+                kind:
+                    type: string
+                lang:
+                    type: string
+                note:
+                    type: string
+                result_id:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                result_type:
+                    type: string
+                rights_checked:
+                    type: boolean
+                scan:
+                    type: string
+                sender_name:
+                    type: string
+                state:
+                    type: string
+                village:
+                    type: string
+                village_id:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                village_text:
+                    type: string
+            required:
+                - id
+                - kind
+                - sender_name
+                - contact
+                - village_text
+                - village_id
+                - village
+                - body
+                - lang
+                - state
+                - file_name
+                - file_mime
+                - file_size
+                - file_url
+                - scan
+                - rights_checked
+                - note
+                - result_type
+                - result_id
+                - handled_by
+                - handled_at
+                - created_at
+            type: object
+        TextIn:
+            properties:
+                key:
+                    type: string
+                lang:
+                    type: string
+                value:
+                    type: string
+            required:
+                - key
+                - lang
+                - value
+            type: object
+        TransferIn:
+            properties:
+                password:
+                    type: string
+                user_id:
+                    type: integer
+            required:
+                - user_id
+                - password
+            type: object
+        TranslateIn:
+            properties:
+                fields:
+                    items:
+                        $ref: '#/components/schemas/CmsTranslationInput'
+                    type: array
+                publish:
+                    type: boolean
+            required:
+                - fields
+                - publish
+            type: object
+        TranslationList:
+            properties:
+                items:
+                    items:
+                        $ref: '#/components/schemas/CmsTranslationRow'
+                    type: array
+                total:
+                    type: integer
+            required:
+                - items
+                - total
             type: object
         TreeLink:
             properties:
@@ -873,6 +2295,71 @@ components:
                 - born
                 - died
                 - fact
+            type: object
+        UploadIn:
+            properties:
+                file_name:
+                    type: string
+                size:
+                    type: integer
+            required:
+                - file_name
+                - size
+            type: object
+        UsageRow:
+            properties:
+                entity:
+                    type: string
+                field:
+                    type: string
+                id:
+                    type: integer
+                page:
+                    type: string
+                title:
+                    type: string
+            required:
+                - entity
+                - id
+                - title
+                - field
+                - page
+            type: object
+        UserEdit:
+            properties:
+                active:
+                    type: boolean
+                name:
+                    type: string
+                role:
+                    type: string
+            required:
+                - name
+                - role
+                - active
+            type: object
+        UserIn:
+            properties:
+                email:
+                    type: string
+                name:
+                    type: string
+                role:
+                    type: string
+            required:
+                - email
+                - name
+                - role
+            type: object
+        UserName:
+            properties:
+                id:
+                    type: integer
+                name:
+                    type: string
+            required:
+                - id
+                - name
             type: object
         Variant:
             properties:
@@ -1082,6 +2569,1941 @@ info:
     version: "1"
 openapi: 3.1.0
 paths:
+    /api/cms/v1/audit:
+        get:
+            parameters:
+                - in: query
+                  name: user
+                  schema:
+                    type: string
+                - in: query
+                  name: entity
+                  schema:
+                    type: string
+                - in: query
+                  name: action
+                  schema:
+                    type: string
+                - in: query
+                  name: before
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/AuditOut'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Журнал действий
+            x-permission: audit
+    /api/cms/v1/auth/code:
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CodeIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SessionInfo'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Код из приложения или запасной код
+    /api/cms/v1/auth/enroll:
+        get:
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CmsEnrollment'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: QR-код для приложения
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CodeIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/EnrollOut'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Включить код и получить запасные
+    /api/cms/v1/auth/invite:
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/InviteIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Задать пароль по ссылке
+    /api/cms/v1/auth/login:
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/LoginIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SessionInfo'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Адрес и пароль
+    /api/cms/v1/auth/logout:
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/None'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Выйти
+    /api/cms/v1/auth/session:
+        get:
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SessionInfo'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Кто вошёл
+    /api/cms/v1/bulk/{entity}:
+        post:
+            parameters:
+                - in: path
+                  name: entity
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/BulkIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BulkOut'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Сменить статус у нескольких материалов
+            x-permission: content.write
+    /api/cms/v1/content/{entity}:
+        get:
+            parameters:
+                - in: path
+                  name: entity
+                  required: true
+                  schema:
+                    type: string
+                - in: query
+                  name: q
+                  schema:
+                    type: string
+                - in: query
+                  name: status
+                  schema:
+                    type: string
+                - in: query
+                  name: fact
+                  schema:
+                    type: string
+                - in: query
+                  name: sort
+                  schema:
+                    type: string
+                - in: query
+                  name: page
+                  schema:
+                    type: string
+                - in: query
+                  name: per
+                  schema:
+                    type: string
+                - in: query
+                  name: mine
+                  schema:
+                    type: string
+                - in: query
+                  name: no_source
+                  schema:
+                    type: string
+                - in: query
+                  name: no_population
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListOut'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: 'Список материалов; фильтр по полю: f.<поле>=значение'
+            x-permission: content.read
+        post:
+            parameters:
+                - in: path
+                  name: entity
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CmsSaveInput'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ItemOut'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Создать черновик
+            x-permission: content.write
+    /api/cms/v1/content/{entity}/{id}:
+        get:
+            parameters:
+                - in: path
+                  name: entity
+                  required: true
+                  schema:
+                    type: string
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ItemOut'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Материал с источниками
+            x-permission: content.read
+        put:
+            parameters:
+                - in: path
+                  name: entity
+                  required: true
+                  schema:
+                    type: string
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CmsSaveInput'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ItemOut'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Сохранить
+            x-permission: content.write
+    /api/cms/v1/content/{entity}/{id}/restore:
+        post:
+            parameters:
+                - in: path
+                  name: entity
+                  required: true
+                  schema:
+                    type: string
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/RestoreIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ItemOut'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Вернуть прошлую версию
+            x-permission: content.write
+    /api/cms/v1/content/{entity}/{id}/revisions:
+        get:
+            parameters:
+                - in: path
+                  name: entity
+                  required: true
+                  schema:
+                    type: string
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/CmsRevision'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: История версий
+            x-permission: content.read
+    /api/cms/v1/content/{entity}/{id}/status:
+        post:
+            parameters:
+                - in: path
+                  name: entity
+                  required: true
+                  schema:
+                    type: string
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/StatusIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ItemOut'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Сменить статус
+            x-permission: content.write
+    /api/cms/v1/dashboard:
+        get:
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Dashboard'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Главная страница CMS
+            x-permission: content.read
+    /api/cms/v1/drafts:
+        get:
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/CmsMyDraftsRow'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Мои несохранённые правки
+            x-permission: content.write
+    /api/cms/v1/drafts/{entity}/{id}:
+        delete:
+            parameters:
+                - in: path
+                  name: entity
+                  required: true
+                  schema:
+                    type: string
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/None'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Удалить автосохранение
+            x-permission: content.write
+        get:
+            parameters:
+                - in: path
+                  name: entity
+                  required: true
+                  schema:
+                    type: string
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/DraftOut'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Автосохранённая форма
+            x-permission: content.write
+        put:
+            parameters:
+                - in: path
+                  name: entity
+                  required: true
+                  schema:
+                    type: string
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/DraftIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Автосохранить форму
+            x-permission: content.write
+    /api/cms/v1/export/{entity}/{format}:
+        get:
+            parameters:
+                - in: path
+                  name: entity
+                  required: true
+                  schema:
+                    type: string
+                - in: path
+                  name: format
+                  required: true
+                  schema:
+                    type: string
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+                - in: query
+                  name: q
+                  schema:
+                    type: string
+                - in: query
+                  name: status
+                  schema:
+                    type: string
+                - in: query
+                  name: fact
+                  schema:
+                    type: string
+                - in: query
+                  name: sort
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Выгрузка списка (те же фильтры) в csv, xlsx или pdf; entity=population выгружает население
+            x-permission: export
+    /api/cms/v1/lookup/{entity}:
+        get:
+            parameters:
+                - in: path
+                  name: entity
+                  required: true
+                  schema:
+                    type: string
+                - in: query
+                  name: q
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/LookupRow'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Подсказка для поля-ссылки
+            x-permission: content.read
+    /api/cms/v1/me/lang:
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/LangIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Язык интерфейса
+            x-permission: self
+    /api/cms/v1/me/password:
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/PasswordIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Сменить свой пароль
+            x-permission: self
+    /api/cms/v1/me/sessions:
+        get:
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/CmsUserSessionsRow'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Мои сеансы
+            x-permission: self
+    /api/cms/v1/me/sessions/{id}:
+        delete:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/None'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Закрыть свой сеанс
+            x-permission: self
+    /api/cms/v1/media-files:
+        get:
+            parameters:
+                - in: query
+                  name: ids
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                additionalProperties:
+                                    items:
+                                        $ref: '#/components/schemas/CmsFile'
+                                    type: array
+                                type: object
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Ссылки на копии файлов, ids через запятую
+            x-permission: content.read
+    /api/cms/v1/media-usage/{id}:
+        get:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/CmsMediaUsageRow'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Где используется файл
+            x-permission: content.read
+    /api/cms/v1/menu:
+        get:
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/MenuBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Меню сайта
+            x-permission: site
+        put:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/MenuBody'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Сохранить меню целиком
+            x-permission: site
+    /api/cms/v1/ownership:
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/TransferIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Передать владение
+            x-permission: ownership
+    /api/cms/v1/presence/{entity}/{id}:
+        post:
+            parameters:
+                - in: path
+                  name: entity
+                  required: true
+                  schema:
+                    type: string
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/None'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/Here'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Я здесь; в ответ те, кто открыл тот же материал
+            x-permission: content.write
+    /api/cms/v1/redirects:
+        get:
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/CmsRedirect'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Переехавшие адреса
+            x-permission: site
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/RedirectIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Добавить или изменить переезд
+            x-permission: site
+    /api/cms/v1/redirects/{id}:
+        delete:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/None'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Убрать переезд
+            x-permission: site
+    /api/cms/v1/schema:
+        get:
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/CmsEntity'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: 'Описание материалов: по нему строятся списки и формы'
+            x-permission: content.read
+    /api/cms/v1/settings:
+        get:
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                additionalProperties:
+                                    additionalProperties:
+                                        type: string
+                                    type: object
+                                type: object
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Тема и контакты
+            x-permission: site
+    /api/cms/v1/settings/{key}:
+        put:
+            parameters:
+                - in: path
+                  name: key
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            additionalProperties:
+                                type: string
+                            type: object
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Сохранить тему или контакты
+            x-permission: site
+    /api/cms/v1/source-usage/{id}:
+        get:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/UsageRow'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Где используется источник
+            x-permission: content.read
+    /api/cms/v1/submissions:
+        get:
+            parameters:
+                - in: query
+                  name: state
+                  schema:
+                    type: string
+                - in: query
+                  name: kind
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SubmissionList'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Очередь народного архива
+            x-permission: submissions
+    /api/cms/v1/submissions/{id}:
+        get:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SubmissionOut'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Заявка
+            x-permission: submissions
+    /api/cms/v1/submissions/{id}/accept:
+        post:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CmsDecision'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CmsAccepted'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Превратить заявку в материал
+            x-permission: submissions
+    /api/cms/v1/submissions/{id}/file:
+        get:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Файл заявки
+            x-permission: submissions
+    /api/cms/v1/submissions/{id}/reject:
+        post:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/NoteIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Отклонить с причиной
+            x-permission: submissions
+    /api/cms/v1/submissions/{id}/take:
+        post:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/NoteIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Взять в работу
+            x-permission: submissions
+    /api/cms/v1/texts:
+        get:
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/CmsUiText'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Надписи, которые поменял редактор
+            x-permission: pages
+        put:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/TextIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Поменять надпись; пустая возвращает исходную
+            x-permission: pages
+    /api/cms/v1/translations/{entity}:
+        get:
+            parameters:
+                - in: path
+                  name: entity
+                  required: true
+                  schema:
+                    type: string
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+                - in: query
+                  name: state
+                  schema:
+                    type: string
+                - in: query
+                  name: q
+                  schema:
+                    type: string
+                - in: query
+                  name: page
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/TranslationList'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Что переведено, а что нет
+            x-permission: content.read
+    /api/cms/v1/translations/{entity}/{id}:
+        get:
+            parameters:
+                - in: path
+                  name: entity
+                  required: true
+                  schema:
+                    type: string
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CmsTranslations'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Переводы материала рядом с оригиналом
+            x-permission: content.read
+    /api/cms/v1/translations/{entity}/{id}/{lang}:
+        put:
+            parameters:
+                - in: path
+                  name: entity
+                  required: true
+                  schema:
+                    type: string
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+                - in: path
+                  name: lang
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/TranslateIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CmsTranslations'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Сохранить или опубликовать перевод
+            x-permission: translate
+    /api/cms/v1/tree:
+        get:
+            parameters:
+                - in: query
+                  name: person
+                  schema:
+                    type: string
+                - in: query
+                  name: family
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CmsTree'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Все связанные с человеком или родом
+            x-permission: content.read
+    /api/cms/v1/tree/relative:
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CmsRelativeInput'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CmsRelative'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Добавить родителя, ребёнка или супруга
+            x-permission: content.write
+    /api/cms/v1/uploads:
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UploadIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CmsUpload'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Начать загрузку файла частями
+            x-permission: media.write
+    /api/cms/v1/uploads/{id}:
+        get:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CmsUpload'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Какие части уже приняты
+            x-permission: media.write
+    /api/cms/v1/uploads/{id}/finish:
+        post:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CmsSaveInput'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/FinishOut'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Собрать файл и создать материал
+            x-permission: media.write
+    /api/cms/v1/uploads/{id}/parts/{n}:
+        put:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+                - in: path
+                  name: "n"
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Часть файла, тело — байты
+            x-permission: media.write
+    /api/cms/v1/users:
+        get:
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/CmsUsersRow'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Пользователи
+            x-permission: users
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UserIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CmsInvite'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Пригласить пользователя
+            x-permission: users
+    /api/cms/v1/users/{id}:
+        put:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UserEdit'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Имя, роль, доступ
+            x-permission: users
+    /api/cms/v1/users/{id}/close-sessions:
+        post:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/None'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Закрыть все сеансы пользователя
+            x-permission: users
+    /api/cms/v1/users/{id}/invite:
+        post:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/None'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CmsInvite'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Новая ссылка для пароля
+            x-permission: users
+    /api/cms/v1/users/{id}/reset-code:
+        post:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/None'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OkBody'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: 'Телефон потерян: настроить код заново'
+            x-permission: users
+    /api/cms/v1/users/{id}/sessions:
+        get:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/CmsUserSessionsRow'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Сеансы пользователя
+            x-permission: users
+    /api/cms/v1/villages/{id}/population:
+        get:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CmsPopulation'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Население по годам
+            x-permission: content.read
+        put:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/PopulationIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CmsPopulation'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Сохранить таблицу населения
+            x-permission: content.write
+    /api/cms/v1/villages/{id}/population/restore:
+        post:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/RestoreIn'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CmsPopulation'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Вернуть прошлую таблицу
+            x-permission: content.write
+    /api/cms/v1/villages/{id}/population/revisions:
+        get:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/CmsRevision'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: История таблицы населения
+            x-permission: content.read
     /api/v1/articles:
         get:
             parameters:
@@ -1504,6 +4926,22 @@ paths:
                                 $ref: '#/components/schemas/ErrorBody'
                     description: Готово
             summary: 'Меню, тема, тексты, районы и сёла: всё, что нужно каждой странице'
+    /api/v1/submissions:
+        post:
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Created'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Форма «Поделитесь», multipart/form-data
     /api/v1/villages/{slug}:
         get:
             parameters:

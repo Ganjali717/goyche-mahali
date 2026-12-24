@@ -213,6 +213,10 @@ func (e Entity) crossCheck(v map[string]any, errs FieldErrors) {
 	order("born_year", "died_year")
 	order("year_from", "year_to")
 	switch e.Name {
+	case "rayon":
+		if v["sort"] == nil {
+			v["sort"] = int64(0)
+		}
 	case "person":
 		if v["living"] == "yes" && v["died_year"] != nil {
 			errs["living"] = "living_with_death_year"
@@ -260,3 +264,6 @@ func YearsConflict(parentBorn, childBorn int) error {
 	}
 	return nil
 }
+
+// Check проверяет одно значение по правилам поля: так проверяются переводы.
+func (f Field) Check(v any, sanitize func(string) string) (any, string) { return f.clean(v, sanitize) }
