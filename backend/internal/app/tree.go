@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	"errors"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 
@@ -120,7 +121,7 @@ func (c *Content) AddRelative(ctx context.Context, actor domain.Actor, in Relati
 					in.New[k] = anchor.Data[k]
 				}
 			}
-			it, err := c.CreateTx(ctx, tx, actor, person, SaveInput{Data: in.New, Fact: in.Fact, Citations: in.Citations}, status)
+			it, err := c.CreateTx(ctx, tx, actor, person, SaveInput{Data: in.New, Fact: in.Fact, Citations: in.Citations}, forNew(in.New, status))
 			if err != nil {
 				return err
 			}
@@ -146,6 +147,20 @@ func (c *Content) AddRelative(ctx context.Context, actor domain.Actor, in Relati
 		return err
 	})
 	return out, explain(err)
+}
+
+// forNew: имя живого человека или того, о ком это неизвестно, не выходит на сайт само собой.
+// Карточка остаётся черновиком, пока редактор не отметит согласие и не опубликует её.
+func forNew(data map[string]any, status domain.Status) domain.Status {
+	year := func(name string) int { v, _ := data[name].(float64); return int(v) }
+	living, _ := data["living"].(string)
+	by, _ := data["consent_by"].(string)
+	on, _ := data["consent_on"].(string)
+	life := domain.Life{Living: living, Born: year("born_year"), Died: year("died_year"), Consent: by != "" && on != ""}
+	if life.Protected(time.Now().Year()) {
+		return domain.StatusDraft
+	}
+	return status
 }
 
 // revive возвращает из архива связь, которую когда-то убрали: второй такой же в базе быть не может.

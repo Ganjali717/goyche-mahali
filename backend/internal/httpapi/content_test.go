@@ -193,6 +193,16 @@ func TestFamilyTree(t *testing.T) {
 		t.Error("связь не создана, а лишний человек остался")
 	}
 
+	// ребёнок, о котором неизвестно, жив ли он, на сайт сам не попадает
+	kid := add(200, app.RelativeInput{PersonID: father, Relation: "child", New: m{"name_az": "Uşaq", "born_year": 2015}})
+	site[errorBody](b, 404, "/people/usaq")
+	k := body[itemOut](t, a.want(200, "GET", "/content/person/"+itoa(kid.PersonID), nil))
+	if k.Status != domain.StatusDraft {
+		t.Errorf("карточка живого человека: %s", k.Status)
+	}
+	k, _ = a.save(200, "person", k, m{"consent_by": "atası", "consent_on": "2026-12-01"})
+	a.status("person", a.status("person", k, domain.StatusPublished), domain.StatusArchived)
+
 	tree := body[app.Tree](t, a.want(200, "GET", "/tree?person="+itoa(noYear), nil))
 	if len(tree.Persons) != 5 || len(tree.Links) != 4 {
 		t.Fatalf("дерево: людей %d, связей %d", len(tree.Persons), len(tree.Links))
