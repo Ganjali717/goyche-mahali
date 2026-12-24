@@ -223,6 +223,9 @@ func (s *Site) Sitemap(ctx context.Context) ([]SitemapEntry, error) {
 	sql := "SELECT '/' || g.slug, g.updated_at FROM page g WHERE g.status = 'published'"
 	for _, x := range [][2]string{{"rayon", "rayon"}, {"village", "kend"}, {"person", "insan"}, {"family", "nesil"}, {"article", "yazi"}, {"place", "yer"}, {"document", "sened"}} {
 		sql += " UNION ALL SELECT '/" + x[1] + "/' || t.slug, t.updated_at FROM " + x[0] + " t WHERE " + s.vis("t")
+		if x[0] == "family" {
+			sql += " AND t.id IN (SELECT f.id FROM family f WHERE " + s.familyVis() + ")"
+		}
 	}
 	return collect[SitemapEntry](ctx, s.q(), sql+" ORDER BY 1")
 }
