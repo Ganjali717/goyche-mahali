@@ -23,8 +23,10 @@ func Spec() ([]byte, error) {
 	paths := obj{}
 	for _, r := range (&Server{}).routes() {
 		op := obj{"summary": r.Summary, "responses": obj{"200": b.response(r.Out), "default": b.response(errorBody{})}}
-		if r.Perm != "" {
+		if r.Perm != "" || r.Stage == stagePasswd {
 			op["security"] = []any{obj{"session": []any{}}}
+		}
+		if r.Perm != "" {
 			op["x-permission"] = string(r.Perm)
 		}
 		params := []any{}

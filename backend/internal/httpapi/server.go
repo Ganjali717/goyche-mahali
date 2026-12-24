@@ -7,9 +7,13 @@ import (
 	"log/slog"
 	"net/http"
 	"runtime/debug"
+	"slices"
 	"strings"
 	"time"
 
+	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/postgres"
+	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/postgres/gen"
+	"github.com/Ganjali717/goyche-mahali/backend/internal/app"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/config"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/public"
 )
@@ -22,7 +26,11 @@ type Server struct {
 	Config config.Config
 	DB     Pinger
 	Site   *public.Site
+	Store  *postgres.Store
+	Auth   *app.Auth
 }
+
+func (s *Server) queries() *gen.Queries { return gen.New(s.Store.Pool) }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
@@ -49,7 +57,7 @@ func (s *Server) health(mux *http.ServeMux) {
 }
 
 func (s *Server) routes() []route {
-	return s.publicRoutes()
+	return slices.Concat(s.publicRoutes(), s.authRoutes(), s.userRoutes())
 }
 
 func (s *Server) handle(r route) http.Handler {
@@ -58,7 +66,12 @@ func (s *Server) handle(r route) http.Handler {
 		if strings.ContainsRune(req.URL.Path, 0) || strings.Contains(req.URL.RawQuery, "%00") { // PostgreSQL такой байт не принимает
 			err = fail(http.StatusBadRequest, "bad_request")
 		} else {
-			err = r.Handle(w, req)
+			if strings.HasPrefix(r.Path, cmsPrefix) {
+				req, err = s.guard(r, w, req)
+			}
+			if err == nil {
+				err = r.Handle(w, req)
+			}
 		}
 		if err != nil {
 			writeError(w, req, err)

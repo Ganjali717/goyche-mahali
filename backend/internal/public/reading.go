@@ -211,7 +211,7 @@ type Redirect struct {
 func (s *Site) Redirect(ctx context.Context, path string) (Redirect, error) {
 	var r Redirect
 	err := s.q().QueryRow(ctx, "SELECT to_path, permanent FROM redirect WHERE from_path = $1", path).Scan(&r.To, &r.Permanent)
-	return r, notFound(err)
+	return r, postgres.NotFound(err)
 }
 
 type SitemapEntry struct {

@@ -21,7 +21,8 @@ format: deps ## привести код к формату
 	cd backend && golangci-lint fmt ./...
 	cd frontend && npm run format
 
-generate: deps ## openapi.yaml из кода Go и типы TypeScript из него
+generate: deps ## запросы sqlc, openapi.yaml из кода Go и типы TypeScript из него
+	cd backend && $$(go env GOPATH)/bin/sqlc generate
 	cd backend && go run ./cmd/apispec > api/openapi.yaml.tmp && mv api/openapi.yaml.tmp api/openapi.yaml
 	cd frontend && npx openapi-typescript ../backend/api/openapi.yaml -o src/shared/api.gen.ts
 
