@@ -562,6 +562,7 @@ export const az = {
   'sub.done.reject': 'Göndəriş rədd olundu',
   'sub.done.accept': 'Material yaradıldı, redaktorun yoxlamasını gözləyir',
   'sub.already': 'Bu göndərişi artıq başqası qəbul edib',
+  'sub.taken': 'Bu göndərişi artıq {who} işə götürüb',
   'sub.result': 'Bu göndərişdən material yaradılıb.',
   'sub.openResult': 'Materialı aç: {what}',
   'sub.scanning': 'Fayl hələ viruslara yoxlanılır: {name}. Bir neçə dəqiqədən sonra baxın.',

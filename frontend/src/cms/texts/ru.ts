@@ -562,6 +562,7 @@ export const ru: Record<keyof typeof az, string> = {
   'sub.done.reject': 'Заявка отклонена',
   'sub.done.accept': 'Материал создан и ждёт проверки редактором',
   'sub.already': 'Эту заявку уже принял кто-то другой',
+  'sub.taken': 'Эту заявку уже разбирает {who}',
   'sub.result': 'Из этой заявки создан материал.',
   'sub.openResult': 'Открыть материал: {what}',
   'sub.scanning': 'Файл ещё проверяется на вирусы: {name}. Загляните через несколько минут.',

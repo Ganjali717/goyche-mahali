@@ -85,7 +85,8 @@ func (s *Server) sitemap(w http.ResponseWriter, r *http.Request) error {
 		NS      string       `xml:"xmlns,attr"`
 		URLs    []sitemapURL `xml:"url"`
 	}{NS: "http://www.sitemaps.org/schemas/sitemap/0.9"}
-	for _, p := range []string{"/", "/insanlar", "/nesiller", "/tarix", "/medeniyyet", "/mediateka", "/xatire"} {
+	for _, p := range []string{"/", "/insanlar", "/nesiller", "/tarix", "/medeniyyet", "/medeniyyet/sive", "/medeniyyet/adetler", "/medeniyyet/metbex",
+		"/medeniyyet/senetkarliq", "/medeniyyet/folklor", "/mediateka", "/mediateka/biblioqrafiya", "/xatire"} {
 		out.URLs = append(out.URLs, sitemapURL{Loc: s.Config.PublicURL + p})
 	}
 	for _, e := range list {
