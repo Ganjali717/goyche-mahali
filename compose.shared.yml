@@ -19,7 +19,8 @@ services:
     networks:
       scan: { aliases: [clamav] }
       out: {}
-    mem_limit: 1100m
+    # Базы 974 МБ, остальное под кэш проверяемого файла: впритык ядро убивает clamd.
+    mem_limit: 1280m
     # Если памяти всё же не хватит, ядро выберет его, а не базу и не сайт.
     oom_score_adj: 900
     logging:
