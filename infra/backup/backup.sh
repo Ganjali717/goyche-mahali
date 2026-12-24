@@ -29,6 +29,9 @@ die() { echo "ОШИБКА: $*" >&2; exit 1; }
 bucket() { echo "r2:${BACKUP_BUCKET:?}"; }
 r() { rclone --config /dev/null --log-level ERROR --retries 3 --low-level-retries 5 --timeout 60s --contimeout 15s "$@"; }
 
+# Предупреждение про квантовые компьютеры выбор не меняет: SSH-ключи обычные.
+encrypt() { age -e -R "$work/recipients" 2> >(grep -v pq-warning >&2 || true); }
+
 owner_recipients() {
   [[ -n ${BACKUP_RECIPIENTS:-} ]] || die "нет ключа владельца: без него бэкап не открыть, если сервер погибнет. См. docs/SECRETS.md"
   tr ';' '\n' <<<"$BACKUP_RECIPIENTS" | sed '/^[[:space:]]*$/d'
@@ -99,7 +102,7 @@ cmd_run() {
   install -d "$work/new"
   dump "$work/new"
   file=$work/$name
-  tar -c -C "$work/new" db.dump counts.tsv | age -e -R "$work/recipients" >"$file" || die "шифрование: проверьте ключ владельца"
+  tar -c -C "$work/new" db.dump counts.tsv | encrypt >"$file" || die "шифрование: проверьте ключ владельца"
   rm -rf "$work/new"
   size=$(stat -c %s "$file")
   r copyto "$file" "$(bucket)/db/daily/$name"
@@ -193,7 +196,7 @@ cmd_secrets() {
   local name
   name=$(date -u +%Y-%m-%d).env.age
   owner_recipients >"$work/recipients"
-  age -e -R "$work/recipients" >"$work/s.age" || die "шифрование: проверьте ключ владельца"
+  encrypt >"$work/s.age" || die "шифрование: проверьте ключ владельца"
   [[ $(stat -c %s "$work/s.age") -gt 300 ]] || die "файл секретов пуст"
   r copyto "$work/s.age" "$(bucket)/secrets/$name"
   say "секреты сохранены, открыть может только владелец: secrets/$name"
