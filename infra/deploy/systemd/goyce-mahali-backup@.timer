@@ -1,0 +1,11 @@
+[Unit]
+Description=Göyçə Mahalı: ежедневный бэкап %i
+
+[Timer]
+# 02:15 в Баку
+OnCalendar=*-*-* 22:15:00 UTC
+RandomizedDelaySec=10m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -12,7 +12,7 @@ acc=$(printf 'a%.0s' {1..32})
 r2id=$(openssl rand -hex 16)
 r2key=$(openssl rand -hex 32)
 
-out=$(printf '%s\n' https://bad staging.example.az example.az "$acc" a@example.com,b@example.com '' '' '' | "$s" staging 2>&1) || die "$out"
+out=$(printf '%s\n' https://bad staging.example.az example.az "$acc" a@example.com,b@example.com '' '' '' '' '' | "$s" staging 2>&1) || die "$out"
 [[ $(stat -c %a "$f") == 600 ]] || die "права $(stat -c %a "$f")"
 for k in SESSION_KEY TOTP_KEY MEDIA_SIGNING_KEY; do
   v=$(sed -n "s/^$k=//p" "$f")
@@ -22,18 +22,18 @@ done
 grep -q 'НЕТ   R2_SECRET_ACCESS_KEY' <<<"$out" || die "не сказано, чего не хватает"
 
 before=$(sha256sum "$f")
-printf '\n\n\n' | "$s" staging >/dev/null 2>&1
+printf '\n\n\n\n\n' | "$s" staging >/dev/null 2>&1
 [[ $(sha256sum "$f") == "$before" ]] || die "повторный запуск что-то изменил"
 
-out=$(printf '%s\n' "$r2id" "$r2key" '' | "$s" staging 2>&1)
+out=$(printf '%s\n' "$r2id" "$r2key" '' '' '' | "$s" staging 2>&1)
 grep -qx "R2_SECRET_ACCESS_KEY=$r2key" "$f" || die "ключ R2 не записан"
 if grep -qF "$r2key" <<<"$out"; then die "ключ R2 показан на экране"; fi
 
 # shellcheck disable=SC2016
-if printf 'smtp://u:pa$$w@h:587\n' | "$s" staging >/dev/null 2>&1; then die "принят знак доллара"; fi
+if printf '\n\nsmtp://u:pa$$w@h:587\n' | "$s" staging >/dev/null 2>&1; then die "принят знак доллара"; fi
 if "$s" staging --replace TOTP_KEY </dev/null >/dev/null 2>&1; then die "TOTP_KEY заменён"; fi
 new=$(openssl rand -hex 32)
-printf '%s\n' "$new" '' | "$s" staging --replace R2_SECRET_ACCESS_KEY >/dev/null 2>&1
+printf '%s\n' "$new" '' '' '' | "$s" staging --replace R2_SECRET_ACCESS_KEY >/dev/null 2>&1
 grep -qx "R2_SECRET_ACCESS_KEY=$new" "$f" || die "замена не сработала"
 [[ $(grep -c '^R2_SECRET_ACCESS_KEY=' "$f") == 1 ]] || die "две строки одного ключа"
 
