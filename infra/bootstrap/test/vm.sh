@@ -19,7 +19,7 @@ fi
 tar cz infra | "$vm" ssh 'mkdir -p /root/repo && tar xz -C /root/repo'
 
 as_root() { VM_USER=goyce "$vm" ssh "sudo bash -euo pipefail -c $(printf '%q' "$1")"; }
-if ! "$vm" ssh /root/repo/infra/bootstrap/run.sh 2>&1 | tee /dev/stderr | grep -q '^Готово'; then
+if ! "$vm" ssh /root/repo/infra/bootstrap/run.sh; then
   # Допустима одна просьба: перезагрузиться в новое ядро и запустить снова.
   as_root 'rpm -q kernel-modules-extra && ! modprobe -nq xt_addrtype' || {
     as_root 'systemctl --failed --no-legend; journalctl -b -p warning --no-pager | tail -40' >&2 || true
