@@ -51,7 +51,6 @@ print(f"файл 300 МБ проверен за {time.time() - t:.0f} с")
 PY
 scan_peak=$(own "$(cg goyce-mahali-shared-clamav-1)")
 total_scan=$(own "$slice")
-echo "антивирус нашёл EICAR ($((SECONDS - start)) с вместе с ожиданием теста)"
 
 echo "| Сервис | Лимит, МБ | В покое | Под нагрузкой |"
 echo "|---|---|---|---|"
