@@ -55,14 +55,16 @@ test('потеря контекста возвращает постер', async 
   expect(await page.evaluate(() => window.gl.contexts())).toBe(0);
 });
 
-test('переходы это перелёты: сцена одна, память не растёт', async ({ page, request }) => {
+test('переходы это перелёты: сцена одна, память не растёт', async ({ page, request, browserName }) => {
   await countGl(page);
   const { villages } = await site(request);
   await page.goto('/');
   await sceneReady(page);
   const canvas = await page.locator('.hero-canvas canvas').elementHandle();
-  const cdp = await page.context().newCDPSession(page);
+  // размер кучи отдаёт только Chromium; объекты видеопамяти считаются везде
+  const cdp = browserName === 'chromium' ? await page.context().newCDPSession(page) : null;
   const heap = async () => {
+    if (!cdp) return 0;
     await cdp.send('HeapProfiler.collectGarbage');
     await cdp.send('HeapProfiler.collectGarbage');
     // то же число, что usedJSHeapSize, но без округления; плюс память массивов
