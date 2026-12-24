@@ -41,8 +41,15 @@ dockerfiles() {
 secrets() {
   # Вся история, а не только последний коммит.
   "$tool" gitleaks git --no-banner --redact --verbose /src
-  # Файлы с атрибутом -diff (данные) в истории видны как двоичные: смотрим их так.
-  "$tool" gitleaks dir --no-banner --redact --verbose /src
+  # Файлы с атрибутом -diff (данные) в истории видны как двоичные, поэтому ещё и
+  # сами файлы. Только те, что попадут в git: личный .env не утечка.
+  local copy rc=0
+  copy=$(mktemp -d)
+  git ls-files -z -co --exclude-standard | tar -c --null --ignore-failed-read -T - 2>/dev/null | tar -x -C "$copy"
+  chmod 755 "$copy"
+  TOOL_MOUNT=$copy "$tool" gitleaks dir --no-banner --redact --verbose /in || rc=$?
+  rm -rf "$copy"
+  return "$rc"
 }
 
 deps() {
