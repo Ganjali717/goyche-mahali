@@ -55,46 +55,110 @@ cd /root/goyche-mahali && sudo git pull && sudo infra/deploy/install.sh
 
 ## Первый запуск
 
-На сервере. Каждый шаг можно повторять.
+Каждый шаг можно повторять: готовое он не трогает. Если шаг не дал описанного результата, дальше не идите.
+
+### 0. Что сделать самому
+
+| Что | Как понять, что готово |
+|---|---|
+| Купить домен `goychemahali.az` | домен ваш |
+| Cloudflare → Add a domain → `goychemahali.az`, план Free; у регистратора вписать два сервера имён, которые покажет Cloudflare | у домена в панели статус **Active** (от минут до суток) |
+| В зоне удалить записи A, AAAA и CNAME, которые Cloudflare скопировал у регистратора | в DNS их нет |
+| Zero Trust в панели открывается и показывает имя команды | если просит выбрать имя, выберите, план Free |
+| Токен Cloudflare на 1 день, права: `infra/cloudflare/README.md` | токен скопирован, хранить его не нужно |
+| Есть SSH-ключ ed25519 на вашем компьютере | `cat ~/.ssh/id_ed25519.pub` что-то показывает |
+| GitHub → профиль → Packages: `backend`, `frontend`, `clamav`, `backup` → Package settings → Change visibility → **Public** | открываются без входа. Секретов в образах нет |
+
+### 1. Посмотреть, ничего не меняя
 
 ```sh
-sudo git clone https://github.com/Ganjali717/goyche-mahali.git /root/goyche-mahali
 sudo -i
+git clone https://github.com/Ganjali717/goyche-mahali.git /root/goyche-mahali
 cd /root/goyche-mahali
-infra/bootstrap/run.sh --check          # только смотрит
+infra/bootstrap/run.sh --check
+```
+
+Удалось: последняя строка «Проверка закончена, изменений нет». В списке «чужие контейнеры» должен быть сайт ашыгов. «Не хватает памяти» или «Docker не установлен»: остановитесь.
+
+### 2. Подготовить своё
+
+```sh
 infra/bootstrap/run.sh
-infra/server/secrets.sh staging         # про R2 пока Enter
-infra/cloudflare/cf.sh plan staging     # только смотрит
+infra/server/secrets.sh staging
+```
+
+Адрес сайта `staging.goychemahali.az`, домен `goychemahali.az`. На вопросы про R2, Telegram и SMTP пока Enter.
+Удалось: «Готово. Изменений: …», а второй файл показал `есть` у `SESSION_KEY`, `TOTP_KEY`, `POSTGRES_PASSWORD`.
+
+### 3. Cloudflare
+
+```sh
+infra/cloudflare/cf.sh plan staging
+```
+
+Удалось: «ничего не изменено», и в списке **только** имена на `goyce-mahali-`, правила и настройки зоны и адрес staging. Увидели чужое имя: не продолжайте. Затем:
+
+```sh
 infra/cloudflare/cf.sh apply staging
-# в панели Cloudflare создайте два ключа R2 (infra/cloudflare/README.md)
-infra/server/secrets.sh staging         # теперь ключи R2
-nano /etc/goyce-mahali/backup-recipients.txt    # ваш публичный ключ ssh-ed25519
+```
+
+Удалось: «Готово», повторный `plan` показывает «Изменений будет: 0».
+
+### 4. Ключи R2 и ключ для бэкапов
+
+В панели R2 создайте два ключа, бакеты для каждого перечислены в `infra/cloudflare/README.md`.
+
+```sh
+infra/server/secrets.sh staging
+nano /etc/goyce-mahali/backup-recipients.txt
+infra/server/secrets.sh staging --status
+```
+
+В файл вставьте строку из `~/.ssh/id_ed25519.pub` **со своего компьютера**. Удалось: `НЕТ` в списке нет ни у кого.
+
+### 5. Запустить
+
+```sh
 infra/deploy/install.sh
 goyce-mahali deploy staging "$(git rev-parse origin/main)"
 goyce-mahali run staging import
 goyce-mahali run staging admin create
-goyce-mahali backup staging             # после него включается ежедневный бэкап
-goyce-mahali health staging
 ```
 
-Образы появляются после первой успешной сборки `main`. Сервер скачивает их без пароля, поэтому каждый пакет один раз сделайте открытым: GitHub → профиль → Packages → пакет → Package settings → Change visibility → Public. Секретов в образах нет.
+Удалось: «готово: staging …», `import` создал 104 села, `https://staging.goychemahali.az` открывается, а `/cms` сначала спрашивает почту и код.
+«Образа … нет»: сборка `main` ещё идёт (вкладка Actions) или пакеты не открыты, шаг 0.
 
-Чтобы дальше обновлял GitHub, на своём компьютере:
+### 6. Бэкап и проверка
+
+```sh
+goyce-mahali backup staging
+goyce-mahali health staging
+goyce-mahali status
+```
+
+Удалось: «восстановлено в чистую базу … всё сошлось», «staging: всё в порядке». Соседний сайт по-прежнему открывается. С этого момента бэкап идёт сам каждую ночь.
+
+### 7. Чтобы дальше обновлял GitHub
+
+На своём компьютере, в новой папке:
 
 ```sh
 ssh-keygen -t ed25519 -N '' -C github-staging -f goyce-ci-staging
+cat goyce-ci-staging.pub
 ```
 
-`goyce-ci-staging.pub` перенесите на сервер и там:
+На сервере:
 
 ```sh
-infra/deploy/install.sh --ci-key staging goyce-ci-staging.pub
-echo "<SERVER_IP> $(cut -d' ' -f1,2 /etc/ssh/ssh_host_ed25519_key.pub)"    # это DEPLOY_KNOWN_HOSTS
+nano /root/ci.pub      # вставьте строку из goyce-ci-staging.pub
+infra/deploy/install.sh --ci-key staging /root/ci.pub
+echo "<SERVER_IP> $(cut -d' ' -f1,2 /etc/ssh/ssh_host_ed25519_key.pub)"
 ```
 
-Секреты и переменные GitHub: [SECRETS.md](SECRETS.md). Если `bootstrap --check` сказал, что SSH пускает только избранных, добавьте туда `goyce-mahali`.
+В GitHub создайте окружение `staging` и заполните его по таблице в [SECRETS.md](SECRETS.md). Переменную `STAGING_DEPLOY=on` включайте последней. Файл `goyce-ci-staging` потом сотрите.
+Удалось: следующий мерж обновил staging, задание Staging зелёное. Если `--check` говорил, что SSH пускает только избранных, сначала добавьте туда `goyce-mahali`.
 
-Prod: всё то же со словом `prod`, а версия вида `v1.0.0`.
+**Prod**: те же шаги со словом `prod`, адрес `goychemahali.az`, версия `v1.0.0` вместо sha. Перед ним проверьте память: `goyce-mahali status`.
 
 ## Сервер погиб: восстановление с нуля
 
