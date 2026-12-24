@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.jpg binary
+design/engine/data.js -diff linguist-generated
+design/packs/*.json -diff linguist-generated
+data/raw/*.json -diff

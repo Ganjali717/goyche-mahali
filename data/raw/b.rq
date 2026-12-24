@@ -1,0 +1,6 @@
+SELECT ?p ?pl ?s ?b ?dd ?dsc ?art (GROUP_CONCAT(DISTINCT ?ol;separator=", ") AS ?occ) (GROUP_CONCAT(DISTINCT ?fl;separator=";") AS ?fa) (GROUP_CONCAT(DISTINCT ?cl;separator=";") AS ?ch) WHERE {
+ SERVICE wikibase:box { ?s wdt:P625 ?c . bd:serviceParam wikibase:cornerSouthWest "Point(44.80 39.98)"^^geo:wktLiteral ; wikibase:cornerNorthEast "Point(46.02 40.78)"^^geo:wktLiteral . }
+ ?p wdt:P19 ?s ; wdt:P31 wd:Q5 . ?art schema:about ?p ; schema:isPartOf <https://az.wikipedia.org/> .
+ OPTIONAL{?p rdfs:label ?pl FILTER(LANG(?pl)="az")} OPTIONAL{?p wdt:P569 ?b} OPTIONAL{?p wdt:P570 ?dd} OPTIONAL{?p schema:description ?dsc FILTER(LANG(?dsc)="az")}
+ OPTIONAL{?p wdt:P106/rdfs:label ?ol FILTER(LANG(?ol)="az")} OPTIONAL{?p wdt:P22/rdfs:label ?fl FILTER(LANG(?fl)="az")} OPTIONAL{?p wdt:P40/rdfs:label ?cl FILTER(LANG(?cl)="az")}
+} GROUP BY ?p ?pl ?s ?b ?dd ?dsc ?art

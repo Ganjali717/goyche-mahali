@@ -1,0 +1,1 @@
+SELECT DISTINCT ?s ?en ?adm WHERE { SERVICE wikibase:box { ?s wdt:P625 ?c . bd:serviceParam wikibase:cornerSouthWest "Point(44.80 39.98)"^^geo:wktLiteral ; wikibase:cornerNorthEast "Point(46.02 40.78)"^^geo:wktLiteral . } ?s wdt:P31/wdt:P279* wd:Q486972 ; wdt:P131* ?a . ?a rdfs:label "Gegharkunik Province"@en . OPTIONAL{?s rdfs:label ?en FILTER(LANG(?en)="en")} }

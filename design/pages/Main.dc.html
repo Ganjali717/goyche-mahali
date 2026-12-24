@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Göyçə</title>
+<script src="./support.js"></script>
+<script src="/_blob/09a6a739d5b1445138a6bfa087579c1c"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@300;500;700&amp;family=Ysabeau+Office:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F7FAFB}
+a{color:#0E5A86}a:hover{color:#B01E55}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid #F2B33D;outline-offset:3px}
+.sky{background:#7FA9C9 url(/_blob/645db6f82bf9388c423f4f659fc5bae5) center/cover}
+.lake{background:#0B3F78 url(/_blob/3ac21b15352d31fa8f6af00ddb06ae22) center/cover}
+.dusk{background:#5B3E5E url(/_blob/225f5fc37238198a7cee09473df648a5) center/cover}
+.meadow{background:#6C9A2C url(/_blob/87e2d418f394256f462782e8a4c2ad59) center/cover}
+.pin{position:absolute;left:0;top:0;visibility:hidden}
+.pin::after{content:"";position:absolute;left:50%;top:100%;width:2px;margin-left:-1px;height:var(--pole,30px);background:#FFFFFF;box-shadow:0 0 6px rgba(5,25,45,.6);pointer-events:none}
+.v:hover{color:#B01E55}
+.agk{background:#3F6B2A url(/_blob/95073a9e3ec5f03d7b5db7187a09f3b4) center/cover}
+@media(max-width:700px){.pin[aria-pressed=true],.wide{display:none!important}}
+@media(max-width:700px){.sky{background-image:url(/_blob/c0c161bac874e1b86603ef55ebedf8f3)}}
+</style>
+</helmet>
+<div style="font-family: 'Ysabeau Office', sans-serif; font-weight: 500; font-size: 21px; line-height: 1.55; color: #0B2A3F; background: #F7FAFB; overflow-x: hidden; zoom: {{ zoom }}">
+
+<section ref="{{ heroRef }}" class="{{ poster }}" aria-label="Göyçənin üçölçülü görünüşü" style="position: relative; overflow: hidden; color: #FFFFFF; height: clamp(800px, 64vw, 1000px)">
+<sc-if value="{{ show3d }}" hint-placeholder-val="{{ true }}"><canvas ref="{{ canvasRef }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: {{ canvasOpacity }}; transition: opacity 1.4s ease"></canvas></sc-if>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,32,58,0.52) 0%, rgba(6,32,58,0.24) 24%, rgba(6,32,58,0) 48%)"></div>
+<div ref="{{ stageRef }}" style="position: absolute; inset: 0; cursor: grab; touch-action: pan-y"></div>
+<div ref="{{ tagsRef }}" style="position: absolute; inset: 0; pointer-events: none">
+<sc-for list="{{ villages }}" as="v" hint-placeholder-count="3"><button type="button" class="pin" data-lon="{{ v.lon }}" data-lat="{{ v.lat }}" onClick="{{ v.fly }}" aria-pressed="{{ v.on }}" style="font: inherit; font-size: {{ v.size }}; font-weight: 700; line-height: 1; padding: {{ v.pad }}; border: 0; border-radius: 26px; white-space: nowrap; cursor: pointer; pointer-events: auto; background: {{ v.bg }}; color: {{ v.fg }}">{{ v.name }}</button></sc-for>
+</div>
+
+<header style="position: relative; max-width: 1320px; margin: 0 auto; padding: 22px clamp(20px, 4vw, 60px); box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 32px; font-size: 20px; font-weight: 600; pointer-events: none">
+<nav aria-label="Əsas menyu" style="display: flex; flex-wrap: wrap; gap: 0 28px; pointer-events: auto">
+<a href="#kendler" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Rayonlar və kəndlər</a>
+<a href="#gol" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Göl</a>
+<a href="#insanlar" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">İnsanlar</a>
+<a href="#nesiller" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Nəsillər</a>
+<a href="#tarix" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Tarix</a>
+<a href="#medeniyyet" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Mədəniyyət</a>
+<a href="#xatire" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Xatirələr</a>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 4px; pointer-events: auto">
+<button type="button" onClick="{{ toggleBig }}" aria-pressed="{{ big }}" style="font: inherit; min-height: 46px; padding: 0 18px; margin-right: 8px; border: 2px solid #FFFFFF; border-radius: 23px; background: {{ bigBg }}; color: {{ bigFg }}; cursor: pointer">Böyük şrift</button>
+<button type="button" aria-pressed="true" style="font: inherit; min-width: 46px; height: 46px; border: 0; border-radius: 23px; background: #FFFFFF; color: #0B2A3F; cursor: pointer">Az</button>
+<button type="button" aria-pressed="false" style="font: inherit; min-width: 46px; height: 46px; border: 0; background: transparent; color: #FFFFFF; cursor: pointer">Ru</button>
+<button type="button" aria-pressed="false" style="font: inherit; min-width: 46px; height: 46px; border: 0; background: transparent; color: #FFFFFF; cursor: pointer">En</button>
+</div>
+</header>
+
+<sc-if value="{{ away }}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 60px); box-sizing: border-box; pointer-events: none">
+<h1 style="margin: 0 0 0 -0.03em; font-family: Ysabeau, sans-serif; font-weight: 500; font-size: clamp(120px, 17vw, 250px); line-height: 0.92; letter-spacing: -0.035em; text-shadow: 0 2px 40px rgba(6,32,58,0.35)">Göyçə</h1>
+</div>
+</sc-if>
+<sc-if value="{{ home }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: relative; max-width: 1320px; margin: 0 auto; padding: clamp(4px, 2vw, 28px) clamp(20px, 4vw, 60px) 0; box-sizing: border-box; pointer-events: none">
+<div>
+<p style="margin: 0; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.2; text-shadow: 0 1px 18px rgba(6,32,58,0.7)">{{ hello }}</p>
+<p style="margin: 0 0 0 -0.02em; font-family: Ysabeau, sans-serif; font-weight: 500; font-size: clamp(62px, 7.4vw, 108px); line-height: 1; letter-spacing: -0.03em; text-shadow: 0 2px 30px rgba(6,32,58,0.6)">{{ cur.name }}</p>
+</div>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 0; right: 0; bottom: clamp(18px, 2.4vw, 34px); padding: 0 clamp(20px, 4vw, 60px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 14px; pointer-events: none">
+<sc-if value="{{ home }}" hint-placeholder-val="{{ false }}">
+<div style="width: 100%; max-width: 760px; box-sizing: border-box; padding: 20px 26px 14px; border-radius: 6px; pointer-events: auto; background: #FFFFFF; color: #0B2A3F">
+<p class="wide" style="margin: 0">{{ cur.text }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 10px">
+<a href="{{ cur.anchor }}" style="padding: 10px 0; font-weight: 700">{{ cur.more }}</a>
+<button type="button" onClick="{{ goHome }}" style="font: inherit; font-weight: 700; padding: 10px 0; border: 0; background: transparent; color: #0E5A86; text-decoration: underline; cursor: pointer">Başqa kənd yaz</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ away }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ search }}" role="search" style="width: 100%; max-width: 760px; box-sizing: border-box; padding: 20px 22px 22px; border-radius: 6px; background: #FFFFFF; color: #0B2A3F; pointer-events: auto">
+<label for="axtar" style="display: block; margin: 0 0 10px 2px; font-size: clamp(21px, 1.9vw, 26px); font-weight: 600; line-height: 1.25">Kəndinin adını yaz. Səni ora aparaq.</label>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<input id="axtar" name="q" list="kendadlari" autocomplete="off" placeholder="Məsələn, Ağkilsə" style="flex: 999 1 200px; min-width: 0; height: 64px; box-sizing: border-box; padding: 0 20px; border: 2px solid #0E5A86; border-radius: 4px; background: #FFFFFF; color: #0B2A3F; font: inherit; font-size: 23px">
+<button type="submit" style="flex: 1 0 auto; height: 64px; padding: 0 30px; border: 0; border-radius: 4px; background: #B01E55; color: #FFFFFF; font: inherit; font-size: 22px; font-weight: 700; cursor: pointer">Kəndimə apar</button>
+</div>
+<datalist id="kendadlari"><sc-for list="{{ options }}" as="v" hint-placeholder-count="3"><option value="{{ v }}"></option></sc-for></datalist>
+<sc-if value="{{ msg }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 10px 2px 0; font-weight: 600; color: #B01E55">{{ msg }}</p></sc-if>
+</form>
+</sc-if>
+<sc-if value="{{ show3d }}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="Görüntünün idarəsi" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; pointer-events: auto">
+<button type="button" class="{{ wide }}" onClick="{{ replay }}" style="font: inherit; font-size: 19px; font-weight: 600; min-height: 48px; padding: 0 20px; border: 0; border-radius: 24px; background: #0B2A3F; color: #FFFFFF; cursor: pointer">{{ playLabel }}</button>
+<sc-if value="{{ live }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ home }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ zoomIn }}" style="font: inherit; font-size: 19px; font-weight: 600; min-height: 48px; padding: 0 20px; border: 0; border-radius: 24px; background: #0B2A3F; color: #FFFFFF; cursor: pointer">Yaxınlaşdır</button>
+<button type="button" onClick="{{ zoomOut }}" style="font: inherit; font-size: 19px; font-weight: 600; min-height: 48px; padding: 0 20px; border: 0; border-radius: 24px; background: #0B2A3F; color: #FFFFFF; cursor: pointer">Uzaqlaşdır</button>
+</sc-if>
+<button type="button" class="{{ wide }}" onClick="{{ toggleStop }}" style="font: inherit; font-size: 19px; font-weight: 600; min-height: 48px; padding: 0 20px; border: 0; border-radius: 24px; background: #0B2A3F; color: #FFFFFF; cursor: pointer">{{ stopLabel }}</button>
+<button type="button" onClick="{{ toggleSound }}" style="font: inherit; font-size: 19px; font-weight: 600; min-height: 48px; padding: 0 20px; border: 0; border-radius: 24px; background: #0B2A3F; color: #FFFFFF; cursor: pointer">{{ soundLabel }}</button>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</section>
+
+<sc-if value="{{ showKend }}" hint-placeholder-val="{{ false }}">
+<section id="kend" style="background: #FFFFFF">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(72px, 8vw, 120px) clamp(20px, 4vw, 60px); box-sizing: border-box">
+<nav aria-label="Yer iyerarxiyası" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; font-size: 22px">
+<button type="button" onClick="{{ goHome }}" style="font: inherit; font-weight: 700; padding: 10px 0; border: 0; background: transparent; color: #0E5A86; text-decoration: underline; cursor: pointer; text-align: left">Göyçə mahalı</button><span aria-hidden="true">/</span>
+<button type="button" onClick="{{ cur.flyR }}" style="font: inherit; font-weight: 700; padding: 10px 0; border: 0; background: transparent; color: #0E5A86; text-decoration: underline; cursor: pointer; text-align: left">{{ cur.rayon }} rayonu</button><span aria-hidden="true">/</span>
+<span style="font-weight: 700">{{ cur.name }}</span>
+</nav>
+<h2 style="margin: 0; font-family: Ysabeau, sans-serif; font-weight: 500; font-size: clamp(46px, 6vw, 88px); line-height: 1.02; letter-spacing: -0.03em; margin-top: 10px">{{ cur.name }}</h2>
+<dl style="margin: 34px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 24px 40px">
+<sc-for list="{{ cur.facts }}" as="f" hint-placeholder-count="4"><div style="border-top: 2px solid #C9D8E0; padding-top: 14px"><dt style="font-size: 19px; color: #46606F">{{ f.k }}</dt><dd style="margin: 4px 0 0; font-size: 27px; font-weight: 700; line-height: 1.25">{{ f.v }}</dd></div></sc-for>
+</dl>
+
+<div style="margin-top: 72px">
+<h3 style="margin: 0; font-family: Ysabeau, sans-serif; font-weight: 500; font-size: clamp(36px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.025em">Əhali</h3>
+<sc-if value="{{ cur.hasPop }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 10px 0 0; max-width: 720px">Siyahıyaalmaya görə kəndin bütün əhalisi, 1989-cu ilə qədər. Mənbədə milli tərkib göstərilmir.</p>
+<div style="overflow-x: auto; margin-top: 24px; padding-bottom: 4px"><div role="img" aria-label="{{ cur.popLabel }}" style="position: relative; min-width: 780px; height: 320px; border-bottom: 2px solid #6F8794; margin-bottom: 40px">
+<sc-for list="{{ cur.bars }}" as="b" hint-placeholder-count="8"><div title="{{ b.t }}" style="position: absolute; bottom: 0; left: {{ b.x }}; width: 60px; margin-left: -30px; height: {{ b.h }}; display: flex; flex-direction: column; justify-content: flex-end; align-items: center"><span style="font-size: 18px; font-weight: 700; line-height: 1.5">{{ b.n }}</span><span style="display: block; width: 26px; flex: 1 0 2px; background: #0E5A86; border-radius: 4px 4px 0 0"></span><span style="position: absolute; top: 100%; margin-top: 8px; font-size: 18px; line-height: 1.3">{{ b.y }}</span></div></sc-for>
+</div></div>
+<details style="margin-top: 8px"><summary style="cursor: pointer; font-weight: 700; color: #0E5A86; padding: 10px 0">Bütün illər cədvəldə</summary><div style="display: flex; flex-wrap: wrap; gap: 6px 36px; padding: 8px 0"><sc-for list="{{ cur.pop }}" as="b" hint-placeholder-count="8"><span><b>{{ b.y }}</b> {{ b.n }} nəfər</span></sc-for></div></details>
+</sc-if>
+<sc-if value="{{ cur.noPop }}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0">Bu kənd üzrə siyahıyaalma məlumatı hələ tapılmayıb.</p></sc-if>
+</div>
+
+<div style="margin-top: 72px">
+<h3 style="margin: 0; font-family: Ysabeau, sans-serif; font-weight: 500; font-size: clamp(36px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.025em">Kənddən çıxanlar</h3>
+<sc-if value="{{ cur.hasPeople }}" hint-placeholder-val="{{ true }}"><ul style="list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 0 40px"><sc-for list="{{ cur.people }}" as="p" hint-placeholder-count="6"><li style="border-top: 2px solid #C9D8E0; padding: 14px 0 18px"><span style="display: block; font-size: 24px; font-weight: 700; line-height: 1.25">{{ p.n }}</span><span style="color: #46606F">{{ p.sub }}</span></li></sc-for></ul></sc-if>
+<sc-if value="{{ cur.noPeople }}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0">Bu kəndin adamları hələ yazılmayıb.</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: 20px; align-items: center"><a href="#xatire" style="display: inline-block; padding: 16px 26px; border-radius: 4px; background: #B01E55; color: #FFFFFF; text-decoration: none; font-weight: 700">Adamını, nəslini əlavə et</a><sc-if value="{{ cur.trees }}" hint-placeholder-val="{{ false }}"><a href="#nesiller" onClick="{{ cur.openTree }}" style="padding: 10px 0; font-weight: 700">Bu kəndin nəsil ağacına bax</a></sc-if></div>
+</div>
+<p style="margin: 56px 0 0; font-size: 18px; color: #46606F">Əhali və şəxsiyyətlər: Vikidata (CC0), redaktor yoxlamasından keçməyib. <sc-if value="{{ cur.wiki }}" hint-placeholder-val="{{ true }}"><a href="{{ cur.wiki }}">Kənd haqqında Vikipediyada</a></sc-if></p>
+</div>
+</section>
+</sc-if>
+
+<section id="kendler" style="max-width: 1320px; margin: 0 auto; padding: clamp(72px, 8vw, 120px) clamp(20px, 4vw, 60px); box-sizing: border-box">
+<h2 style="margin: 0; font-family: Ysabeau, sans-serif; font-weight: 500; font-size: clamp(46px, 6vw, 88px); line-height: 1.02; letter-spacing: -0.03em; max-width: 900px">Hər ad bir ocaqdır</h2>
+<p style="margin: 18px 0 0; max-width: 680px; font-size: 24px; line-height: 1.45">Beş rayon, {{ count }} kənd. Birini seç, ora uçaq.</p>
+<div style="display: flex; flex-direction: column; gap: 60px; margin-top: 56px">
+<sc-for list="{{ rayons }}" as="r" hint-placeholder-count="5"><div style="border-top: 3px solid #0B2A3F; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 16px 56px">
+<div style="flex: 1 1 260px; max-width: 340px"><h3 style="margin: 0; font-family: Ysabeau, sans-serif; font-weight: 500; font-size: clamp(36px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.025em">{{ r.name }}</h3><p style="margin: 8px 0 0; color: #46606F">{{ r.note }}</p><button type="button" onClick="{{ r.fly }}" style="font: inherit; font-weight: 600; min-height: 48px; padding: 0 20px; border: 2px solid #0E5A86; border-radius: 24px; cursor: pointer; margin-top: 16px; background: #FFFFFF; color: #0E5A86">Rayona yuxarıdan bax</button></div>
+<div style="flex: 999 1 520px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 clamp(18px, 2vw, 30px)"><sc-for list="{{ r.list }}" as="v" hint-placeholder-count="12"><button type="button" class="v" onClick="{{ v.flyUp }}" style="font-family: Ysabeau, sans-serif; font-weight: 500; font-size: clamp(27px, 2.5vw, 36px); line-height: 1.42; letter-spacing: -0.015em; min-height: 48px; padding: 0; border: 0; background: transparent; color: {{ v.wall }}; cursor: pointer">{{ v.name }}</button></sc-for></div>
+</div></sc-for>
+</div>
+<p style="margin: 44px 0 0; font-size: 18px; color: #46606F">Bölgü sovet dövrünün rayonları üzrə təxminidir və redaktor yoxlayacaq. Kəndlərin adları və yeri: Vikidata, GeoNames.</p>
+</section>
+
+<section id="gol" class="lake" style="color: #FFFFFF; min-height: clamp(640px, 56vw, 860px); display: flex; align-items: flex-end">
+<div style="width: 100%; background: linear-gradient(0deg, rgba(4,30,62,0.88), rgba(4,30,62,0.55) 65%, rgba(4,30,62,0))">
+<div style="max-width: 1320px; margin: 0 auto; padding: 150px clamp(20px, 4vw, 60px) clamp(48px, 5vw, 76px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 20px 80px; align-items: flex-end">
+<h2 style="flex: 1 1 460px; margin: 0; font-family: Ysabeau, sans-serif; font-weight: 500; font-size: clamp(52px, 7.4vw, 108px); line-height: 0.98; letter-spacing: -0.03em">Göyçə, yəni göy su</h2>
+<div style="flex: 1 1 420px; max-width: 580px">
+<p style="margin: 0; font-size: 24px; line-height: 1.45">Mahal gölün ətrafında yerləşirdi və adını da ondan almışdı. İrəvan xanlığının ən böyük mahallarından biri idi.</p>
+<p style="margin: 14px 0 0; font-size: 18px; color: #D5E6F2">Mənbə: S. Əliyeva, «Filologiya məsələləri», 2024, № 6, s. 316.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="insanlar" style="max-width: 1320px; margin: 0 auto; padding: clamp(72px, 8vw, 120px) clamp(20px, 4vw, 60px); box-sizing: border-box">
+<h2 style="margin: 0; font-family: Ysabeau, sans-serif; font-weight: 500; font-size: clamp(46px, 6vw, 88px); line-height: 1.02; letter-spacing: -0.03em">Göyçənin insanları</h2>
+<p style="margin: 18px 0 0; max-width: 700px; font-size: 24px; line-height: 1.45">Göyçə kəndlərində doğulmuş {{ peopleCount }} tanınmış azərbaycanlı. Siyahı tamamlanır.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 32px; margin-top: 32px; align-items: flex-end">
+<label style="flex: 0 1 360px; font-weight: 700">Ad və ya kənd<input value="{{ pq }}" onInput="{{ setPq }}" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; height: 58px; padding: 0 18px; border: 2px solid #6F8794; border-radius: 4px; background: #FFFFFF; color: #0B2A3F; font: inherit; font-weight: 500"></label>
+<div role="group" aria-label="Sahə" style="flex: 1 1 520px; display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ roles }}" as="o" hint-placeholder-count="6"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="font: inherit; font-weight: 600; min-height: 48px; padding: 0 20px; border: 2px solid #0E5A86; border-radius: 24px; cursor: pointer; background: {{ o.bg }}; color: {{ o.fg }}">{{ o.label }}</button></sc-for></div>
+</div>
+<ul style="list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 0 40px"><sc-for list="{{ people }}" as="p" hint-placeholder-count="12"><li style="border-top: 2px solid #C9D8E0; padding: 14px 0 18px"><span style="display: block; font-size: 24px; font-weight: 700; line-height: 1.25">{{ p.n }}</span><span style="display: block; color: #46606F">{{ p.sub }}</span><button type="button" onClick="{{ p.go }}" style="font: inherit; font-weight: 700; padding: 10px 0; border: 0; background: transparent; color: #0E5A86; text-decoration: underline; cursor: pointer; text-align: left; padding: 8px 0">{{ p.v }}</button></li></sc-for></ul>
+<sc-if value="{{ noPeople }}" hint-placeholder-val="{{ false }}"><p style="margin: 24px 0 0; font-size: 24px">Heç kim tapılmadı. Tanıyırsansa, <a href="#xatire">bizə yaz</a>.</p></sc-if>
+<sc-if value="{{ more }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ showAll }}" style="font: inherit; font-weight: 600; min-height: 48px; padding: 0 20px; border: 2px solid #0E5A86; border-radius: 24px; cursor: pointer; margin-top: 24px; background: #0E5A86; color: #FFFFFF">Hamısını göstər: {{ found }}</button></sc-if>
+<p style="margin: 36px 0 0; font-size: 18px; color: #46606F">Mənbə: Vikidata və Azərbaycanca Vikipediya, redaktor yoxlamasından keçməyib. Yaşayan insanların doğum ili göstərilmir. Aşıqların öz portalı: <a href="https://goycheashig.az" style="font-weight: 700">goycheashig.az</a></p>
+</section>
+
+<section id="nesiller" style="background: #FFFFFF">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(72px, 8vw, 120px) clamp(20px, 4vw, 60px); box-sizing: border-box">
+<h2 style="margin: 0; font-family: Ysabeau, sans-serif; font-weight: 500; font-size: clamp(46px, 6vw, 88px); line-height: 1.02; letter-spacing: -0.03em">Nəsil ağacı</h2>
+<p style="margin: 18px 0 0; max-width: 700px; font-size: 24px; line-height: 1.45">Mahal, rayon, kənd, nəsil, insan. Nəsli seç, valideyndən övlada gedən yolu gör.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px"><sc-for list="{{ treeList }}" as="t" hint-placeholder-count="8"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="font: inherit; font-weight: 600; min-height: 48px; padding: 0 20px; border: 2px solid #0E5A86; border-radius: 24px; cursor: pointer; background: {{ t.bg }}; color: {{ t.fg }}">{{ t.label }}</button></sc-for></div>
+<nav aria-label="Nəslin yeri" style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 0 14px; align-items: center; font-size: 22px"><span>Göyçə mahalı</span><span aria-hidden="true">/</span><span>{{ tree.rayon }} rayonu</span><span aria-hidden="true">/</span><button type="button" onClick="{{ tree.go }}" style="font: inherit; font-weight: 700; padding: 10px 0; border: 0; background: transparent; color: #0E5A86; text-decoration: underline; cursor: pointer; text-align: left">{{ tree.village }}</button></nav>
+<div style="overflow-x: auto; margin-top: 14px; padding: 6px 0 14px"><div style="position: relative; width: {{ tree.w }}; height: {{ tree.h }}">
+<svg aria-hidden="true" width="100%" height="100%" style="position: absolute; inset: 0"><path d="{{ tree.d }}" fill="none" stroke="#6F8794" stroke-width="2"></path></svg>
+<sc-for list="{{ tree.nodes }}" as="n" hint-placeholder-count="6"><div style="position: absolute; left: {{ n.x }}; top: {{ n.y }}; width: 250px; height: 84px; box-sizing: border-box; padding: 10px 16px; border-radius: 6px; background: {{ n.bg }}; color: {{ n.fg }}; display: flex; flex-direction: column; justify-content: center"><span style="font-size: 21px; font-weight: 700; line-height: 1.2">{{ n.n }}</span><span style="font-size: 18px; line-height: 1.3">{{ n.sub }}</span></div></sc-for>
+</div></div>
+<div style="margin-top: 28px"><a href="#xatire" style="display: inline-block; padding: 16px 26px; border-radius: 4px; background: #B01E55; color: #FFFFFF; text-decoration: none; font-weight: 700">Öz nəslini əlavə et</a></div>
+<p style="margin: 28px 0 0; font-size: 18px; color: #46606F">Mənbə: Vikidata, redaktor yoxlamasından keçməyib. Yaşayan qohumlar yalnız razılıq olanda göstəriləcək.</p>
+</div>
+</section>
+
+<section id="tarix" class="dusk" style="color: #FFFFFF">
+<div style="background: linear-gradient(180deg, rgba(38,16,44,0.10), rgba(38,16,44,0.72) 46%, rgba(38,16,44,0.90))">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(300px, 30vw, 440px) clamp(20px, 4vw, 60px) clamp(64px, 6vw, 92px); box-sizing: border-box">
+<h2 style="margin: 0; font-family: Ysabeau, sans-serif; font-weight: 500; font-size: clamp(52px, 7.4vw, 108px); line-height: 0.98; letter-spacing: -0.03em">Yurddan ayrılıq</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px 56px; margin-top: 44px">
+<div><h3 style="margin: 0; font-size: 34px; font-weight: 700; line-height: 1.2">1918–1920</h3><p style="margin: 10px 0 0">Mahalın azərbaycanlı əhalisi yurdunu tərk etməyə məcbur olur. Aşıq Ələsgər iki ilə yaxın Kəlbəcərdə yaşayır.</p><p style="margin: 10px 0 0; font-size: 18px; color: #F1DDE9">Mənbə: dede-alesker.com, «Həyatı və yaradıcılığı».</p></div>
+<div><h3 style="margin: 0; font-size: 34px; font-weight: 700; line-height: 1.2">1948–1953</h3><p style="margin: 10px 0 0">Köçürmə haqqında mətn arxiv sənədləri ilə təsdiqlənəndən sonra dərc olunacaq.</p><p style="margin: 14px 0 0"><span style="display: inline-block; padding: 4px 14px; border-radius: 18px; background: #F2B33D; color: #2A1230; font-size: 18px; font-weight: 700">Yoxlanılır</span></p></div>
+<div><h3 style="margin: 0; font-size: 34px; font-weight: 700; line-height: 1.2">1988</h3><p style="margin: 10px 0 0">Son köç haqqında mətn sənədlər və şahid xatirələri ilə təsdiqlənəndən sonra dərc olunacaq.</p><p style="margin: 14px 0 0"><span style="display: inline-block; padding: 4px 14px; border-radius: 18px; background: #F2B33D; color: #2A1230; font-size: 18px; font-weight: 700">Yoxlanılır</span></p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="medeniyyet" style="max-width: 1320px; margin: 0 auto; padding: clamp(72px, 9vw, 136px) clamp(20px, 4vw, 60px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 64px 88px">
+<div style="flex: 1 1 420px; min-width: 0">
+<h2 style="margin: 0 0 28px; font-family: Ysabeau, sans-serif; font-weight: 500; font-size: clamp(46px, 6vw, 88px); line-height: 1.02; letter-spacing: -0.03em">Mədəniyyət</h2>
+<a href="#medeniyyet" style="display: block; padding: 18px 0; border-top: 2px solid #C9D8E0; text-decoration: none; color: #0B2A3F"><span style="display: block; font-size: 29px; font-weight: 700; line-height: 1.25">Göyçə şivəsi</span>Sözlərin lüğəti, səs yazıları ilə</a>
+<a href="#medeniyyet" style="display: block; padding: 18px 0; border-top: 2px solid #C9D8E0; text-decoration: none; color: #0B2A3F"><span style="display: block; font-size: 29px; font-weight: 700; line-height: 1.25">Adətlər və toy</span>Məclislər, bayramlar, mərasimlər</a>
+<a href="#medeniyyet" style="display: block; padding: 18px 0; border-top: 2px solid #C9D8E0; text-decoration: none; color: #0B2A3F"><span style="display: block; font-size: 29px; font-weight: 700; line-height: 1.25">Mətbəx</span>Ailələrin öz reseptləri</a>
+<a href="#medeniyyet" style="display: block; padding: 18px 0; border-top: 2px solid #C9D8E0; text-decoration: none; color: #0B2A3F"><span style="display: block; font-size: 29px; font-weight: 700; line-height: 1.25">Sənətkarlıq</span>Xalça, toxuculuq, usta işləri</a>
+<a href="#medeniyyet" style="display: block; padding: 18px 0; border-top: 2px solid #C9D8E0; text-decoration: none; color: #0B2A3F"><span style="display: block; font-size: 29px; font-weight: 700; line-height: 1.25">Folklor</span>Nağıl, bayatı, rəvayət və mahnı</a>
+</div>
+<div style="flex: 1 1 420px; min-width: 0">
+<h2 style="margin: 0 0 28px; font-family: Ysabeau, sans-serif; font-weight: 500; font-size: clamp(46px, 6vw, 88px); line-height: 1.02; letter-spacing: -0.03em">Mediateka</h2>
+<a href="#medeniyyet" style="display: block; padding: 18px 0; border-top: 2px solid #C9D8E0; text-decoration: none; color: #0B2A3F"><span style="display: block; font-size: 29px; font-weight: 700; line-height: 1.25">Şəkillər</span>Kəndlər o vaxt və indi</a>
+<a href="#medeniyyet" style="display: block; padding: 18px 0; border-top: 2px solid #C9D8E0; text-decoration: none; color: #0B2A3F"><span style="display: block; font-size: 29px; font-weight: 700; line-height: 1.25">Səs yazıları</span>Xatirələr və mahnılar</a>
+<a href="#medeniyyet" style="display: block; padding: 18px 0; border-top: 2px solid #C9D8E0; text-decoration: none; color: #0B2A3F"><span style="display: block; font-size: 29px; font-weight: 700; line-height: 1.25">Videolar</span>YouTube-dan, səhifənin içində</a>
+<a href="#medeniyyet" style="display: block; padding: 18px 0; border-top: 2px solid #C9D8E0; text-decoration: none; color: #0B2A3F"><span style="display: block; font-size: 29px; font-weight: 700; line-height: 1.25">Sənədlər</span>Arxiv materialları</a>
+<a href="#medeniyyet" style="display: block; padding: 18px 0; border-top: 2px solid #C9D8E0; text-decoration: none; color: #0B2A3F"><span style="display: block; font-size: 29px; font-weight: 700; line-height: 1.25">Kitablar və məqalələr</span>Mövzu üzrə biblioqrafiya</a>
+</div>
+</section>
+
+<section id="xatire" class="meadow">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(96px, 11vw, 168px) clamp(20px, 4vw, 60px); box-sizing: border-box; display: flex; justify-content: flex-end">
+<div style="width: 100%; max-width: 640px; box-sizing: border-box; padding: clamp(26px, 3.4vw, 48px); border-radius: 6px; background: #FFFFFF">
+<h2 style="margin: 0; font-family: Ysabeau, sans-serif; font-weight: 500; font-size: clamp(42px, 4.6vw, 66px); line-height: 1.02; letter-spacing: -0.03em">Nənən nə danışırdı?</h2>
+<sc-if value="{{ writing }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 14px 0 26px">Bir ad, bir bayatı, köhnə bir şəkil də kifayətdir. Redaktor mənbəyi və icazəni yoxlayandan sonra dərc edirik.</p>
+<form onSubmit="{{ send }}" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<label style="flex: 1 1 200px; font-weight: 700">Adın<input name="ad" autocomplete="name" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; height: 60px; padding: 0 16px; border: 2px solid #6F8794; border-radius: 4px; background: #FFFFFF; color: #0B2A3F; font: inherit; font-weight: 500"></label>
+<label style="flex: 1 1 200px; font-weight: 700">Kəndin<input name="kend" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; height: 60px; padding: 0 16px; border: 2px solid #6F8794; border-radius: 4px; background: #FFFFFF; color: #0B2A3F; font: inherit; font-weight: 500"></label>
+</div>
+<label style="font-weight: 700">Xatirə<textarea name="xatire" rows="4" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 12px 16px; border: 2px solid #6F8794; border-radius: 4px; background: #FFFFFF; color: #0B2A3F; font: inherit; font-weight: 500; resize: vertical"></textarea></label>
+<label style="font-weight: 700">Şəkil və ya sənəd<input type="file" name="fayl" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 12px 16px; border: 2px solid #6F8794; border-radius: 4px; color: #0B2A3F; font: inherit; font-weight: 500"></label>
+<label style="display: flex; gap: 14px; align-items: flex-start"><input type="checkbox" name="icaze" required="" style="flex: none; width: 28px; height: 28px; margin: 2px 0 0; accent-color: #0E5A86"><span>Bu material mənimdir və ya sahibi dərc olunmasına razıdır</span></label>
+<button type="submit" style="align-self: flex-start; font: inherit; font-size: 22px; font-weight: 700; min-height: 64px; padding: 0 32px; border: 0; border-radius: 4px; background: #B01E55; color: #FFFFFF; cursor: pointer">Xatirəni göndər</button>
+</form>
+</sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div role="status"><p style="margin: 18px 0 24px; font-size: 24px">Xatirə göndərildi. Redaktor yoxlayandan sonra kəndin səhifəsində görünəcək.</p><button type="button" onClick="{{ again }}" style="font: inherit; font-weight: 700; min-height: 60px; padding: 0 28px; border: 0; border-radius: 4px; background: #B01E55; color: #FFFFFF; cursor: pointer">Birini də yaz</button></div></sc-if>
+</div>
+</div>
+</section>
+
+<footer style="background: #082438; color: #D5E6F2">
+<div style="max-width: 1320px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 60px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 28px 80px; justify-content: space-between">
+<div><p style="margin: 0; font-family: Ysabeau, sans-serif; font-weight: 500; font-size: 48px; line-height: 1; color: #FFFFFF">Göyçə</p><p style="margin: 14px 0 0">Əlaqə: [E-POÇT]</p></div>
+<p style="margin: 0; flex: 0 1 720px; font-size: 18px; line-height: 1.5">Relyef: NASA SRTM, hündürlük 2 dəfə artırılıb. Peyk görüntüsü: <a href="https://cloudless.eox.at" style="color: #FFFFFF">Sentinel-2 cloudless 2017, EOX</a> (CC BY 4.0, dəyişdirilmiş Copernicus Sentinel məlumatı). Binalar və yollar: © OpenStreetMap iştirakçıları, Microsoft, Overture Maps (ODbL), bugünkü vəziyyət. Kəndlər: GeoNames (CC BY 4.0), Vikidata. Damların rəngi, ağaclar, çiçəklər, qar və buludlar şərtidir.</p>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lazy":{"editor":null,"default":false},"kend":{"editor":null,"default":""},"$preview":{"width":1440,"height":8000}}'>
+class Component extends DCLogic {
+  state = { q: null, area: null, mode: 'film', sent: false, big: false, msg: '', ready: false, no3d: false, live: false, stop: false, sound: false, role: '', pq: '', all: false, tree: 0, db: null };
+  heroRef = { current: null };
+  canvasRef = { current: null };
+  stageRef = { current: null };
+  tagsRef = { current: null };
+  packs = ['/_blob/6f0c65520e93419765d59852c00873d7', '/_blob/e3aa25c1ca1f9c604739b07106da23a8', '/_blob/9980e88cbc19c91d5d28deced2556ced', '/_blob/44b3b97db7abb866617116a12469e075', '/_blob/1e36dd151636710ecb7ccec88ab1e321', '/_blob/d5384680ba632bb87db3ce901f0a4b43', '/_blob/04072cf241da7f45b15fce145b2cfc79', '/_blob/610410777349e5f1689eb2c84330ec80', '/_blob/cf3824e344c36a4e9de92889f038929a', '/_blob/753d8a7a68ef6cfb421e108f73f9a34c', '/_blob/0ffce01915dec3e9868b77b060cc684b', '/_blob/9fae578e694028fb6ba73823754b5e64', '/_blob/717554cad0cd5665e865d9e6fdb2cff9', '/_blob/91ee665d5ce2b53482c82b1869f65e91', '/_blob/26b8b9277dc36f5fcceff8668c479e42', '/_blob/171e8d19321a043a1b4533e0fd670c13', '/_blob/fe3b77240870f5cea5c326abf4429a21', '/_blob/af3033f430af4f3e55b3b5ffe40712b8', '/_blob/098a05ace46b00c0bcccc08b8ccc1bf5', '/_blob/c39436877340031f763fb8cb691d7686', '/_blob/fc988f9b4e7f18bfb4dff73ff82df55d', '/_blob/966545aa52d1536ffa6b8cb24757933f', '/_blob/df4fd7669b6f54eb3c9bccdeec8eb341', '/_blob/851677bd3f98227bc5c5ed32016b0d52', '/_blob/167a1a51b008161eeb98c61fccaee9b3', '/_blob/95a01b7988fce08cf4b020ea6a496438'];
+  componentDidMount() {
+    const wait = () => {
+      if (!window.GOYCE_DB) { this.timer0 = setTimeout(wait, 60); return; }
+      const D = window.GOYCE_DB, V = D.v.map((v) => ({ q: v[0], n: v[1], m: v[2], lon: v[3], lat: v[4], r: v[5], k: v[6], e: v[7], ld: v[8], p: v[9], al: v[10], w: v[11] })), by = {};
+      V.forEach((v) => (by[v.q] = v));
+      const first = this.props.kend && V.find((v) => v.n === this.props.kend);
+      this.setState({ db: { V, by, P: D.p, T: D.t }, ...(first ? { q: first.q, mode: 'village' } : {}) });
+    };
+    wait();
+    if (!this.props.lazy) this.start();
+  }
+  start(then) {
+    if (this.starting) return;
+    this.starting = true;
+    let tries = 0;
+    const go = async () => {
+      const c = this.canvasRef.current;
+      if (window.GoyceScene && c) {
+        let g = null;
+        const on = (m) => { if (m === 'lost') { this.g = null; this.setState({ no3d: true, live: false }); } else if (m !== 'village') this.setState({ mode: m }); };
+        try { g = await window.GoyceScene.film(c, { stage: this.stageRef.current, tags: this.tagsRef.current, on }); } catch (e) { console.warn(e); }
+        if (this.gone) { if (g) g.destroy(); return; }
+        this.g = g;
+        this.setState(g ? { ready: true, live: true } : { no3d: true });
+        const f = this.pending || then; this.pending = null;
+        if (g && f) f(g);
+      } else if (++tries < 200) this.timer = setTimeout(go, 100);
+      else this.setState({ no3d: true });
+    };
+    go();
+  }
+  componentWillUnmount() { this.gone = true; clearTimeout(this.timer); clearTimeout(this.timer0); if (this.g) this.g.destroy(); if (this.ac) this.ac.close(); }
+  /* one bundle of four neighbours is kept; the previous one is let go */
+  async pack(v) {
+    if (!this.pk || this.pk.k !== v.k) { this.pk = null; const res = await fetch(this.packs[v.k]); if (!res.ok) throw new Error('pack ' + res.status); this.pk = { k: v.k, d: await res.json() }; }
+    return this.pk && this.pk.d[v.q];
+  }
+  run(f) { if (this.g) f(this.g); else if (!this.state.no3d) { if (this.starting) this.pending = f; else this.start(f); } }
+  fly(v) { this.setState({ q: v.q, area: null, mode: 'village', msg: '', stop: false }); this.run((g) => g.fly(v.lon, v.lat, { data: this.pack(v).catch((e) => { console.warn(e); return null; }) })); }
+  flyArea(id, lon, lat) { this.setState({ q: null, area: id, mode: 'village', msg: '', stop: false }); this.run((g) => g.fly(lon, lat, { r: 18 })); }
+  noise() {
+    const A = window.AudioContext || window.webkitAudioContext;
+    if (!A) return;
+    if (this.ac) { this.ac[this.state.sound ? 'suspend' : 'resume'](); return; }
+    const ac = (this.ac = new A()), n = ac.sampleRate * 6, b = ac.createBuffer(2, n, ac.sampleRate), out = ac.createGain();
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let l = 0; for (let i = 0; i < n; i++) { l = (l + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = l * 3.2; } for (let i = 0; i < 9000; i++) d[i] = d[i] * (i / 9000) + d[n - 9000 + i] * (1 - i / 9000); }
+    const layer = (type, freq, q, vol, rate, depth, speed) => { const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(), o = ac.createOscillator(), a = ac.createGain(); s.buffer = b; s.loop = true; s.loopEnd = (n - 9000) / ac.sampleRate; s.playbackRate.value = rate; f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.value = vol; o.frequency.value = speed; a.gain.value = depth; o.connect(a); a.connect(g.gain); s.connect(f); f.connect(g); g.connect(out); s.start(); o.start(); };
+    layer('lowpass', 420, 0.4, 0.5, 1, 0.28, 0.07);
+    layer('bandpass', 900, 0.7, 0.35, 1.3, 0.25, 0.21);
+    out.gain.value = 0; out.gain.linearRampToValueAtTime(0.5, ac.currentTime + 2); out.connect(ac.destination);
+  }
+  renderVals() {
+    const S = this.state, D = S.db || { V: [], by: {}, P: [], T: [] }, inV = S.mode === 'village';
+    const RN = { basarkecer: 'Basarkeçər', qaranliq: 'Aşağı Qaranlıq', kever: 'Kəvər', sevan: 'Yelenovka', cemberek: 'Çəmbərək' };
+    const now = { basarkecer: 'Vardenis', qaranliq: 'Martuni', kever: 'Qavar', sevan: 'Sevan', cemberek: 'Çambarak' };
+    const up = () => { const h = this.heroRef.current; if (h) h.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
+    const num = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    const years = (p) => (p[2] === '?' ? 'təvəllüdü ' + p[1] : p[1] && p[2] ? p[1] + '–' + p[2] : p[2] ? 'vəfatı ' + p[2] : '');
+    const sub = (p) => [p[3], years(p)].filter(Boolean).join(', ');
+    const twice = {}; D.V.forEach((v) => (twice[v.n] = (twice[v.n] || 0) + 1));
+    const full = (v) => (twice[v.n] > 1 ? v.n + ' (' + RN[v.r] + ')' : v.n);
+    const villages = D.V.map((v) => { const on = inV && S.q === v.q; return { v, name: v.n, lon: v.lon, lat: v.lat, on, size: on ? '25px' : '18px', pad: on ? '13px 20px' : '10px 14px', bg: on ? '#B01E55' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0B2A3F', wall: on ? '#B01E55' : '#0E5A86', fly: () => this.fly(v), flyUp: () => { this.fly(v); up(); } }; });
+    const rayons = Object.keys(RN).map((id) => { const l = villages.filter((x) => x.v.r === id), n = l.length || 1, lon = l.reduce((a, x) => a + x.lon, 0) / n, lat = l.reduce((a, x) => a + x.lat, 0) / n, pc = D.P.filter((p) => D.by[p[4]] && D.by[p[4]].r === id).length; return { id, name: RN[id], note: l.length + ' kənd' + (pc ? ', ' + pc + ' tanınmış insan' : '') + '. İndiki mərkəzi: ' + now[id] + '.', list: l, go: () => this.flyArea(id, lon, lat), fly: () => { this.flyArea(id, lon, lat); up(); } }; });
+    const v = D.by[S.q], area = rayons.find((r) => r.id === S.area);
+    const mapP = (p) => ({ n: p[0], sub: sub(p) || 'Məlumat tamamlanır', v: D.by[p[4]] ? full(D.by[p[4]]) : '', go: () => { if (D.by[p[4]]) { this.fly(D.by[p[4]]); up(); } } });
+    let cur = { name: '', text: '', anchor: '#kend', more: '', facts: [], bars: [], pop: [], people: [] };
+    if (v) {
+      const pl = D.P.filter((p) => p[4] === v.q), pick = []; v.p.forEach((x) => { const l = pick[pick.length - 1]; if (!l || x[0] - l[0] >= 8) pick.push(x); else if ([1897, 1926, 1939, 1959, 1970, 1979, 1989].includes(x[0]) && (pick.length < 2 || x[0] - pick[pick.length - 2][0] >= 8)) pick[pick.length - 1] = x; });
+      const mx = Math.max(1, ...pick.map((x) => x[1])), t0 = 1831, t1 = 1989, ti = D.T.findIndex((t) => t[0] === v.q), last = v.p[v.p.length - 1];
+      cur = { name: v.n, rayon: RN[v.r], flyR: rayons.find((r) => r.id === v.r).fly, anchor: '#kend', more: 'Kəndin tarixi və insanları',
+        text: RN[v.r] + ' rayonunun kəndi, dəniz səviyyəsindən ' + num(v.e) + ' metr yüksəklikdə.' + (pl.length ? ' Buradan ' + pl.length + ' tanınmış insan çıxıb.' : ' Tanıdıqlarını yaz, birlikdə tamamlayaq.'),
+        facts: [{ k: 'Yüksəklik', v: num(v.e) + ' m' }, { k: 'Göyçə gölünə qədər', v: v.ld < 0.3 ? 'göl sahilində' : String(v.ld).replace('.', ',') + ' km' }, ...(v.m ? [{ k: 'İndiki rəsmi adı', v: v.m }] : []), ...(v.al.length ? [{ k: 'Mənbələrdə başqa yazılışları', v: v.al.slice(0, 4).join(', ') }] : [])],
+        hasPop: v.p.length > 1, noPop: v.p.length < 2, pop: v.p.map((x) => ({ y: x[0], n: num(x[1]) })), popLabel: 'Əhali illər üzrə: ' + v.p.map((x) => x[0] + ' ' + x[1]).join(', '),
+        bars: pick.map((x) => ({ y: x[0], n: num(x[1]), t: x[0] + ': ' + num(x[1]) + ' nəfər', x: (3.5 + (x[0] - t0) / (t1 - t0) * 93).toFixed(2) + '%', h: Math.round(30 + x[1] / mx * 262) + 'px' })),
+        people: pl.map(mapP), hasPeople: pl.length > 0, noPeople: !pl.length, trees: ti >= 0, openTree: () => this.setState({ tree: ti }), wiki: v.w ? 'https://az.wikipedia.org/wiki/' + encodeURI(v.w) : '' };
+    } else if (area) cur = { ...cur, name: area.name, text: area.note + ' Adların üstünə toxun, kəndə en.', anchor: '#kendler', more: 'Bütün kəndlər' };
+    const norm = (x) => x.toLocaleLowerCase('az').replace(/[’'ʼ]/g, '').trim();
+    const roles = ['', 'Aşıq', 'Şair', 'Alim', 'Dövlət xadimi', 'Jurnalist', 'Yazıçı', 'Həkim', 'Hərbçi', 'Milli Qəhrəman'];
+    const pq = norm(S.pq), hits = D.P.filter((p) => (!S.role || p[3] === S.role) && (!pq || norm(p[0]).includes(pq) || (D.by[p[4]] && norm(D.by[p[4]].n).includes(pq))));
+    const T = D.T[S.tree] || D.T[0]; let tree = { nodes: [], d: 'M0 0', w: '1px', h: '1px', village: ' ', rayon: ' ', go: () => {} };
+    if (T) {
+      const nodes = []; let row = 0, deep = 0, d = '';
+      const walk = (n, x) => { deep = Math.max(deep, x); const c = n.c.map((k) => walk(k, x + 1)), y = c.length ? (c[0] + c[c.length - 1]) / 2 : row++ * 104; c.forEach((k) => (d += 'M' + (x * 316 + 250) + ' ' + (y + 42) + 'H' + (x * 316 + 283) + 'V' + (k + 42) + 'H' + ((x + 1) * 316))); nodes.push({ n: n.n, sub: years([0, n.b, n.d]) || 'davamçısı', x: x * 316 + 'px', y: y + 'px', bg: x === 0 ? '#0B2A3F' : '#DDEAF1', fg: x === 0 ? '#FFFFFF' : '#0B2A3F' }); return y; };
+      walk(T[1], 0); const tv = D.by[T[0]];
+      tree = { nodes, d, w: deep * 316 + 250 + 'px', h: row * 104 - 20 + 'px', village: tv ? tv.n : '', rayon: tv ? RN[tv.r] : '', go: () => { if (tv) { this.fly(tv); up(); } } };
+    }
+    const chip = (on) => ({ on, bg: on ? '#0E5A86' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0E5A86' });
+    return {
+      heroRef: this.heroRef, canvasRef: this.canvasRef, stageRef: this.stageRef, tagsRef: this.tagsRef, poster: this.props.kend ? 'agk' : 'sky',
+      show3d: !S.no3d, canvasOpacity: S.ready ? 1 : 0, live: S.live, villages, rayons, count: D.V.length, options: D.V.map(full), cur, hello: v ? 'Xoş gəldin,' : 'Rayon', showKend: inV && !!v, wide: inV ? 'wide' : '', away: !inV, home: inV, msg: S.msg,
+      zoom: S.big ? 1.2 : 1, big: S.big, bigBg: S.big ? '#FFFFFF' : 'transparent', bigFg: S.big ? '#0B2A3F' : '#FFFFFF', toggleBig: () => this.setState({ big: !S.big }),
+      search: (e) => { e.preventDefault(); const q = norm(e.target.elements.q.value), keys = (x) => [full(x), x.n, x.m, ...x.al].filter(Boolean).map(norm), find = (f) => D.V.find((x) => keys(x).some(f)); const hit = q && (find((k) => k === q) || find((k) => k.startsWith(q)) || find((k) => k.includes(q))); if (hit) this.fly(hit); else this.setState({ msg: q ? 'Bu kənd hələ siyahıda yoxdur. Aşağıda bizə yaz, əlavə edək.' : 'Kəndin adını yaz.' }); },
+      goHome: () => { this.setState({ mode: 'home', q: null, area: null }); this.pk = null; if (this.g) this.g.home(); up(); },
+      playLabel: S.live ? 'Uçuşu yenidən göstər' : 'Göyçəyə uçuşu başlat',
+      replay: () => { if (this.g) { this.setState({ mode: 'film', stop: false, q: null, area: null }); this.g.replay(); } else if (v) this.fly(v); else this.start(); },
+      zoomIn: () => this.g && this.g.zoom(0.75), zoomOut: () => this.g && this.g.zoom(1.33),
+      stopLabel: S.stop ? 'Davam et' : 'Dayandır', toggleStop: () => { if (this.g) this.g.pause(!S.stop); this.setState({ stop: !S.stop }); },
+      soundLabel: S.sound ? 'Səsi bağla' : 'Külək və su səsi', toggleSound: () => { this.noise(); this.setState({ sound: !S.sound }); },
+      peopleCount: D.P.length, pq: S.pq, setPq: (e) => this.setState({ pq: e.target.value, all: false }), roles: roles.map((o) => ({ label: o || 'Hamısı', pick: () => this.setState({ role: o, all: false }), ...chip(S.role === o) })),
+      people: (S.all ? hits : hits.slice(0, 12)).map(mapP), noPeople: !hits.length && D.P.length > 0, found: hits.length, more: !S.all && hits.length > 12, showAll: () => this.setState({ all: true }),
+      treeList: D.T.map((t, i) => ({ label: t[1].n, pick: () => this.setState({ tree: i }), ...chip(i === S.tree) })), tree,
+      writing: !S.sent, sent: S.sent, send: (e) => { e.preventDefault(); this.setState({ sent: true }); }, again: () => this.setState({ sent: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

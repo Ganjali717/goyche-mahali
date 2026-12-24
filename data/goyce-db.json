@@ -1,0 +1,7382 @@
+{
+ "note": "Imported from Wikidata (CC0) and GeoNames (CC BY 4.0). Not reviewed by an editor. Population = all inhabitants, ethnicity not given in the source. Rayon assignment is approximate.",
+ "rayons": [
+  {
+   "slug": "basarkecer",
+   "name_az": "Basarkeçər"
+  },
+  {
+   "slug": "qaranliq",
+   "name_az": "Aşağı Qaranlıq"
+  },
+  {
+   "slug": "kever",
+   "name_az": "Kəvər"
+  },
+  {
+   "slug": "sevan",
+   "name_az": "Yelenovka"
+  },
+  {
+   "slug": "cemberek",
+   "name_az": "Çəmbərək"
+  }
+ ],
+ "villages": [
+  {
+   "wikidata": "Q2635853",
+   "name_az": "Abdalağalı",
+   "name_current": "Vaghashen",
+   "aliases": [
+    "Avdalagalu",
+    "Vagasen",
+    "Vagashen",
+    "Vakhashen",
+    "Vaxashen"
+   ],
+   "lon": 45.3265,
+   "lat": 40.13664,
+   "rayon": "qaranliq",
+   "elevation_m": 1950,
+   "lake_distance_km": 2.0,
+   "population": [
+    {
+     "year": 1831,
+     "total": 96
+    },
+    {
+     "year": 1873,
+     "total": 311
+    },
+    {
+     "year": 1897,
+     "total": 677
+    },
+    {
+     "year": 1926,
+     "total": 1209
+    },
+    {
+     "year": 1939,
+     "total": 1332
+    },
+    {
+     "year": 1959,
+     "total": 1835
+    },
+    {
+     "year": 1970,
+     "total": 2407
+    },
+    {
+     "year": 1979,
+     "total": 2743
+    },
+    {
+     "year": 1989,
+     "total": 3264
+    }
+   ],
+   "wikipedia_az": "Abdalağalı",
+   "pack": 21
+  },
+  {
+   "wikidata": "Q2636168",
+   "name_az": "Adamxan",
+   "name_current": "Vardadzor",
+   "aliases": [
+    "Adamkhan",
+    "Atamkhan",
+    "Vardajor"
+   ],
+   "lon": 45.1957,
+   "lat": 40.18924,
+   "rayon": "qaranliq",
+   "elevation_m": 1978,
+   "lake_distance_km": 3.8,
+   "population": [
+    {
+     "year": 1831,
+     "total": 169
+    },
+    {
+     "year": 1873,
+     "total": 622
+    },
+    {
+     "year": 1897,
+     "total": 933
+    },
+    {
+     "year": 1926,
+     "total": 1308
+    },
+    {
+     "year": 1939,
+     "total": 1750
+    },
+    {
+     "year": 1959,
+     "total": 1404
+    },
+    {
+     "year": 1970,
+     "total": 1999
+    },
+    {
+     "year": 1979,
+     "total": 2044
+    },
+    {
+     "year": 1989,
+     "total": 2277
+    }
+   ],
+   "wikipedia_az": "Adamxan",
+   "pack": 19
+  },
+  {
+   "wikidata": "Q1024715",
+   "name_az": "Ardanış",
+   "name_current": "Artanish",
+   "aliases": [
+    "Artanis"
+   ],
+   "lon": 45.36248,
+   "lat": 40.49833,
+   "rayon": "cemberek",
+   "elevation_m": 1952,
+   "lake_distance_km": 1.7,
+   "population": [
+    {
+     "year": 1831,
+     "total": 119
+    },
+    {
+     "year": 1897,
+     "total": 788
+    },
+    {
+     "year": 1926,
+     "total": 1257
+    },
+    {
+     "year": 1939,
+     "total": 1643
+    },
+    {
+     "year": 1959,
+     "total": 1406
+    },
+    {
+     "year": 1970,
+     "total": 2034
+    },
+    {
+     "year": 1979,
+     "total": 2037
+    },
+    {
+     "year": 1989,
+     "total": 144
+    }
+   ],
+   "wikipedia_az": "Ardanış",
+   "pack": 14
+  },
+  {
+   "wikidata": "Q1024539",
+   "name_az": "Ağbulaq",
+   "name_current": "Aghberk",
+   "aliases": [
+    "Agbulag",
+    "Agbulakh",
+    "Agbulalakh",
+    "Aghberk'",
+    "Aghberk’",
+    "Axberq"
+   ],
+   "lon": 45.27803,
+   "lat": 40.53014,
+   "rayon": "cemberek",
+   "elevation_m": 2156,
+   "lake_distance_km": 3.3,
+   "population": [
+    {
+     "year": 1897,
+     "total": 806
+    },
+    {
+     "year": 1926,
+     "total": 1229
+    },
+    {
+     "year": 1939,
+     "total": 1504
+    },
+    {
+     "year": 1959,
+     "total": 1141
+    },
+    {
+     "year": 1970,
+     "total": 1563
+    },
+    {
+     "year": 1989,
+     "total": 688
+    }
+   ],
+   "wikipedia_az": "Ağbulaq_(Göyçə)",
+   "pack": 12
+  },
+  {
+   "wikidata": "Q2530813",
+   "name_az": "Ağkilsə",
+   "name_current": "Azat",
+   "aliases": [
+    "Ag-gilise",
+    "Aggilise",
+    "Agkilisa",
+    "Akhkilisa",
+    "Azad"
+   ],
+   "lon": 45.87125,
+   "lat": 40.17819,
+   "rayon": "basarkecer",
+   "elevation_m": 2053,
+   "lake_distance_km": 20.4,
+   "population": [
+    {
+     "year": 1873,
+     "total": 263
+    },
+    {
+     "year": 1897,
+     "total": 389
+    },
+    {
+     "year": 1926,
+     "total": 252
+    },
+    {
+     "year": 1959,
+     "total": 276
+    },
+    {
+     "year": 1979,
+     "total": 448
+    },
+    {
+     "year": 1989,
+     "total": 300
+    }
+   ],
+   "wikipedia_az": "Ağkilsə_(Göyçə)",
+   "pack": 8
+  },
+  {
+   "wikidata": "Q1528566",
+   "name_az": "Ağqala",
+   "name_current": "Berdkunk",
+   "aliases": [
+    "Ag",
+    "Ag-kala",
+    "Aggala",
+    "Aghkala",
+    "Agkala"
+   ],
+   "lon": 45.10215,
+   "lat": 40.43939,
+   "rayon": "kever",
+   "elevation_m": 1935,
+   "lake_distance_km": 0.8,
+   "population": [
+    {
+     "year": 1831,
+     "total": 39
+    },
+    {
+     "year": 1873,
+     "total": 191
+    },
+    {
+     "year": 1897,
+     "total": 331
+    },
+    {
+     "year": 1926,
+     "total": 224
+    },
+    {
+     "year": 1939,
+     "total": 442
+    },
+    {
+     "year": 1959,
+     "total": 287
+    },
+    {
+     "year": 1970,
+     "total": 220
+    }
+   ],
+   "wikipedia_az": "Ağqala_(Göyçə)",
+   "pack": 16
+  },
+  {
+   "wikidata": "Q2636216",
+   "name_az": "Ağqıraq",
+   "name_current": "Astghadzor",
+   "aliases": [
+    "Alikrykh",
+    "Astgajor",
+    "Astkhadzor",
+    "Astxadzor"
+   ],
+   "lon": 45.35712,
+   "lat": 40.12543,
+   "rayon": "qaranliq",
+   "elevation_m": 2021,
+   "lake_distance_km": 3.4,
+   "population": [
+    {
+     "year": 1831,
+     "total": 180
+    },
+    {
+     "year": 1873,
+     "total": 793
+    },
+    {
+     "year": 1897,
+     "total": 1311
+    },
+    {
+     "year": 1926,
+     "total": 1990
+    },
+    {
+     "year": 1939,
+     "total": 2107
+    },
+    {
+     "year": 1959,
+     "total": 2074
+    },
+    {
+     "year": 1970,
+     "total": 2756
+    },
+    {
+     "year": 1979,
+     "total": 2928
+    },
+    {
+     "year": 1989,
+     "total": 3325
+    }
+   ],
+   "wikipedia_az": "Ağqıraq",
+   "pack": 21
+  },
+  {
+   "wikidata": "Q4692476",
+   "name_az": "Ağyoxuş",
+   "name_current": "Zariver",
+   "aliases": [
+    "Agekhush",
+    "Agexus",
+    "Aghyokhush",
+    "Agjokhush",
+    "Agyoxus",
+    "Agëkhush",
+    "Ağexuş",
+    "Zod sovkhoz"
+   ],
+   "lon": 45.83734,
+   "lat": 40.26552,
+   "rayon": "basarkecer",
+   "elevation_m": 2114,
+   "lake_distance_km": 16.6,
+   "population": [],
+   "wikipedia_az": "Ağyoxuş_(Göyçə)",
+   "pack": 6
+  },
+  {
+   "wikidata": "Q1529772",
+   "name_az": "Ağzıbir",
+   "name_current": "Lchap",
+   "aliases": [
+    "Agzibir",
+    "Agzipir",
+    "Axciber",
+    "Lchap'",
+    "Lchap’",
+    "Lehap"
+   ],
+   "lon": 45.06968,
+   "lat": 40.45665,
+   "rayon": "kever",
+   "elevation_m": 1924,
+   "lake_distance_km": 1.0,
+   "population": [
+    {
+     "year": 1831,
+     "total": 108
+    },
+    {
+     "year": 1873,
+     "total": 380
+    },
+    {
+     "year": 1897,
+     "total": 696
+    },
+    {
+     "year": 1926,
+     "total": 441
+    },
+    {
+     "year": 1939,
+     "total": 867
+    },
+    {
+     "year": 1959,
+     "total": 816
+    },
+    {
+     "year": 1970,
+     "total": 857
+    },
+    {
+     "year": 1979,
+     "total": 842
+    },
+    {
+     "year": 1989,
+     "total": 954
+    }
+   ],
+   "wikipedia_az": "Ağzıbir_(Göyçə)",
+   "pack": 16
+  },
+  {
+   "wikidata": "Q2670399",
+   "name_az": "Aşağı Adyaman",
+   "name_current": "Nerkin Getashen",
+   "aliases": [
+    "Nerk'in Getashen",
+    "Nerkin Adyaman",
+    "Nerk’in Getashen",
+    "Nerqin Getashen",
+    "Nizhniy Adyaman"
+   ],
+   "lon": 45.27588,
+   "lat": 40.14182,
+   "rayon": "qaranliq",
+   "elevation_m": 1944,
+   "lake_distance_km": 3.1,
+   "population": [
+    {
+     "year": 1831,
+     "total": 331
+    },
+    {
+     "year": 1873,
+     "total": 955
+    },
+    {
+     "year": 1897,
+     "total": 1516
+    },
+    {
+     "year": 1926,
+     "total": 2197
+    },
+    {
+     "year": 1939,
+     "total": 2548
+    },
+    {
+     "year": 1959,
+     "total": 3246
+    },
+    {
+     "year": 1970,
+     "total": 4906
+    },
+    {
+     "year": 1979,
+     "total": 5637
+    },
+    {
+     "year": 1989,
+     "total": 6835
+    }
+   ],
+   "wikipedia_az": "Aşağı_Adyaman",
+   "pack": 21
+  },
+  {
+   "wikidata": "Q2636140",
+   "name_az": "Aşağı Alçalı",
+   "name_current": "Artsvanist",
+   "aliases": [
+    "Alichali",
+    "Arcvanist",
+    "Nerkin Aluchalu",
+    "Nizhniy Aluchalu"
+   ],
+   "lon": 45.50681,
+   "lat": 40.15188,
+   "rayon": "qaranliq",
+   "elevation_m": 1952,
+   "lake_distance_km": 1.3,
+   "population": [
+    {
+     "year": 1897,
+     "total": 1253
+    },
+    {
+     "year": 1926,
+     "total": 1530
+    },
+    {
+     "year": 1939,
+     "total": 1662
+    },
+    {
+     "year": 1959,
+     "total": 1819
+    },
+    {
+     "year": 1970,
+     "total": 2596
+    },
+    {
+     "year": 1979,
+     "total": 2497
+    },
+    {
+     "year": 1989,
+     "total": 2524
+    }
+   ],
+   "wikipedia_az": "Aşağı_Alçalı",
+   "pack": 9
+  },
+  {
+   "wikidata": "Q2636186",
+   "name_az": "Aşağı Gözəldərə",
+   "name_current": "Vardenik",
+   "aliases": [
+    "Gezeldara",
+    "Nerkin Gezaldara",
+    "Nizhnyaya Gezaldara"
+   ],
+   "lon": 45.431,
+   "lat": 40.13773,
+   "rayon": "qaranliq",
+   "elevation_m": 1977,
+   "lake_distance_km": 3.2,
+   "population": [
+    {
+     "year": 1831,
+     "total": 560
+    },
+    {
+     "year": 1897,
+     "total": 3016
+    },
+    {
+     "year": 1926,
+     "total": 4693
+    },
+    {
+     "year": 1939,
+     "total": 5198
+    },
+    {
+     "year": 1959,
+     "total": 5236
+    },
+    {
+     "year": 1970,
+     "total": 8126
+    },
+    {
+     "year": 1979,
+     "total": 8296
+    },
+    {
+     "year": 1989,
+     "total": 7956
+    }
+   ],
+   "wikipedia_az": "Aşağı_Gözəldərə",
+   "pack": 22
+  },
+  {
+   "wikidata": "Q39603",
+   "name_az": "Aşağı Qaranlıq",
+   "name_current": "Martuni",
+   "aliases": [
+    "Karanlug",
+    "Marduni",
+    "Martuki",
+    "Martuny",
+    "Mets Kznut",
+    "Nerkin Karanlukh",
+    "Nizhnij Karanlug",
+    "Nizhniy-Karanlug"
+   ],
+   "lon": 45.30503,
+   "lat": 40.13944,
+   "rayon": "qaranliq",
+   "elevation_m": 1937,
+   "lake_distance_km": 2.4,
+   "population": [],
+   "wikipedia_az": "Martuni_(Ermənistan)",
+   "pack": 21
+  },
+  {
+   "wikidata": "Q2639716",
+   "name_az": "Aşağı Zağalı",
+   "name_current": "Tsovak",
+   "aliases": [
+    "Covak",
+    "Nerkin Zagalu",
+    "Nizhniy Zagalu"
+   ],
+   "lon": 45.63149,
+   "lat": 40.18365,
+   "rayon": "basarkecer",
+   "elevation_m": 1919,
+   "lake_distance_km": 1.2,
+   "population": [
+    {
+     "year": 1873,
+     "total": 521
+    },
+    {
+     "year": 1897,
+     "total": 843
+    },
+    {
+     "year": 1926,
+     "total": 1005
+    },
+    {
+     "year": 1939,
+     "total": 1341
+    },
+    {
+     "year": 1959,
+     "total": 1683
+    },
+    {
+     "year": 1970,
+     "total": 2315
+    },
+    {
+     "year": 1979,
+     "total": 2324
+    },
+    {
+     "year": 1989,
+     "total": 2393
+    }
+   ],
+   "wikipedia_az": "Aşağı_Zağalı",
+   "pack": 1
+  },
+  {
+   "wikidata": "Q6996422",
+   "name_az": "Aşağı Çəmbərək",
+   "name_current": "Nerkin-Chambarak",
+   "aliases": [],
+   "lon": 45.33759,
+   "lat": 40.62304,
+   "rayon": "cemberek",
+   "elevation_m": 1794,
+   "lake_distance_km": 14.1,
+   "population": [],
+   "wikipedia_az": "Aşağı_Çəmbərək",
+   "pack": 13
+  },
+  {
+   "wikidata": "Q2422901",
+   "name_az": "Aşağı Şorca",
+   "name_current": "Nerkin Shorzha",
+   "aliases": [
+    "Asagi Sorca",
+    "Nerk'in Shorzha",
+    "Nerkin-Shorzha",
+    "Nerk’in Shorzha",
+    "Nerqin Shorja",
+    "Nizhnyaya Shorzha",
+    "Verin Shorzha"
+   ],
+   "lon": 45.84223,
+   "lat": 40.11136,
+   "rayon": "basarkecer",
+   "elevation_m": 2258,
+   "lake_distance_km": 20.6,
+   "population": [
+    {
+     "year": 1831,
+     "total": 164
+    },
+    {
+     "year": 1873,
+     "total": 411
+    },
+    {
+     "year": 1897,
+     "total": 584
+    },
+    {
+     "year": 1926,
+     "total": 497
+    },
+    {
+     "year": 1939,
+     "total": 764
+    },
+    {
+     "year": 1959,
+     "total": 634
+    },
+    {
+     "year": 1970,
+     "total": 932
+    },
+    {
+     "year": 1979,
+     "total": 1045
+    },
+    {
+     "year": 1989,
+     "total": 0
+    }
+   ],
+   "wikipedia_az": "Aşağı_Şorca",
+   "pack": 8
+  },
+  {
+   "wikidata": "Q545527",
+   "name_az": "Babacan",
+   "name_current": "Tsapatagh",
+   "aliases": [
+    "Babadzhan",
+    "Babajan",
+    "Capatakh",
+    "Kizilkend"
+   ],
+   "lon": 45.47526,
+   "lat": 40.40973,
+   "rayon": "cemberek",
+   "elevation_m": 1958,
+   "lake_distance_km": 1.0,
+   "population": [
+    {
+     "year": 1873,
+     "total": 107
+    },
+    {
+     "year": 1897,
+     "total": 244
+    },
+    {
+     "year": 1926,
+     "total": 345
+    },
+    {
+     "year": 1939,
+     "total": 522
+    },
+    {
+     "year": 1959,
+     "total": 600
+    },
+    {
+     "year": 1970,
+     "total": 839
+    },
+    {
+     "year": 1979,
+     "total": 1140
+    },
+    {
+     "year": 1989,
+     "total": 32
+    }
+   ],
+   "wikipedia_az": "Babacan_(Göyçə)",
+   "pack": 14
+  },
+  {
+   "wikidata": "Q39542",
+   "name_az": "Basarkeçər",
+   "name_current": "Vardenis",
+   "aliases": [
+    "Basargech'ar",
+    "Basargechar",
+    "Basargech’ar",
+    "Gegamabak",
+    "Geghamabak",
+    "Vardehnis",
+    "Vardenisas",
+    "Varntenis"
+   ],
+   "lon": 45.73119,
+   "lat": 40.18149,
+   "rayon": "basarkecer",
+   "elevation_m": 1942,
+   "lake_distance_km": 8.8,
+   "population": [],
+   "wikipedia_az": "Basarkeçər",
+   "pack": 3
+  },
+  {
+   "wikidata": "Q16902622",
+   "name_az": "Baş Gözəldərə",
+   "name_current": "Verkhnyaya Gezaldara",
+   "aliases": [
+    "Verin Gegajor",
+    "Verin Geghadzor",
+    "Verin Gekhadzor",
+    "Verin Gyozaldara",
+    "Verkhnjaja Gezaldara",
+    "wrkhnyya gzldra"
+   ],
+   "lon": 45.46971,
+   "lat": 40.09448,
+   "rayon": "qaranliq",
+   "elevation_m": 2232,
+   "lake_distance_km": 7.8,
+   "population": [],
+   "wikipedia_az": "Baş_Gözəldərə",
+   "pack": 22
+  },
+  {
+   "wikidata": "Q514729",
+   "name_az": "Başkənd",
+   "name_current": "Artsvashen",
+   "aliases": [
+    "Arcvasen",
+    "Arcvasenas",
+    "Arcvashen",
+    "Arcwaszen",
+    "Artsbashen",
+    "Artsvasen",
+    "Artsvasjen",
+    "Artsvaşen"
+   ],
+   "lon": 45.52552,
+   "lat": 40.64017,
+   "rayon": "cemberek",
+   "elevation_m": 1461,
+   "lake_distance_km": 21.4,
+   "population": [],
+   "wikipedia_az": "Başkənd_(Gədəbəy)",
+   "pack": 14
+  },
+  {
+   "wikidata": "Q1144970",
+   "name_az": "Başkənd",
+   "name_current": "Gegharkunik",
+   "aliases": [
+    "Bashkend",
+    "Gegarkunik",
+    "Geghark'unik'",
+    "Geghark’unik’",
+    "Gekharkuni",
+    "Gekharkunik",
+    "Gexarquniq"
+   ],
+   "lon": 45.14724,
+   "lat": 40.25057,
+   "rayon": "kever",
+   "elevation_m": 2096,
+   "lake_distance_km": 6.4,
+   "population": [
+    {
+     "year": 1831,
+     "total": 178
+    },
+    {
+     "year": 1897,
+     "total": 797
+    },
+    {
+     "year": 1926,
+     "total": 1040
+    },
+    {
+     "year": 1939,
+     "total": 1533
+    },
+    {
+     "year": 1959,
+     "total": 1437
+    },
+    {
+     "year": 1970,
+     "total": 1614
+    },
+    {
+     "year": 1979,
+     "total": 1647
+    },
+    {
+     "year": 1989,
+     "total": 1732
+    }
+   ],
+   "wikipedia_az": "Başkənd_(Göyçə)",
+   "pack": 17
+  },
+  {
+   "wikidata": "Q2650143",
+   "name_az": "Böyük Məzrə",
+   "name_current": "Mets Masrik",
+   "aliases": [
+    "Bol'shaya Mazra",
+    "Bol’shaya Mazra",
+    "Mazra",
+    "Mec Masrik",
+    "Mec Mazra",
+    "Mets-Mazra"
+   ],
+   "lon": 45.76668,
+   "lat": 40.21979,
+   "rayon": "basarkecer",
+   "elevation_m": 1945,
+   "lake_distance_km": 10.6,
+   "population": [
+    {
+     "year": 1831,
+     "total": 293
+    },
+    {
+     "year": 1873,
+     "total": 956
+    },
+    {
+     "year": 1897,
+     "total": 1652
+    },
+    {
+     "year": 1926,
+     "total": 1232
+    },
+    {
+     "year": 1939,
+     "total": 2110
+    },
+    {
+     "year": 1959,
+     "total": 2600
+    },
+    {
+     "year": 1970,
+     "total": 3446
+    },
+    {
+     "year": 1979,
+     "total": 3515
+    },
+    {
+     "year": 1989,
+     "total": 3048
+    }
+   ],
+   "wikipedia_az": "Böyük_Məzrə",
+   "pack": 5
+  },
+  {
+   "wikidata": "Q2649943",
+   "name_az": "Böyük Qaraqoyunlu",
+   "name_current": "Norabak",
+   "aliases": [
+    "Azizli",
+    "Azizlu",
+    "Bol'shoj Kara-goply",
+    "Bolshoy Karakoyunlu",
+    "Engija",
+    "Mec Elija",
+    "Mec Garagoyin",
+    "Mec Garagoyunlu"
+   ],
+   "lon": 45.86224,
+   "lat": 40.15517,
+   "rayon": "basarkecer",
+   "elevation_m": 2124,
+   "lake_distance_km": 20.3,
+   "population": [
+    {
+     "year": 1831,
+     "total": 379
+    },
+    {
+     "year": 1873,
+     "total": 408
+    },
+    {
+     "year": 1897,
+     "total": 447
+    },
+    {
+     "year": 1926,
+     "total": 374
+    },
+    {
+     "year": 1939,
+     "total": 562
+    },
+    {
+     "year": 1959,
+     "total": 746
+    },
+    {
+     "year": 1970,
+     "total": 1130
+    },
+    {
+     "year": 1979,
+     "total": 1407
+    },
+    {
+     "year": 1989,
+     "total": 68
+    }
+   ],
+   "wikipedia_az": "Böyük_Qaraqoyunlu",
+   "pack": 7
+  },
+  {
+   "wikidata": "Q4860462",
+   "name_az": "Bəriabad",
+   "name_current": "Barepat",
+   "aliases": [
+    "Bariabad"
+   ],
+   "lon": 45.11437,
+   "lat": 40.6698,
+   "rayon": "cemberek",
+   "elevation_m": 1409,
+   "lake_distance_km": 8.2,
+   "population": [
+    {
+     "year": 1897,
+     "total": 111
+    },
+    {
+     "year": 1926,
+     "total": 91
+    },
+    {
+     "year": 1939,
+     "total": 102
+    },
+    {
+     "year": 1959,
+     "total": 205
+    },
+    {
+     "year": 1989,
+     "total": 28
+    }
+   ],
+   "wikipedia_az": "Bəyrabad",
+   "pack": 10
+  },
+  {
+   "wikidata": "Q2650149",
+   "name_az": "Canəhməd",
+   "name_current": "Kutakan",
+   "aliases": [
+    "Dzhanakhmed",
+    "Gyunashli",
+    "Sultan Ali Kishlak"
+   ],
+   "lon": 45.83734,
+   "lat": 40.26552,
+   "rayon": "basarkecer",
+   "elevation_m": 2114,
+   "lake_distance_km": 16.6,
+   "population": [
+    {
+     "year": 1873,
+     "total": 245
+    },
+    {
+     "year": 1897,
+     "total": 442
+    },
+    {
+     "year": 1926,
+     "total": 335
+    },
+    {
+     "year": 1939,
+     "total": 339
+    },
+    {
+     "year": 1959,
+     "total": 337
+    },
+    {
+     "year": 1979,
+     "total": 589
+    },
+    {
+     "year": 1989,
+     "total": 13
+    }
+   ],
+   "wikipedia_az": "Canəhməd",
+   "pack": 6
+  },
+  {
+   "wikidata": "Q1024597",
+   "name_az": "Cil",
+   "name_current": "Jil",
+   "aliases": [
+    "Dzhil"
+   ],
+   "lon": 45.44761,
+   "lat": 40.45391,
+   "rayon": "cemberek",
+   "elevation_m": 2024,
+   "lake_distance_km": 2.1,
+   "population": [
+    {
+     "year": 1831,
+     "total": 265
+    },
+    {
+     "year": 1873,
+     "total": 287
+    },
+    {
+     "year": 1897,
+     "total": 739
+    },
+    {
+     "year": 1926,
+     "total": 826
+    },
+    {
+     "year": 1939,
+     "total": 1226
+    },
+    {
+     "year": 1959,
+     "total": 1170
+    },
+    {
+     "year": 1970,
+     "total": 1606
+    },
+    {
+     "year": 1979,
+     "total": 1519
+    },
+    {
+     "year": 1989,
+     "total": 231
+    }
+   ],
+   "wikipedia_az": "Cil_(Göyçə)",
+   "pack": 14
+  },
+  {
+   "wikidata": "Q6203488",
+   "name_az": "Cıvıxlı",
+   "name_current": "Chapkut",
+   "aliases": [
+    "Capkut",
+    "Dzhivikhlu",
+    "Jivikhlu",
+    "Jivixlu"
+   ],
+   "lon": 45.20907,
+   "lat": 40.65382,
+   "rayon": "cemberek",
+   "elevation_m": 1732,
+   "lake_distance_km": 10.5,
+   "population": [],
+   "wikipedia_az": "Cıvıxlı",
+   "pack": 11
+  },
+  {
+   "wikidata": "Q2536508",
+   "name_az": "Daşkənd",
+   "name_current": "Ayrk",
+   "aliases": [
+    "Ayrk'",
+    "Ayrk’",
+    "Ayrq",
+    "Dashkand",
+    "Dashkend",
+    "Daskand",
+    "Daşkənd (Basarkeçər)",
+    "Daşkənd (Göyçə)"
+   ],
+   "lon": 45.79154,
+   "lat": 40.12267,
+   "rayon": "basarkecer",
+   "elevation_m": 2156,
+   "lake_distance_km": 16.2,
+   "population": [
+    {
+     "year": 1831,
+     "total": 357
+    },
+    {
+     "year": 1873,
+     "total": 560
+    },
+    {
+     "year": 1886,
+     "total": 816
+    },
+    {
+     "year": 1897,
+     "total": 1004
+    },
+    {
+     "year": 1908,
+     "total": 816
+    },
+    {
+     "year": 1914,
+     "total": 1389
+    },
+    {
+     "year": 1916,
+     "total": 1054
+    },
+    {
+     "year": 1922,
+     "total": 882
+    },
+    {
+     "year": 1926,
+     "total": 1003
+    },
+    {
+     "year": 1931,
+     "total": 1230
+    },
+    {
+     "year": 1939,
+     "total": 1474
+    },
+    {
+     "year": 1959,
+     "total": 930
+    },
+    {
+     "year": 1970,
+     "total": 1322
+    },
+    {
+     "year": 1979,
+     "total": 1632
+    },
+    {
+     "year": 1987,
+     "total": 2100
+    }
+   ],
+   "wikipedia_az": "Daşkənd_(Göyçə)",
+   "pack": 7
+  },
+  {
+   "wikidata": "Q1528594",
+   "name_az": "Ddmaşen",
+   "name_current": "Ddmashen",
+   "aliases": [
+    "Ddmasen",
+    "Dodmashen",
+    "Totmashen"
+   ],
+   "lon": 44.81897,
+   "lat": 40.56978,
+   "rayon": "sevan",
+   "elevation_m": 1796,
+   "lake_distance_km": 12.4,
+   "population": [
+    {
+     "year": 1829,
+     "total": 468
+    },
+    {
+     "year": 1897,
+     "total": 1929
+    },
+    {
+     "year": 1926,
+     "total": 2201
+    },
+    {
+     "year": 1939,
+     "total": 2565
+    },
+    {
+     "year": 1959,
+     "total": 1774
+    },
+    {
+     "year": 1970,
+     "total": 2138
+    },
+    {
+     "year": 1979,
+     "total": 2164
+    },
+    {
+     "year": 1989,
+     "total": 2267
+    }
+   ],
+   "wikipedia_az": "Ddmaşen",
+   "pack": 23
+  },
+  {
+   "wikidata": "Q1528230",
+   "name_az": "Dzaxkunk",
+   "name_current": "Tsaghkunk",
+   "aliases": [
+    "Cagkunk",
+    "Tsaghkunk'",
+    "Tsaghkunk’",
+    "Tsakhkunk",
+    "Tzaghkunk"
+   ],
+   "lon": 44.87779,
+   "lat": 40.57733,
+   "rayon": "sevan",
+   "elevation_m": 1854,
+   "lake_distance_km": 7.9,
+   "population": [
+    {
+     "year": 1831,
+     "total": 512
+    },
+    {
+     "year": 1897,
+     "total": 1457
+    },
+    {
+     "year": 1926,
+     "total": 1561
+    },
+    {
+     "year": 1939,
+     "total": 1675
+    },
+    {
+     "year": 1959,
+     "total": 846
+    },
+    {
+     "year": 1970,
+     "total": 871
+    },
+    {
+     "year": 1979,
+     "total": 836
+    },
+    {
+     "year": 1989,
+     "total": 1057
+    }
+   ],
+   "wikipedia_az": "Dzaxkunk",
+   "pack": 23
+  },
+  {
+   "wikidata": "Q963415",
+   "name_az": "Dəlikdaş",
+   "name_current": "Tsakkar",
+   "aliases": [
+    "Cakkar",
+    "Dalikdash",
+    "Tsakk'ar",
+    "Tsakk’ar",
+    "Tzakkar"
+   ],
+   "lon": 45.2181,
+   "lat": 40.17096,
+   "rayon": "qaranliq",
+   "elevation_m": 1961,
+   "lake_distance_km": 2.9,
+   "population": [
+    {
+     "year": 1831,
+     "total": 127
+    },
+    {
+     "year": 1873,
+     "total": 423
+    },
+    {
+     "year": 1897,
+     "total": 731
+    },
+    {
+     "year": 1926,
+     "total": 1147
+    },
+    {
+     "year": 1939,
+     "total": 1280
+    },
+    {
+     "year": 1959,
+     "total": 1164
+    },
+    {
+     "year": 1970,
+     "total": 1547
+    },
+    {
+     "year": 1979,
+     "total": 1750
+    },
+    {
+     "year": 1989,
+     "total": 2028
+    }
+   ],
+   "wikipedia_az": "Dəlikdaş_(Göyçə)",
+   "pack": 19
+  },
+  {
+   "wikidata": "Q1528514",
+   "name_az": "Dəliqardaş",
+   "name_current": "Sarukhan",
+   "aliases": [
+    "Dalikardash",
+    "Saruxan"
+   ],
+   "lon": 45.12872,
+   "lat": 40.29102,
+   "rayon": "kever",
+   "elevation_m": 1996,
+   "lake_distance_km": 7.7,
+   "population": [
+    {
+     "year": 1831,
+     "total": 700
+    },
+    {
+     "year": 1873,
+     "total": 1714
+    },
+    {
+     "year": 1897,
+     "total": 2899
+    },
+    {
+     "year": 1926,
+     "total": 4042
+    },
+    {
+     "year": 1939,
+     "total": 4335
+    },
+    {
+     "year": 1959,
+     "total": 4732
+    },
+    {
+     "year": 1970,
+     "total": 5686
+    },
+    {
+     "year": 1979,
+     "total": 6449
+    },
+    {
+     "year": 1989,
+     "total": 7637
+    }
+   ],
+   "wikipedia_az": "Dəliqardaş",
+   "pack": 15
+  },
+  {
+   "wikidata": "Q2672995",
+   "name_az": "Dərə",
+   "name_current": "Daranak",
+   "aliases": [
+    "Dara"
+   ],
+   "lon": 45.56777,
+   "lat": 40.3665,
+   "rayon": "basarkecer",
+   "elevation_m": 1977,
+   "lake_distance_km": 1.6,
+   "population": [
+    {
+     "year": 1939,
+     "total": 235
+    },
+    {
+     "year": 1959,
+     "total": 320
+    },
+    {
+     "year": 1970,
+     "total": 364
+    },
+    {
+     "year": 1979,
+     "total": 411
+    },
+    {
+     "year": 1989,
+     "total": 92
+    }
+   ],
+   "wikipedia_az": "Dərə_(Basarkeçər)",
+   "pack": 0
+  },
+  {
+   "wikidata": "Q2636149",
+   "name_az": "Eranos",
+   "name_current": "Yeranos",
+   "aliases": [
+    "Jag"
+   ],
+   "lon": 45.19399,
+   "lat": 40.20456,
+   "rayon": "qaranliq",
+   "elevation_m": 1973,
+   "lake_distance_km": 3.6,
+   "population": [
+    {
+     "year": 1831,
+     "total": 332
+    },
+    {
+     "year": 1873,
+     "total": 1010
+    },
+    {
+     "year": 1897,
+     "total": 1794
+    },
+    {
+     "year": 1926,
+     "total": 2676
+    },
+    {
+     "year": 1939,
+     "total": 3537
+    },
+    {
+     "year": 1959,
+     "total": 3277
+    },
+    {
+     "year": 1970,
+     "total": 4370
+    },
+    {
+     "year": 1979,
+     "total": 4509
+    },
+    {
+     "year": 1989,
+     "total": 4960
+    }
+   ],
+   "wikipedia_az": "Eranos",
+   "pack": 17
+  },
+  {
+   "wikidata": "Q549736",
+   "name_az": "Gödəkbulaq",
+   "name_current": "Karchaghbyur",
+   "aliases": [
+    "Gedakbulag",
+    "Karcagbyur",
+    "Karchaghpyur",
+    "Karchakhpjur",
+    "Karchakhpyur",
+    "Karchaxbyur"
+   ],
+   "lon": 45.57912,
+   "lat": 40.16813,
+   "rayon": "basarkecer",
+   "elevation_m": 1955,
+   "lake_distance_km": 1.3,
+   "population": [
+    {
+     "year": 1830,
+     "total": 180
+    },
+    {
+     "year": 1897,
+     "total": 923
+    },
+    {
+     "year": 1926,
+     "total": 1433
+    },
+    {
+     "year": 1939,
+     "total": 1909
+    },
+    {
+     "year": 1959,
+     "total": 1892
+    },
+    {
+     "year": 1970,
+     "total": 2308
+    },
+    {
+     "year": 1979,
+     "total": 2116
+    },
+    {
+     "year": 1989,
+     "total": 1970
+    }
+   ],
+   "wikipedia_az": "Gödəkbulaq",
+   "pack": 1
+  },
+  {
+   "wikidata": "Q1024527",
+   "name_az": "Gödəklər",
+   "name_current": "Martuni",
+   "aliases": [],
+   "lon": 45.25681,
+   "lat": 40.66241,
+   "rayon": "cemberek",
+   "elevation_m": 1687,
+   "lake_distance_km": 13.0,
+   "population": [
+    {
+     "year": 1926,
+     "total": 457
+    },
+    {
+     "year": 1939,
+     "total": 602
+    },
+    {
+     "year": 1959,
+     "total": 867
+    },
+    {
+     "year": 1970,
+     "total": 711
+    },
+    {
+     "year": 1979,
+     "total": 673
+    },
+    {
+     "year": 1989,
+     "total": 606
+    }
+   ],
+   "wikipedia_az": "Gödəklər_(Krasnoselo)",
+   "pack": 11
+  },
+  {
+   "wikidata": "Q2636159",
+   "name_az": "Gölkənd",
+   "name_current": "Lichk",
+   "aliases": [
+    "Egegnagiwg",
+    "Egegnagyug",
+    "Gel",
+    "Geol",
+    "Gjolkend",
+    "Gyolkend",
+    "Gël",
+    "Lcateg"
+   ],
+   "lon": 45.2339,
+   "lat": 40.15951,
+   "rayon": "qaranliq",
+   "elevation_m": 1932,
+   "lake_distance_km": 3.1,
+   "population": [
+    {
+     "year": 1831,
+     "total": 273
+    },
+    {
+     "year": 1897,
+     "total": 1371
+    },
+    {
+     "year": 1926,
+     "total": 2231
+    },
+    {
+     "year": 1939,
+     "total": 2716
+    },
+    {
+     "year": 1959,
+     "total": 2355
+    },
+    {
+     "year": 1970,
+     "total": 3395
+    },
+    {
+     "year": 1979,
+     "total": 3386
+    },
+    {
+     "year": 1989,
+     "total": 4071
+    }
+   ],
+   "wikipedia_az": "Gölkənd_(Göyçə)",
+   "pack": 19
+  },
+  {
+   "wikidata": "Q1024593",
+   "name_az": "Gölkənd",
+   "name_current": "Aygut",
+   "aliases": [
+    "Gelkend",
+    "Golkand",
+    "Gëlkend"
+   ],
+   "lon": 45.17686,
+   "lat": 40.6839,
+   "rayon": "cemberek",
+   "elevation_m": 1425,
+   "lake_distance_km": 12.0,
+   "population": [
+    {
+     "year": 1831,
+     "total": 357
+    },
+    {
+     "year": 1886,
+     "total": 2157
+    },
+    {
+     "year": 1922,
+     "total": 1015
+    },
+    {
+     "year": 1959,
+     "total": 1123
+    },
+    {
+     "year": 1979,
+     "total": 2022
+    }
+   ],
+   "wikipedia_az": "Gölkənd_(Qaraqoyunlu)",
+   "pack": 11
+  },
+  {
+   "wikidata": "Q2272480",
+   "name_az": "Göysu",
+   "name_current": "Avazan",
+   "aliases": [
+    "Geysu",
+    "Gëysu",
+    "Koysu",
+    "Köysu"
+   ],
+   "lon": 45.70375,
+   "lat": 40.30304,
+   "rayon": "basarkecer",
+   "elevation_m": 2068,
+   "lake_distance_km": 6.7,
+   "population": [
+    {
+     "year": 1897,
+     "total": 187
+    },
+    {
+     "year": 1926,
+     "total": 227
+    },
+    {
+     "year": 1939,
+     "total": 314
+    },
+    {
+     "year": 1959,
+     "total": 264
+    },
+    {
+     "year": 1970,
+     "total": 396
+    },
+    {
+     "year": 1979,
+     "total": 531
+    },
+    {
+     "year": 1989,
+     "total": 92
+    }
+   ],
+   "wikipedia_az": "Göysu",
+   "pack": 4
+  },
+  {
+   "wikidata": "Q1528427",
+   "name_az": "Hacı Muxan",
+   "name_current": "Tsovazard",
+   "aliases": [
+    "Covazard",
+    "Gadzhi Mukhan",
+    "Mukhan",
+    "covazard"
+   ],
+   "lon": 45.05316,
+   "lat": 40.47512,
+   "rayon": "sevan",
+   "elevation_m": 1940,
+   "lake_distance_km": 0.7,
+   "population": [
+    {
+     "year": 1873,
+     "total": 437
+    },
+    {
+     "year": 1897,
+     "total": 887
+    },
+    {
+     "year": 1926,
+     "total": 802
+    },
+    {
+     "year": 1939,
+     "total": 1307
+    },
+    {
+     "year": 1959,
+     "total": 1374
+    },
+    {
+     "year": 1970,
+     "total": 1525
+    },
+    {
+     "year": 1979,
+     "total": 1572
+    },
+    {
+     "year": 1989,
+     "total": 1836
+    }
+   ],
+   "wikipedia_az": "Hacı_Muxan",
+   "pack": 25
+  },
+  {
+   "wikidata": "Q6373764",
+   "name_az": "Karvansara",
+   "name_current": "Karvansara",
+   "aliases": [
+    "Idzhevanatekh",
+    "Ijevanateg",
+    "Ijevanategh"
+   ],
+   "lon": 45.23737,
+   "lat": 40.04521,
+   "rayon": "qaranliq",
+   "elevation_m": 2265,
+   "lake_distance_km": 14.1,
+   "population": [],
+   "wikipedia_az": "Karvansara_(Göyçə)",
+   "pack": 18
+  },
+  {
+   "wikidata": "Q766506",
+   "name_az": "Kiçik Məzrə",
+   "name_current": "Pokr Masrik",
+   "aliases": [
+    "Malaya Mazra",
+    "P'ok'r Masrik",
+    "Pokr-Mazra",
+    "Poqr Masrik",
+    "P’ok’r Masrik"
+   ],
+   "lon": 45.72288,
+   "lat": 40.25712,
+   "rayon": "basarkecer",
+   "elevation_m": 1941,
+   "lake_distance_km": 6.9,
+   "population": [
+    {
+     "year": 1831,
+     "total": 227
+    },
+    {
+     "year": 1873,
+     "total": 675
+    },
+    {
+     "year": 1897,
+     "total": 1200
+    },
+    {
+     "year": 1926,
+     "total": 659
+    },
+    {
+     "year": 1959,
+     "total": 1092
+    },
+    {
+     "year": 1970,
+     "total": 1652
+    },
+    {
+     "year": 1979,
+     "total": 1831
+    },
+    {
+     "year": 1989,
+     "total": 351
+    }
+   ],
+   "wikipedia_az": "Kiçik_Məzrə",
+   "pack": 4
+  },
+  {
+   "wikidata": "Q6368148",
+   "name_az": "Kiçik Qaraqoyunlu",
+   "name_current": "Karakoyun",
+   "aliases": [
+    "Arkanver",
+    "Garagoyun",
+    "Karakojun"
+   ],
+   "lon": 45.86224,
+   "lat": 40.15517,
+   "rayon": "basarkecer",
+   "elevation_m": 2124,
+   "lake_distance_km": 20.3,
+   "population": [],
+   "wikipedia_az": "Kiçik_Qaraqoyunlu",
+   "pack": 8
+  },
+  {
+   "wikidata": "Q2636211",
+   "name_az": "Kolagirən",
+   "name_current": "Tsovinar",
+   "aliases": [
+    "Covinar",
+    "Kolakran"
+   ],
+   "lon": 45.46681,
+   "lat": 40.1585,
+   "rayon": "qaranliq",
+   "elevation_m": 1930,
+   "lake_distance_km": 1.9,
+   "population": [
+    {
+     "year": 1873,
+     "total": 763
+    },
+    {
+     "year": 1897,
+     "total": 1398
+    },
+    {
+     "year": 1926,
+     "total": 2097
+    },
+    {
+     "year": 1939,
+     "total": 2402
+    },
+    {
+     "year": 1959,
+     "total": 2650
+    },
+    {
+     "year": 1970,
+     "total": 3838
+    },
+    {
+     "year": 1979,
+     "total": 3804
+    },
+    {
+     "year": 1989,
+     "total": 4030
+    }
+   ],
+   "wikipedia_az": "Kolagirən_(Göyçə)",
+   "pack": 22
+  },
+  {
+   "wikidata": "Q1528536",
+   "name_az": "Kosaməmməd",
+   "name_current": "Gandzak",
+   "aliases": [
+    "Batikjan",
+    "Batikyan",
+    "Batikyan  Badikyan",
+    "Batikyan  Batikian",
+    "Ganjagantar",
+    "Ganjak",
+    "Kesamamed",
+    "Kosa-Mamed"
+   ],
+   "lon": 45.11422,
+   "lat": 40.32799,
+   "rayon": "kever",
+   "elevation_m": 1980,
+   "lake_distance_km": 9.0,
+   "population": [
+    {
+     "year": 1831,
+     "total": 489
+    },
+    {
+     "year": 1873,
+     "total": 931
+    },
+    {
+     "year": 1897,
+     "total": 1515
+    },
+    {
+     "year": 1926,
+     "total": 1883
+    },
+    {
+     "year": 1939,
+     "total": 2206
+    },
+    {
+     "year": 1959,
+     "total": 2306
+    },
+    {
+     "year": 1970,
+     "total": 2878
+    },
+    {
+     "year": 1979,
+     "total": 3392
+    }
+   ],
+   "wikipedia_az": "Kosaməmməd",
+   "pack": 15
+  },
+  {
+   "wikidata": "Q1528076",
+   "name_az": "Küzəcik",
+   "name_current": "Lanjaghbyur",
+   "aliases": [
+    "Kyuzadzhik",
+    "Landzhakhbjur",
+    "Landzhakhpyur",
+    "Lanjagbyur",
+    "Lanjaxbyur"
+   ],
+   "lon": 45.14026,
+   "lat": 40.27161,
+   "rayon": "kever",
+   "elevation_m": 2013,
+   "lake_distance_km": 6.8,
+   "population": [
+    {
+     "year": 1831,
+     "total": 266
+    },
+    {
+     "year": 1873,
+     "total": 651
+    },
+    {
+     "year": 1926,
+     "total": 1808
+    },
+    {
+     "year": 1939,
+     "total": 1626
+    },
+    {
+     "year": 1959,
+     "total": 1574
+    },
+    {
+     "year": 1970,
+     "total": 1688
+    },
+    {
+     "year": 1979,
+     "total": 1842
+    },
+    {
+     "year": 1989,
+     "total": 2047
+    }
+   ],
+   "wikipedia_az": "Küzəcik",
+   "pack": 17
+  },
+  {
+   "wikidata": "Q1528497",
+   "name_az": "Kərimkənd",
+   "name_current": "Tsaghkashen",
+   "aliases": [
+    "Cagkasen",
+    "Cagkashen",
+    "Caxkashen",
+    "Kyarimkend",
+    "Tsakhkashen"
+   ],
+   "lon": 45.05962,
+   "lat": 40.30539,
+   "rayon": "kever",
+   "elevation_m": 2146,
+   "lake_distance_km": 13.6,
+   "population": [
+    {
+     "year": 1873,
+     "total": 289
+    },
+    {
+     "year": 1897,
+     "total": 526
+    },
+    {
+     "year": 1926,
+     "total": 785
+    },
+    {
+     "year": 1939,
+     "total": 787
+    },
+    {
+     "year": 1959,
+     "total": 424
+    },
+    {
+     "year": 1970,
+     "total": 448
+    },
+    {
+     "year": 1979,
+     "total": 384
+    },
+    {
+     "year": 1989,
+     "total": 453
+    }
+   ],
+   "wikipedia_az": "Kərimkənd",
+   "pack": 15
+  },
+  {
+   "wikidata": "Q739670",
+   "name_az": "Kərkibaş",
+   "name_current": "Vanevan",
+   "aliases": [
+    "Kyarkibash",
+    "Shafak"
+   ],
+   "lon": 45.68529,
+   "lat": 40.19167,
+   "rayon": "basarkecer",
+   "elevation_m": 1935,
+   "lake_distance_km": 4.7,
+   "population": [
+    {
+     "year": 1873,
+     "total": 183
+    },
+    {
+     "year": 1897,
+     "total": 301
+    },
+    {
+     "year": 1926,
+     "total": 174
+    },
+    {
+     "year": 1939,
+     "total": 315
+    },
+    {
+     "year": 1959,
+     "total": 431
+    },
+    {
+     "year": 1970,
+     "total": 635
+    },
+    {
+     "year": 1979,
+     "total": 725
+    },
+    {
+     "year": 1989,
+     "total": 357
+    }
+   ],
+   "wikipedia_az": "Kərkibaş",
+   "pack": 3
+  },
+  {
+   "wikidata": "Q6528841",
+   "name_az": "Kəsikbaş",
+   "name_current": "Lernakert",
+   "aliases": [
+    "Kyasikbash",
+    "Lernahovit",
+    "Lerrnahovit",
+    "Lerrnakert"
+   ],
+   "lon": 45.25497,
+   "lat": 40.07575,
+   "rayon": "qaranliq",
+   "elevation_m": 2173,
+   "lake_distance_km": 10.4,
+   "population": [
+    {
+     "year": 1914,
+     "total": 77
+    },
+    {
+     "year": 1926,
+     "total": 93
+    },
+    {
+     "year": 1959,
+     "total": 257
+    },
+    {
+     "year": 1979,
+     "total": 261
+    },
+    {
+     "year": 1989,
+     "total": 235
+    }
+   ],
+   "wikipedia_az": "Kəsikbaş",
+   "pack": 18
+  },
+  {
+   "wikidata": "Q2649937",
+   "name_az": "Kəsəmən",
+   "name_current": "Arpunk",
+   "aliases": [
+    "Bagar",
+    "Bahar",
+    "Kjasaman",
+    "Kyasaman"
+   ],
+   "lon": 45.73639,
+   "lat": 40.28757,
+   "rayon": "basarkecer",
+   "elevation_m": 2065,
+   "lake_distance_km": 8.7,
+   "population": [
+    {
+     "year": 1831,
+     "total": 166
+    },
+    {
+     "year": 1873,
+     "total": 379
+    },
+    {
+     "year": 1897,
+     "total": 671
+    },
+    {
+     "year": 1908,
+     "total": 713
+    },
+    {
+     "year": 1914,
+     "total": 966
+    },
+    {
+     "year": 1916,
+     "total": 894
+    },
+    {
+     "year": 1922,
+     "total": 249
+    },
+    {
+     "year": 1926,
+     "total": 414
+    },
+    {
+     "year": 1931,
+     "total": 569
+    },
+    {
+     "year": 1939,
+     "total": 758
+    },
+    {
+     "year": 1959,
+     "total": 583
+    },
+    {
+     "year": 1970,
+     "total": 891
+    },
+    {
+     "year": 1979,
+     "total": 955
+    },
+    {
+     "year": 1987,
+     "total": 1200
+    },
+    {
+     "year": 1989,
+     "total": 693
+    }
+   ],
+   "wikipedia_az": "Kəsəmən_(Basarkeçər)",
+   "pack": 4
+  },
+  {
+   "wikidata": "Q39565",
+   "name_az": "Kəvər",
+   "name_current": "Gavar",
+   "aliases": [
+    "Gawar",
+    "Gəvər",
+    "Kamo",
+    "Kyavar",
+    "Kəvər (şəhər)",
+    "Nor Bayazet  Novo Bayazet",
+    "Nor Bayazid",
+    "Nor-Bajaset"
+   ],
+   "lon": 45.12495,
+   "lat": 40.3537,
+   "rayon": "kever",
+   "elevation_m": 1952,
+   "lake_distance_km": 7.5,
+   "population": [
+    {
+     "year": 1831,
+     "total": 1346
+    },
+    {
+     "year": 1897,
+     "total": 8751
+    }
+   ],
+   "wikipedia_az": "Kəvər_(şəhər)",
+   "pack": 16
+  },
+  {
+   "wikidata": "Q2392033",
+   "name_az": "Mədinə",
+   "name_current": null,
+   "aliases": [],
+   "lon": 45.25497,
+   "lat": 40.07575,
+   "rayon": "qaranliq",
+   "elevation_m": 2173,
+   "lake_distance_km": 10.4,
+   "population": [
+    {
+     "year": 1873,
+     "total": 208
+    },
+    {
+     "year": 1897,
+     "total": 346
+    },
+    {
+     "year": 1926,
+     "total": 85
+    },
+    {
+     "year": 1939,
+     "total": 517
+    },
+    {
+     "year": 1959,
+     "total": 799
+    },
+    {
+     "year": 1970,
+     "total": 1034
+    },
+    {
+     "year": 1979,
+     "total": 861
+    },
+    {
+     "year": 1989,
+     "total": 833
+    }
+   ],
+   "wikipedia_az": "Mədinə_(Göyçə)",
+   "pack": 20
+  },
+  {
+   "wikidata": "Q1528182",
+   "name_az": "Noradüz",
+   "name_current": "Noratus",
+   "aliases": [
+    "Noraduz"
+   ],
+   "lon": 45.17794,
+   "lat": 40.37562,
+   "rayon": "kever",
+   "elevation_m": 1927,
+   "lake_distance_km": 3.8,
+   "population": [
+    {
+     "year": 1831,
+     "total": 605
+    },
+    {
+     "year": 1873,
+     "total": 1474
+    },
+    {
+     "year": 1897,
+     "total": 2726
+    },
+    {
+     "year": 1926,
+     "total": 2605
+    },
+    {
+     "year": 1939,
+     "total": 3425
+    },
+    {
+     "year": 1959,
+     "total": 3649
+    },
+    {
+     "year": 1970,
+     "total": 4289
+    },
+    {
+     "year": 1979,
+     "total": 4605
+    },
+    {
+     "year": 1989,
+     "total": 5222
+    }
+   ],
+   "wikipedia_az": "Noradüz",
+   "pack": 17
+  },
+  {
+   "wikidata": "Q2272468",
+   "name_az": "Norakert",
+   "name_current": null,
+   "aliases": [],
+   "lon": 45.79135,
+   "lat": 40.16389,
+   "rayon": "basarkecer",
+   "elevation_m": 2017,
+   "lake_distance_km": 14.2,
+   "population": [
+    {
+     "year": 1939,
+     "total": 747
+    },
+    {
+     "year": 1959,
+     "total": 851
+    },
+    {
+     "year": 1970,
+     "total": 948
+    },
+    {
+     "year": 1979,
+     "total": 794
+    },
+    {
+     "year": 1989,
+     "total": 729
+    }
+   ],
+   "wikipedia_az": "Norakert",
+   "pack": 5
+  },
+  {
+   "wikidata": "Q2643326",
+   "name_az": "Nərimanlı",
+   "name_current": "Shatvan",
+   "aliases": [
+    "Agalu",
+    "Guseyn Kuli",
+    "Hüseynquluağalı",
+    "Narimanli",
+    "Narimanlu",
+    "Qayabasi",
+    "Qayabaşı",
+    "Satvan"
+   ],
+   "lon": 45.82343,
+   "lat": 40.18231,
+   "rayon": "basarkecer",
+   "elevation_m": 1990,
+   "lake_distance_km": 16.4,
+   "population": [
+    {
+     "year": 1873,
+     "total": 636
+    },
+    {
+     "year": 1897,
+     "total": 877
+    },
+    {
+     "year": 1926,
+     "total": 609
+    },
+    {
+     "year": 1939,
+     "total": 873
+    },
+    {
+     "year": 1959,
+     "total": 976
+    },
+    {
+     "year": 1970,
+     "total": 1577
+    },
+    {
+     "year": 1979,
+     "total": 1855
+    },
+    {
+     "year": 1989,
+     "total": 275
+    }
+   ],
+   "wikipedia_az": "Nərimanlı_(Basarkeçər)",
+   "pack": 5
+  },
+  {
+   "wikidata": "Q25547174",
+   "name_az": "Oğruca",
+   "name_current": null,
+   "aliases": [],
+   "lon": 45.78341,
+   "lat": 40.2831,
+   "rayon": "basarkecer",
+   "elevation_m": 2115,
+   "lake_distance_km": 12.5,
+   "population": [],
+   "wikipedia_az": "Oğruca_(Göyçə)",
+   "pack": 4
+  },
+  {
+   "wikidata": "Q2536615",
+   "name_az": "Pəmbək",
+   "name_current": null,
+   "aliases": [
+    "P'ambak",
+    "P’ambak"
+   ],
+   "lon": 45.53228,
+   "lat": 40.38039,
+   "rayon": "basarkecer",
+   "elevation_m": 1994,
+   "lake_distance_km": 1.6,
+   "population": [
+    {
+     "year": 1873,
+     "total": 166
+    },
+    {
+     "year": 1897,
+     "total": 283
+    },
+    {
+     "year": 1926,
+     "total": 349
+    },
+    {
+     "year": 1939,
+     "total": 532
+    },
+    {
+     "year": 1959,
+     "total": 708
+    },
+    {
+     "year": 1970,
+     "total": 1110
+    },
+    {
+     "year": 1979,
+     "total": 1427
+    },
+    {
+     "year": 1989,
+     "total": 380
+    }
+   ],
+   "wikipedia_az": "Pəmbək_(Göyçə)",
+   "pack": 0
+  },
+  {
+   "wikidata": "Q2639861",
+   "name_az": "Qanlı",
+   "name_current": "Torfavan",
+   "aliases": [
+    "Qamışlı"
+   ],
+   "lon": 45.68767,
+   "lat": 40.19164,
+   "rayon": "basarkecer",
+   "elevation_m": 1938,
+   "lake_distance_km": 4.9,
+   "population": [
+    {
+     "year": 1939,
+     "total": 65
+    },
+    {
+     "year": 1959,
+     "total": 322
+    },
+    {
+     "year": 1970,
+     "total": 228
+    },
+    {
+     "year": 1979,
+     "total": 833
+    },
+    {
+     "year": 1989,
+     "total": 149
+    }
+   ],
+   "wikipedia_az": "Qanlı",
+   "pack": 3
+  },
+  {
+   "wikidata": "Q5516814",
+   "name_az": "Qaqarin",
+   "name_current": "Gagarin",
+   "aliases": [],
+   "lon": 44.86849,
+   "lat": 40.53955,
+   "rayon": "sevan",
+   "elevation_m": 1893,
+   "lake_distance_km": 7.3,
+   "population": [
+    {
+     "year": 1970,
+     "total": 604
+    },
+    {
+     "year": 1979,
+     "total": 953
+    },
+    {
+     "year": 1989,
+     "total": 1643
+    }
+   ],
+   "wikipedia_az": "Qaqarin_(Göyçə)",
+   "pack": 23
+  },
+  {
+   "wikidata": "Q2672989",
+   "name_az": "Qaraiman",
+   "name_current": "Kakhakn",
+   "aliases": [
+    "Bahar",
+    "Karaiman",
+    "Kaxakn",
+    "Ogrudzha",
+    "Ogruja",
+    "Sovetakend"
+   ],
+   "lon": 45.78341,
+   "lat": 40.2831,
+   "rayon": "basarkecer",
+   "elevation_m": 2115,
+   "lake_distance_km": 12.5,
+   "population": [
+    {
+     "year": 1831,
+     "total": 207
+    },
+    {
+     "year": 1873,
+     "total": 418
+    },
+    {
+     "year": 1897,
+     "total": 775
+    },
+    {
+     "year": 1926,
+     "total": 535
+    },
+    {
+     "year": 1939,
+     "total": 819
+    },
+    {
+     "year": 1959,
+     "total": 564
+    },
+    {
+     "year": 1979,
+     "total": 823
+    },
+    {
+     "year": 1989,
+     "total": 115
+    }
+   ],
+   "wikipedia_az": "Qaraiman",
+   "pack": 6
+  },
+  {
+   "wikidata": "Q2636125",
+   "name_az": "Qaranlıq",
+   "name_current": "Geghhovit",
+   "aliases": [
+    "Geghovit",
+    "Gekhovit",
+    "Gexhovit"
+   ],
+   "lon": 45.28535,
+   "lat": 40.10187,
+   "rayon": "qaranliq",
+   "elevation_m": 2063,
+   "lake_distance_km": 6.9,
+   "population": [
+    {
+     "year": 1831,
+     "total": 303
+    },
+    {
+     "year": 1873,
+     "total": 873
+    },
+    {
+     "year": 1897,
+     "total": 1616
+    },
+    {
+     "year": 1914,
+     "total": 2131
+    },
+    {
+     "year": 1926,
+     "total": 2273
+    },
+    {
+     "year": 1939,
+     "total": 2762
+    },
+    {
+     "year": 1959,
+     "total": 2861
+    },
+    {
+     "year": 1970,
+     "total": 4246
+    },
+    {
+     "year": 1979,
+     "total": 4279
+    },
+    {
+     "year": 1989,
+     "total": 4866
+    }
+   ],
+   "wikipedia_az": "Qaranlıq_(kənd)",
+   "pack": 20
+  },
+  {
+   "wikidata": "Q1024560",
+   "name_az": "Qaraqaya",
+   "name_current": "Dzoravank",
+   "aliases": [
+    "Dzoravank'",
+    "Dzoravank’",
+    "Dzoravanq",
+    "Karakaya"
+   ],
+   "lon": 45.10599,
+   "lat": 40.69784,
+   "rayon": "cemberek",
+   "elevation_m": 1180,
+   "lake_distance_km": 10.8,
+   "population": [
+    {
+     "year": 1897,
+     "total": 215
+    },
+    {
+     "year": 1926,
+     "total": 169
+    },
+    {
+     "year": 1939,
+     "total": 242
+    },
+    {
+     "year": 1959,
+     "total": 365
+    },
+    {
+     "year": 1970,
+     "total": 425
+    },
+    {
+     "year": 1979,
+     "total": 335
+    },
+    {
+     "year": 1989,
+     "total": 112
+    }
+   ],
+   "wikipedia_az": "Qaraqaya_(Qaraqoyunlu)",
+   "pack": 10
+  },
+  {
+   "wikidata": "Q2672984",
+   "name_az": "Qayabaşı",
+   "name_current": "Geghamabak",
+   "aliases": [
+    "Gegamabak",
+    "Gexamabak",
+    "Kayabash",
+    "Qayabasi",
+    "Qusabulaq",
+    "Quşabulaq"
+   ],
+   "lon": 45.79135,
+   "lat": 40.16389,
+   "rayon": "basarkecer",
+   "elevation_m": 2017,
+   "lake_distance_km": 14.2,
+   "population": [
+    {
+     "year": 1873,
+     "total": 131
+    },
+    {
+     "year": 1897,
+     "total": 219
+    },
+    {
+     "year": 1926,
+     "total": 242
+    },
+    {
+     "year": 1939,
+     "total": 408
+    },
+    {
+     "year": 1959,
+     "total": 371
+    },
+    {
+     "year": 1970,
+     "total": 522
+    },
+    {
+     "year": 1979,
+     "total": 663
+    },
+    {
+     "year": 1989,
+     "total": 37
+    }
+   ],
+   "wikipedia_az": "Qayabaşı_(Göyçə)",
+   "pack": 5
+  },
+  {
+   "wikidata": "Q1024542",
+   "name_az": "Qoturbulaq",
+   "name_current": "Ttujur",
+   "aliases": [
+    "T't'ujur",
+    "Ttucur",
+    "Ttudzhur",
+    "Tucur",
+    "Tudzhur",
+    "Tytudzhur",
+    "T’t’ujur"
+   ],
+   "lon": 45.31232,
+   "lat": 40.64797,
+   "rayon": "cemberek",
+   "elevation_m": 1756,
+   "lake_distance_km": 14.5,
+   "population": [
+    {
+     "year": 1922,
+     "total": 608
+    },
+    {
+     "year": 1931,
+     "total": 1012
+    },
+    {
+     "year": 1939,
+     "total": 910
+    },
+    {
+     "year": 1959,
+     "total": 1185
+    },
+    {
+     "year": 1970,
+     "total": 1247
+    },
+    {
+     "year": 1979,
+     "total": 1081
+    },
+    {
+     "year": 1989,
+     "total": 1197
+    }
+   ],
+   "wikipedia_az": "Qoturbulaq_(Krasnoselo)",
+   "pack": 13
+  },
+  {
+   "wikidata": "Q2535511",
+   "name_az": "Qoşabulaq",
+   "name_current": "Shatjrek",
+   "aliases": [
+    "Koshabulag",
+    "Koshabulakh",
+    "Qosabulaq",
+    "Shatdzhrek",
+    "Shatjrek'",
+    "Shatjrek’",
+    "Shatjreq",
+    "Şadcrek"
+   ],
+   "lon": 45.79135,
+   "lat": 40.16389,
+   "rayon": "basarkecer",
+   "elevation_m": 2017,
+   "lake_distance_km": 14.2,
+   "population": [
+    {
+     "year": 1831,
+     "total": 117
+    },
+    {
+     "year": 1873,
+     "total": 316
+    },
+    {
+     "year": 1897,
+     "total": 457
+    },
+    {
+     "year": 1926,
+     "total": 355
+    },
+    {
+     "year": 1939,
+     "total": 629
+    },
+    {
+     "year": 1959,
+     "total": 638
+    },
+    {
+     "year": 1979,
+     "total": 1440
+    },
+    {
+     "year": 1989,
+     "total": 475
+    }
+   ],
+   "wikipedia_az": "Qoşabulaq_(Göyçə)",
+   "pack": 7
+  },
+  {
+   "wikidata": "Q1528709",
+   "name_az": "Qul Əli",
+   "name_current": "Karmirgyugh",
+   "aliases": [
+    "Gyukh",
+    "Karmir",
+    "Karmir Gyukh",
+    "Karmirgjug",
+    "Karmirgyug",
+    "Karmirgyux",
+    "Kulali"
+   ],
+   "lon": 45.14429,
+   "lat": 40.32661,
+   "rayon": "kever",
+   "elevation_m": 1963,
+   "lake_distance_km": 6.4,
+   "population": [
+    {
+     "year": 1831,
+     "total": 709
+    },
+    {
+     "year": 1873,
+     "total": 1061
+    },
+    {
+     "year": 1897,
+     "total": 1744
+    },
+    {
+     "year": 1926,
+     "total": 2442
+    },
+    {
+     "year": 1939,
+     "total": 2895
+    },
+    {
+     "year": 1959,
+     "total": 3466
+    },
+    {
+     "year": 1970,
+     "total": 4389
+    },
+    {
+     "year": 1979,
+     "total": 4714
+    },
+    {
+     "year": 1989,
+     "total": 5600
+    }
+   ],
+   "wikipedia_az": "Qul_Əli_(Göyçə)",
+   "pack": 15
+  },
+  {
+   "wikidata": "Q590913",
+   "name_az": "Qırxbulaq",
+   "name_current": "Akunk",
+   "aliases": [
+    "Akunk'",
+    "Akunk’",
+    "Akunq",
+    "Kirkhbulag"
+   ],
+   "lon": 45.72547,
+   "lat": 40.16007,
+   "rayon": "basarkecer",
+   "elevation_m": 1959,
+   "lake_distance_km": 9.3,
+   "population": [
+    {
+     "year": 1831,
+     "total": 247
+    },
+    {
+     "year": 1873,
+     "total": 589
+    },
+    {
+     "year": 1897,
+     "total": 948
+    },
+    {
+     "year": 1926,
+     "total": 1071
+    },
+    {
+     "year": 1939,
+     "total": 1678
+    },
+    {
+     "year": 1959,
+     "total": 2028
+    },
+    {
+     "year": 1970,
+     "total": 2958
+    },
+    {
+     "year": 1979,
+     "total": 3174
+    },
+    {
+     "year": 1988,
+     "total": 4538
+    },
+    {
+     "year": 1989,
+     "total": 3352
+    }
+   ],
+   "wikipedia_az": "Qırxbulaq_(Göyçə)",
+   "pack": 3
+  },
+  {
+   "wikidata": "Q2650168",
+   "name_az": "Qızılvəng",
+   "name_current": "Makenis",
+   "aliases": [
+    "Chichakli",
+    "Kizilvank",
+    "Mak'enis",
+    "Mak’enis",
+    "Maqenis",
+    "chychkly  ggharkwnyk"
+   ],
+   "lon": 45.61576,
+   "lat": 40.12409,
+   "rayon": "basarkecer",
+   "elevation_m": 2198,
+   "lake_distance_km": 6.7,
+   "population": [
+    {
+     "year": 1873,
+     "total": 429
+    },
+    {
+     "year": 1897,
+     "total": 564
+    },
+    {
+     "year": 1926,
+     "total": 502
+    },
+    {
+     "year": 1939,
+     "total": 816
+    },
+    {
+     "year": 1959,
+     "total": 468
+    },
+    {
+     "year": 1970,
+     "total": 596
+    },
+    {
+     "year": 1979,
+     "total": 493
+    },
+    {
+     "year": 1989,
+     "total": 231
+    }
+   ],
+   "wikipedia_az": "Qızılvəng_(Basarkeçər)",
+   "pack": 1
+  },
+  {
+   "wikidata": "Q6419225",
+   "name_az": "Qızılxaraba",
+   "name_current": "Kizilkharab",
+   "aliases": [
+    "Gzəlxaraba",
+    "Sarnagbyur",
+    "Sarnaghbyur",
+    "Sarnakhbyur",
+    "Sarnakhpjur",
+    "Sarnakhpyur",
+    "sarnakhpywr"
+   ],
+   "lon": 45.14434,
+   "lat": 40.06205,
+   "rayon": "qaranliq",
+   "elevation_m": 2352,
+   "lake_distance_km": 16.3,
+   "population": [],
+   "wikipedia_az": "Qızılxaraba_(Göyçə)",
+   "pack": 18
+  },
+  {
+   "wikidata": "Q2672981",
+   "name_az": "Sarıyaqub",
+   "name_current": "Jaghatsadzor",
+   "aliases": [
+    "Dzagacachor",
+    "Jaghats'adzor",
+    "Jaghats’adzor",
+    "Jaxacadzor",
+    "Sariyagub",
+    "Sariyaqub"
+   ],
+   "lon": 45.81618,
+   "lat": 40.14891,
+   "rayon": "basarkecer",
+   "elevation_m": 2056,
+   "lake_distance_km": 16.7,
+   "population": [
+    {
+     "year": 1873,
+     "total": 294
+    },
+    {
+     "year": 1897,
+     "total": 436
+    },
+    {
+     "year": 1926,
+     "total": 379
+    },
+    {
+     "year": 1939,
+     "total": 568
+    },
+    {
+     "year": 1959,
+     "total": 594
+    },
+    {
+     "year": 1970,
+     "total": 834
+    },
+    {
+     "year": 1979,
+     "total": 1049
+    },
+    {
+     "year": 1989,
+     "total": 10
+    }
+   ],
+   "wikipedia_az": "Sarıyaqub",
+   "pack": 7
+  },
+  {
+   "wikidata": "Q1528491",
+   "name_az": "Semyonovka",
+   "name_current": null,
+   "aliases": [
+    "Semenovka",
+    "Semënovka"
+   ],
+   "lon": 44.90219,
+   "lat": 40.65855,
+   "rayon": "sevan",
+   "elevation_m": 2098,
+   "lake_distance_km": 7.5,
+   "population": [
+    {
+     "year": 1873,
+     "total": 298
+    },
+    {
+     "year": 1897,
+     "total": 509
+    },
+    {
+     "year": 1926,
+     "total": 232
+    },
+    {
+     "year": 1959,
+     "total": 495
+    },
+    {
+     "year": 1970,
+     "total": 442
+    },
+    {
+     "year": 1979,
+     "total": 375
+    },
+    {
+     "year": 1989,
+     "total": 290
+    }
+   ],
+   "wikipedia_az": "Semyonovka_(Sevan)",
+   "pack": 24
+  },
+  {
+   "wikidata": "Q2672976",
+   "name_az": "Subatan",
+   "name_current": "Geghakar",
+   "aliases": [
+    "Gegakar",
+    "Geghak'ar",
+    "Geghak’ar",
+    "Gexaqar"
+   ],
+   "lon": 45.68184,
+   "lat": 40.11635,
+   "rayon": "basarkecer",
+   "elevation_m": 2165,
+   "lake_distance_km": 9.8,
+   "population": [
+    {
+     "year": 1873,
+     "total": 180
+    },
+    {
+     "year": 1897,
+     "total": 306
+    },
+    {
+     "year": 1926,
+     "total": 210
+    },
+    {
+     "year": 1939,
+     "total": 265
+    },
+    {
+     "year": 1959,
+     "total": 334
+    },
+    {
+     "year": 1979,
+     "total": 468
+    },
+    {
+     "year": 1989,
+     "total": 286
+    }
+   ],
+   "wikipedia_az": "Subatan_(Göyçə)",
+   "pack": 2
+  },
+  {
+   "wikidata": "Q2649962",
+   "name_az": "Sədənağac",
+   "name_current": "Areguni",
+   "aliases": [
+    "Gjunej",
+    "Guney",
+    "Gyuney",
+    "Güney",
+    "Satanakhach",
+    "Sətənəxaç"
+   ],
+   "lon": 45.60717,
+   "lat": 40.33772,
+   "rayon": "basarkecer",
+   "elevation_m": 2008,
+   "lake_distance_km": 1.9,
+   "population": [
+    {
+     "year": 1873,
+     "total": 132
+    },
+    {
+     "year": 1897,
+     "total": 299
+    },
+    {
+     "year": 1926,
+     "total": 331
+    },
+    {
+     "year": 1939,
+     "total": 481
+    },
+    {
+     "year": 1959,
+     "total": 562
+    },
+    {
+     "year": 1979,
+     "total": 823
+    },
+    {
+     "year": 1989,
+     "total": 96
+    }
+   ],
+   "wikipedia_az": "Sədənağac",
+   "pack": 0
+  },
+  {
+   "wikidata": "Q1024548",
+   "name_az": "Toxluca",
+   "name_current": "Drakhtik",
+   "aliases": [
+    "Draxtik",
+    "Tokhludzha"
+   ],
+   "lon": 45.23725,
+   "lat": 40.56356,
+   "rayon": "cemberek",
+   "elevation_m": 1982,
+   "lake_distance_km": 3.4,
+   "population": [
+    {
+     "year": 1829,
+     "total": 296
+    },
+    {
+     "year": 1873,
+     "total": 466
+    },
+    {
+     "year": 1897,
+     "total": 935
+    },
+    {
+     "year": 1926,
+     "total": 1417
+    },
+    {
+     "year": 1931,
+     "total": 1723
+    },
+    {
+     "year": 1939,
+     "total": 1840
+    },
+    {
+     "year": 1959,
+     "total": 1528
+    },
+    {
+     "year": 1970,
+     "total": 2469
+    },
+    {
+     "year": 1979,
+     "total": 2664
+    },
+    {
+     "year": 1987,
+     "total": 2985
+    }
+   ],
+   "wikipedia_az": "Toxluca",
+   "pack": 12
+  },
+  {
+   "wikidata": "Q2639746",
+   "name_az": "Tuskulu",
+   "name_current": "Lusakunk",
+   "aliases": [
+    "Tuskjulu",
+    "Tuskyulu"
+   ],
+   "lon": 45.69294,
+   "lat": 40.17015,
+   "rayon": "basarkecer",
+   "elevation_m": 1948,
+   "lake_distance_km": 6.3,
+   "population": [
+    {
+     "year": 1873,
+     "total": 224
+    },
+    {
+     "year": 1897,
+     "total": 355
+    },
+    {
+     "year": 1926,
+     "total": 446
+    },
+    {
+     "year": 1939,
+     "total": 640
+    },
+    {
+     "year": 1959,
+     "total": 858
+    },
+    {
+     "year": 1970,
+     "total": 1169
+    },
+    {
+     "year": 1979,
+     "total": 1160
+    },
+    {
+     "year": 1989,
+     "total": 507
+    }
+   ],
+   "wikipedia_az": "Tuskulu",
+   "pack": 2
+  },
+  {
+   "wikidata": "Q2636114",
+   "name_az": "Təzəkənd",
+   "name_current": "Tsovasar",
+   "aliases": [
+    "Covasar",
+    "T'azagyugh",
+    "Tazagyukh",
+    "T’azagyugh"
+   ],
+   "lon": 45.19112,
+   "lat": 40.13894,
+   "rayon": "qaranliq",
+   "elevation_m": 2096,
+   "lake_distance_km": 6.9,
+   "population": [
+    {
+     "year": 1831,
+     "total": 77
+    },
+    {
+     "year": 1873,
+     "total": 569
+    },
+    {
+     "year": 1897,
+     "total": 903
+    },
+    {
+     "year": 1926,
+     "total": 1393
+    },
+    {
+     "year": 1939,
+     "total": 1567
+    },
+    {
+     "year": 1959,
+     "total": 1584
+    },
+    {
+     "year": 1970,
+     "total": 2138
+    },
+    {
+     "year": 1979,
+     "total": 2056
+    },
+    {
+     "year": 1989,
+     "total": 2069
+    }
+   ],
+   "wikipedia_az": "Təzəkənd_(Göyçə)",
+   "pack": 18
+  },
+  {
+   "wikidata": "Q2636104",
+   "name_az": "Vəliağalı",
+   "name_current": "Dzoragyugh",
+   "aliases": [
+    "Dvoragyukh",
+    "Dzoraget",
+    "Dzoragyukh",
+    "Dzoragyux",
+    "Joragyug",
+    "Vali Agalu"
+   ],
+   "lon": 45.19987,
+   "lat": 40.16836,
+   "rayon": "qaranliq",
+   "elevation_m": 1999,
+   "lake_distance_km": 4.4,
+   "population": [
+    {
+     "year": 1831,
+     "total": 322
+    },
+    {
+     "year": 1873,
+     "total": 987
+    },
+    {
+     "year": 1897,
+     "total": 1590
+    },
+    {
+     "year": 1926,
+     "total": 2409
+    },
+    {
+     "year": 1939,
+     "total": 2541
+    },
+    {
+     "year": 1959,
+     "total": 2331
+    },
+    {
+     "year": 1970,
+     "total": 3154
+    },
+    {
+     "year": 1979,
+     "total": 3319
+    },
+    {
+     "year": 1989,
+     "total": 3656
+    }
+   ],
+   "wikipedia_az": "Vəliağalı",
+   "pack": 19
+  },
+  {
+   "wikidata": "Q554466",
+   "name_az": "Yanıqpəyə",
+   "name_current": "Antaramej",
+   "aliases": [
+    "Antaramedzh",
+    "Janykhpaja",
+    "Meshakend",
+    "Yanykhpaya"
+   ],
+   "lon": 45.08709,
+   "lat": 40.68406,
+   "rayon": "cemberek",
+   "elevation_m": 1560,
+   "lake_distance_km": 8.7,
+   "population": [
+    {
+     "year": 1897,
+     "total": 133
+    },
+    {
+     "year": 1926,
+     "total": 171
+    },
+    {
+     "year": 1939,
+     "total": 254
+    },
+    {
+     "year": 1959,
+     "total": 387
+    },
+    {
+     "year": 1970,
+     "total": 524
+    },
+    {
+     "year": 1979,
+     "total": 536
+    },
+    {
+     "year": 1989,
+     "total": 66
+    }
+   ],
+   "wikipedia_az": "Yanıqpəyə_(Qaraqoyunlu)",
+   "pack": 10
+  },
+  {
+   "wikidata": "Q12134523",
+   "name_az": "Yanıx",
+   "name_current": "Nshkhark",
+   "aliases": [
+    "Nshkhark'",
+    "Nshkhark’",
+    "Nshxarq",
+    "Yanix",
+    "Yanygh",
+    "Yanykh",
+    "Yanykhskiy Sovkhoz"
+   ],
+   "lon": 45.24064,
+   "lat": 40.0038,
+   "rayon": "qaranliq",
+   "elevation_m": 2309,
+   "lake_distance_km": 18.3,
+   "population": [],
+   "wikipedia_az": "Yanıx",
+   "pack": 20
+  },
+  {
+   "wikidata": "Q2650158",
+   "name_az": "Yarpızlı",
+   "name_current": "Lchavan",
+   "aliases": [
+    "Lcavan",
+    "Yariuzlu"
+   ],
+   "lon": 45.61062,
+   "lat": 40.15045,
+   "rayon": "basarkecer",
+   "elevation_m": 2048,
+   "lake_distance_km": 3.7,
+   "population": [
+    {
+     "year": 1831,
+     "total": 121
+    },
+    {
+     "year": 1873,
+     "total": 398
+    },
+    {
+     "year": 1897,
+     "total": 985
+    },
+    {
+     "year": 1926,
+     "total": 541
+    },
+    {
+     "year": 1939,
+     "total": 979
+    },
+    {
+     "year": 1959,
+     "total": 423
+    },
+    {
+     "year": 1970,
+     "total": 513
+    },
+    {
+     "year": 1979,
+     "total": 463
+    },
+    {
+     "year": 1989,
+     "total": 454
+    }
+   ],
+   "wikipedia_az": "Yarpızlı",
+   "pack": 1
+  },
+  {
+   "wikidata": "Q39625",
+   "name_az": "Yelenovka",
+   "name_current": "Sevan",
+   "aliases": [
+    "Elenovka",
+    "Sevanas",
+    "Sewan",
+    "Ssewan",
+    "sai fan",
+    "sevani",
+    "swan"
+   ],
+   "lon": 44.95296,
+   "lat": 40.54819,
+   "rayon": "sevan",
+   "elevation_m": 1925,
+   "lake_distance_km": 1.8,
+   "population": [],
+   "wikipedia_az": "Sevan_(Ermənistan)",
+   "pack": 24
+  },
+  {
+   "wikidata": "Q1024418",
+   "name_az": "Yeni Başkənd",
+   "name_current": "Getik",
+   "aliases": [
+    "Nor Bashgyukh"
+   ],
+   "lon": 45.26343,
+   "lat": 40.6606,
+   "rayon": "cemberek",
+   "elevation_m": 1699,
+   "lake_distance_km": 13.1,
+   "population": [
+    {
+     "year": 1907,
+     "total": 897
+    },
+    {
+     "year": 1926,
+     "total": 461
+    },
+    {
+     "year": 1939,
+     "total": 662
+    },
+    {
+     "year": 1959,
+     "total": 761
+    },
+    {
+     "year": 1970,
+     "total": 624
+    },
+    {
+     "year": 1979,
+     "total": 496
+    },
+    {
+     "year": 1989,
+     "total": 570
+    }
+   ],
+   "wikipedia_az": "Yeni_Başkənd",
+   "pack": 13
+  },
+  {
+   "wikidata": "Q1121968",
+   "name_az": "Yuxarı Adyaman",
+   "name_current": "Verin Getashen",
+   "aliases": [
+    "Nerkin Getashen",
+    "Verin Adyaman",
+    "Verin Getasen",
+    "Verkhniy Adyaman"
+   ],
+   "lon": 45.25049,
+   "lat": 40.13051,
+   "rayon": "qaranliq",
+   "elevation_m": 1979,
+   "lake_distance_km": 5.3,
+   "population": [
+    {
+     "year": 1831,
+     "total": 94
+    },
+    {
+     "year": 1873,
+     "total": 589
+    },
+    {
+     "year": 1897,
+     "total": 1503
+    },
+    {
+     "year": 1926,
+     "total": 1907
+    },
+    {
+     "year": 1939,
+     "total": 2268
+    },
+    {
+     "year": 1959,
+     "total": 2656
+    },
+    {
+     "year": 1970,
+     "total": 3601
+    },
+    {
+     "year": 1979,
+     "total": 3589
+    },
+    {
+     "year": 1989,
+     "total": 3916
+    }
+   ],
+   "wikipedia_az": "Yuxarı_Adyaman",
+   "pack": 20
+  },
+  {
+   "wikidata": "Q21209531",
+   "name_az": "Yuxarı Alçalı",
+   "name_current": "Verkhniy Aluchalu",
+   "aliases": [
+    "Arcvanist",
+    "Artsvanist",
+    "Ktanoc",
+    "Ktanots",
+    "Verkhnij Aluchalu",
+    "wrkhny alwchlw"
+   ],
+   "lon": 45.53362,
+   "lat": 40.10226,
+   "rayon": "qaranliq",
+   "elevation_m": 2245,
+   "lake_distance_km": 6.9,
+   "population": [],
+   "wikipedia_az": "Yuxarı_Alçalı_(Göyçə)",
+   "pack": 9
+  },
+  {
+   "wikidata": "Q2503739",
+   "name_az": "Yuxarı Zağalı",
+   "name_current": "Akhpradzor",
+   "aliases": [
+    "Axpradzor",
+    "Axprajor",
+    "Verkhniy Zagalu"
+   ],
+   "lon": 45.64174,
+   "lat": 40.0981,
+   "rayon": "basarkecer",
+   "elevation_m": 2283,
+   "lake_distance_km": 10.0,
+   "population": [
+    {
+     "year": 1831,
+     "total": 98
+    },
+    {
+     "year": 1873,
+     "total": 515
+    },
+    {
+     "year": 1886,
+     "total": 717
+    },
+    {
+     "year": 1897,
+     "total": 774
+    },
+    {
+     "year": 1908,
+     "total": 917
+    },
+    {
+     "year": 1914,
+     "total": 1018
+    },
+    {
+     "year": 1916,
+     "total": 922
+    },
+    {
+     "year": 1926,
+     "total": 319
+    },
+    {
+     "year": 1931,
+     "total": 206
+    },
+    {
+     "year": 1970,
+     "total": 629
+    },
+    {
+     "year": 1979,
+     "total": 534
+    },
+    {
+     "year": 1989,
+     "total": 549
+    }
+   ],
+   "wikipedia_az": "Yuxarı_Zağalı",
+   "pack": 2
+  },
+  {
+   "wikidata": "Q7921344",
+   "name_az": "Yuxarı Çəmbərək",
+   "name_current": "Verin-Chambarak",
+   "aliases": [],
+   "lon": 45.35197,
+   "lat": 40.59896,
+   "rayon": "cemberek",
+   "elevation_m": 1858,
+   "lake_distance_km": 12.9,
+   "population": [],
+   "wikipedia_az": "Yuxarı_Çəmbərək",
+   "pack": 13
+  },
+  {
+   "wikidata": "Q2536585",
+   "name_az": "Yuxarı Şorca",
+   "name_current": "Verin Shorzha",
+   "aliases": [
+    "Shorzha",
+    "Verin Shorja",
+    "Verin Sorza",
+    "Verkhnyaya Shorzha",
+    "Yuxari Sorca"
+   ],
+   "lon": 45.83365,
+   "lat": 40.08627,
+   "rayon": "basarkecer",
+   "elevation_m": 2346,
+   "lake_distance_km": 21.4,
+   "population": [
+    {
+     "year": 1831,
+     "total": 75
+    },
+    {
+     "year": 1873,
+     "total": 123
+    },
+    {
+     "year": 1897,
+     "total": 218
+    },
+    {
+     "year": 1926,
+     "total": 253
+    },
+    {
+     "year": 1939,
+     "total": 402
+    },
+    {
+     "year": 1959,
+     "total": 390
+    },
+    {
+     "year": 1970,
+     "total": 592
+    },
+    {
+     "year": 1979,
+     "total": 710
+    },
+    {
+     "year": 1989,
+     "total": 0
+    }
+   ],
+   "wikipedia_az": "Yuxarı_Şorca",
+   "pack": 8
+  },
+  {
+   "wikidata": "Q1528705",
+   "name_az": "Zeynalağalı",
+   "name_current": "Chkalovka",
+   "aliases": [
+    "Aleksandrovka",
+    "Ch'kalovka",
+    "Ch’kalovka"
+   ],
+   "lon": 44.97872,
+   "lat": 40.50873,
+   "rayon": "sevan",
+   "elevation_m": 1928,
+   "lake_distance_km": 0.5,
+   "population": [
+    {
+     "year": 1831,
+     "total": 45
+    },
+    {
+     "year": 1897,
+     "total": 204
+    },
+    {
+     "year": 1926,
+     "total": 377
+    },
+    {
+     "year": 1939,
+     "total": 491
+    },
+    {
+     "year": 1959,
+     "total": 491
+    },
+    {
+     "year": 1970,
+     "total": 479
+    },
+    {
+     "year": 1979,
+     "total": 424
+    },
+    {
+     "year": 1989,
+     "total": 455
+    }
+   ],
+   "wikipedia_az": "Zeynalağalı",
+   "pack": 25
+  },
+  {
+   "wikidata": "Q745934",
+   "name_az": "Zod",
+   "name_current": "Sotk",
+   "aliases": [
+    "Sodk'",
+    "Sodk’",
+    "Sot'k'",
+    "Sotq",
+    "Sot’k’"
+   ],
+   "lon": 45.86539,
+   "lat": 40.19958,
+   "rayon": "basarkecer",
+   "elevation_m": 2020,
+   "lake_distance_km": 19.2,
+   "population": [
+    {
+     "year": 1831,
+     "total": 245
+    },
+    {
+     "year": 1873,
+     "total": 905
+    },
+    {
+     "year": 1897,
+     "total": 1584
+    },
+    {
+     "year": 1926,
+     "total": 1336
+    },
+    {
+     "year": 1939,
+     "total": 1946
+    },
+    {
+     "year": 1959,
+     "total": 1290
+    },
+    {
+     "year": 1979,
+     "total": 2984
+    },
+    {
+     "year": 1989,
+     "total": 2790
+    }
+   ],
+   "wikipedia_az": "Zod",
+   "pack": 9
+  },
+  {
+   "wikidata": "Q2636133",
+   "name_az": "Zolaxaç",
+   "name_current": "Zolakar",
+   "aliases": [
+    "Zolak'ar",
+    "Zolakhach",
+    "Zolak’ar",
+    "Zolaqar"
+   ],
+   "lon": 45.37565,
+   "lat": 40.12763,
+   "rayon": "qaranliq",
+   "elevation_m": 1991,
+   "lake_distance_km": 3.0,
+   "population": [
+    {
+     "year": 1831,
+     "total": 298
+    },
+    {
+     "year": 1873,
+     "total": 1341
+    },
+    {
+     "year": 1897,
+     "total": 2071
+    },
+    {
+     "year": 1926,
+     "total": 3139
+    },
+    {
+     "year": 1939,
+     "total": 3654
+    },
+    {
+     "year": 1959,
+     "total": 3527
+    },
+    {
+     "year": 1970,
+     "total": 4832
+    },
+    {
+     "year": 1979,
+     "total": 5172
+    },
+    {
+     "year": 1989,
+     "total": 5578
+    }
+   ],
+   "wikipedia_az": "Zolaxaç",
+   "pack": 22
+  },
+  {
+   "wikidata": "Q2649959",
+   "name_az": "Zərkənd",
+   "name_current": "Kut",
+   "aliases": [
+    "Kut'",
+    "Kut’",
+    "Zarkand",
+    "Zarkend",
+    "Zarkənd",
+    "Zarzibil",
+    "Zərzibil"
+   ],
+   "lon": 45.89662,
+   "lat": 40.18071,
+   "rayon": "basarkecer",
+   "elevation_m": 2094,
+   "lake_distance_km": 22.3,
+   "population": [
+    {
+     "year": 1831,
+     "total": 211
+    },
+    {
+     "year": 1873,
+     "total": 462
+    },
+    {
+     "year": 1897,
+     "total": 754
+    },
+    {
+     "year": 1926,
+     "total": 654
+    },
+    {
+     "year": 1939,
+     "total": 803
+    },
+    {
+     "year": 1959,
+     "total": 770
+    },
+    {
+     "year": 1970,
+     "total": 1202
+    },
+    {
+     "year": 1979,
+     "total": 1533
+    },
+    {
+     "year": 1989,
+     "total": 94
+    }
+   ],
+   "wikipedia_az": "Zərkənd",
+   "pack": 9
+  },
+  {
+   "wikidata": "Q3195920",
+   "name_az": "Çaxırlı",
+   "name_current": "Khachaghbyur",
+   "aliases": [
+    "Chakhrlu",
+    "Chakhyrlu",
+    "Khach'aghbyur",
+    "Khachagbjur",
+    "Khachagbyur",
+    "Khach’aghbyur",
+    "Sovetakert",
+    "Xachaxbyur"
+   ],
+   "lon": 45.69327,
+   "lat": 40.16986,
+   "rayon": "basarkecer",
+   "elevation_m": 1949,
+   "lake_distance_km": 6.4,
+   "population": [
+    {
+     "year": 1831,
+     "total": 212
+    },
+    {
+     "year": 1873,
+     "total": 770
+    },
+    {
+     "year": 1897,
+     "total": 1204
+    },
+    {
+     "year": 1926,
+     "total": 1160
+    },
+    {
+     "year": 1939,
+     "total": 1820
+    },
+    {
+     "year": 1959,
+     "total": 1108
+    },
+    {
+     "year": 1979,
+     "total": 1502
+    }
+   ],
+   "wikipedia_az": "Çaxırlı_(Göyçə)",
+   "pack": 2
+  },
+  {
+   "wikidata": "Q1024554",
+   "name_az": "Çaykənd",
+   "name_current": "Dprabak",
+   "aliases": [
+    "Caykand",
+    "Chaykend"
+   ],
+   "lon": 45.12871,
+   "lat": 40.68793,
+   "rayon": "cemberek",
+   "elevation_m": 1223,
+   "lake_distance_km": 10.6,
+   "population": [
+    {
+     "year": 1897,
+     "total": 754
+    },
+    {
+     "year": 1926,
+     "total": 713
+    },
+    {
+     "year": 1939,
+     "total": 893
+    },
+    {
+     "year": 1959,
+     "total": 809
+    },
+    {
+     "year": 1979,
+     "total": 1112
+    },
+    {
+     "year": 1989,
+     "total": 508
+    }
+   ],
+   "wikipedia_az": "Çaykənd_(Qaraqoyunlu)",
+   "pack": 10
+  },
+  {
+   "wikidata": "Q1528222",
+   "name_az": "Çubuxlu",
+   "name_current": "Tsovagyugh",
+   "aliases": [
+    "Chabukhly",
+    "Chibukhly",
+    "Chubukhly",
+    "Chubuli",
+    "Chubuliki",
+    "Covagjukh",
+    "Covagyug",
+    "Covagyux"
+   ],
+   "lon": 44.95734,
+   "lat": 40.63172,
+   "rayon": "sevan",
+   "elevation_m": 1990,
+   "lake_distance_km": 1.9,
+   "population": [
+    {
+     "year": 1831,
+     "total": 845
+    },
+    {
+     "year": 1873,
+     "total": 1102
+    },
+    {
+     "year": 1897,
+     "total": 1808
+    },
+    {
+     "year": 1926,
+     "total": 2354
+    },
+    {
+     "year": 1939,
+     "total": 2647
+    },
+    {
+     "year": 1959,
+     "total": 2005
+    },
+    {
+     "year": 1970,
+     "total": 2886
+    },
+    {
+     "year": 1979,
+     "total": 3221
+    },
+    {
+     "year": 1989,
+     "total": 3412
+    }
+   ],
+   "wikipedia_az": "Çubuxlu_(Göyçə)",
+   "pack": 24
+  },
+  {
+   "wikidata": "Q1528210",
+   "name_az": "Çırçır",
+   "name_current": "Varser",
+   "aliases": [
+    "Chirchir"
+   ],
+   "lon": 44.91114,
+   "lat": 40.55369,
+   "rayon": "sevan",
+   "elevation_m": 1921,
+   "lake_distance_km": 4.7,
+   "population": [
+    {
+     "year": 1831,
+     "total": 126
+    },
+    {
+     "year": 1897,
+     "total": 778
+    },
+    {
+     "year": 1926,
+     "total": 1225
+    },
+    {
+     "year": 1939,
+     "total": 1452
+    },
+    {
+     "year": 1959,
+     "total": 1458
+    },
+    {
+     "year": 1970,
+     "total": 1616
+    },
+    {
+     "year": 1979,
+     "total": 1474
+    },
+    {
+     "year": 1989,
+     "total": 1524
+    }
+   ],
+   "wikipedia_az": "Çırçır_(Sevan)",
+   "pack": 24
+  },
+  {
+   "wikidata": "Q1024822",
+   "name_az": "Çəmbərək",
+   "name_current": "Chambarak",
+   "aliases": [
+    "Cambarak",
+    "Cambarakas",
+    "Czambarak",
+    "Gambarak",
+    "Karmir gyug",
+    "Kraside",
+    "Krasnoeselo",
+    "Krasnosel'sk"
+   ],
+   "lon": 45.35186,
+   "lat": 40.59838,
+   "rayon": "cemberek",
+   "elevation_m": 1860,
+   "lake_distance_km": 12.8,
+   "population": [],
+   "wikipedia_az": "Çəmbərək",
+   "pack": 12
+  },
+  {
+   "wikidata": "Q1528531",
+   "name_az": "Ördəkli",
+   "name_current": "Lchashen",
+   "aliases": [
+    "Lcasen",
+    "Ordaklu"
+   ],
+   "lon": 44.9323,
+   "lat": 40.5157,
+   "rayon": "sevan",
+   "elevation_m": 1924,
+   "lake_distance_km": 1.7,
+   "population": [
+    {
+     "year": 1831,
+     "total": 375
+    },
+    {
+     "year": 1897,
+     "total": 1719
+    },
+    {
+     "year": 1926,
+     "total": 2810
+    },
+    {
+     "year": 1939,
+     "total": 3441
+    },
+    {
+     "year": 1959,
+     "total": 3362
+    },
+    {
+     "year": 1970,
+     "total": 3846
+    },
+    {
+     "year": 1979,
+     "total": 3554
+    },
+    {
+     "year": 1989,
+     "total": 3864
+    }
+   ],
+   "wikipedia_az": "Ördəkli_(Göyçə)",
+   "pack": 25
+  },
+  {
+   "wikidata": "Q2649950",
+   "name_az": "İnəkdağı",
+   "name_current": "Tretuk",
+   "aliases": [
+    "Enikend",
+    "Inakdag",
+    "Molla-Mamadli",
+    "Yenikand",
+    "Yenikend",
+    "Yenikənd"
+   ],
+   "lon": 45.84858,
+   "lat": 40.23899,
+   "rayon": "basarkecer",
+   "elevation_m": 2095,
+   "lake_distance_km": 17.4,
+   "population": [
+    {
+     "year": 1873,
+     "total": 317
+    },
+    {
+     "year": 1897,
+     "total": 517
+    },
+    {
+     "year": 1926,
+     "total": 218
+    },
+    {
+     "year": 1939,
+     "total": 379
+    },
+    {
+     "year": 1959,
+     "total": 444
+    },
+    {
+     "year": 1970,
+     "total": 633
+    },
+    {
+     "year": 1979,
+     "total": 738
+    },
+    {
+     "year": 1989,
+     "total": 534
+    }
+   ],
+   "wikipedia_az": "İnəkdağı",
+   "pack": 6
+  },
+  {
+   "wikidata": "Q930125",
+   "name_az": "Şişqaya",
+   "name_current": "Geghamasar",
+   "aliases": [
+    "Gegamasar",
+    "Gexamasar",
+    "Gukarrich",
+    "Shishkaja",
+    "Shishkaya",
+    "Sisqaya"
+   ],
+   "lon": 45.6796,
+   "lat": 40.31093,
+   "rayon": "basarkecer",
+   "elevation_m": 2050,
+   "lake_distance_km": 5.1,
+   "population": [
+    {
+     "year": 1831,
+     "total": 251
+    },
+    {
+     "year": 1897,
+     "total": 113
+    },
+    {
+     "year": 1926,
+     "total": 612
+    },
+    {
+     "year": 1939,
+     "total": 1076
+    },
+    {
+     "year": 1959,
+     "total": 1426
+    },
+    {
+     "year": 1970,
+     "total": 2187
+    },
+    {
+     "year": 1979,
+     "total": 2291
+    }
+   ],
+   "wikipedia_az": "Şişqaya",
+   "pack": 0
+  },
+  {
+   "wikidata": "Q1024552",
+   "name_az": "Şorca",
+   "name_current": "Shoghakat",
+   "aliases": [
+    "Nadezhdino",
+    "Shoghakat'",
+    "Shordzhalu",
+    "Shorja",
+    "Shorzha",
+    "Shoxakat",
+    "Sorza"
+   ],
+   "lon": 45.2729,
+   "lat": 40.50131,
+   "rayon": "cemberek",
+   "elevation_m": 1925,
+   "lake_distance_km": 0.6,
+   "population": [
+    {
+     "year": 1831,
+     "total": 140
+    },
+    {
+     "year": 1873,
+     "total": 311
+    },
+    {
+     "year": 1897,
+     "total": 308
+    },
+    {
+     "year": 1926,
+     "total": 469
+    },
+    {
+     "year": 1939,
+     "total": 799
+    },
+    {
+     "year": 1959,
+     "total": 762
+    },
+    {
+     "year": 1970,
+     "total": 894
+    },
+    {
+     "year": 1979,
+     "total": 956
+    },
+    {
+     "year": 1989,
+     "total": 410
+    }
+   ],
+   "wikipedia_az": "Şorca_(Göyçə)",
+   "pack": 12
+  },
+  {
+   "wikidata": "Q1528439",
+   "name_az": "Şəhriz",
+   "name_current": "Geghamavan",
+   "aliases": [
+    "Gegamavan",
+    "Gexamavan",
+    "Shagriz"
+   ],
+   "lon": 44.88968,
+   "lat": 40.56317,
+   "rayon": "sevan",
+   "elevation_m": 1849,
+   "lake_distance_km": 6.8,
+   "population": [
+    {
+     "year": 1831,
+     "total": 422
+    },
+    {
+     "year": 1897,
+     "total": 1410
+    },
+    {
+     "year": 1926,
+     "total": 1730
+    },
+    {
+     "year": 1939,
+     "total": 1798
+    },
+    {
+     "year": 1959,
+     "total": 1137
+    },
+    {
+     "year": 1970,
+     "total": 1396
+    },
+    {
+     "year": 1979,
+     "total": 1915
+    },
+    {
+     "year": 1989,
+     "total": 2080
+    }
+   ],
+   "wikipedia_az": "Şəhriz",
+   "pack": 23
+  },
+  {
+   "wikidata": "Q1528382",
+   "name_az": "Əfəndi",
+   "name_current": "Norashen",
+   "aliases": [
+    "Efendi",
+    "Norasen"
+   ],
+   "lon": 45.02326,
+   "lat": 40.50295,
+   "rayon": "sevan",
+   "elevation_m": 1931,
+   "lake_distance_km": 1.0,
+   "population": [
+    {
+     "year": 1831,
+     "total": 28
+    },
+    {
+     "year": 1897,
+     "total": 422
+    },
+    {
+     "year": 1926,
+     "total": 269
+    },
+    {
+     "year": 1939,
+     "total": 428
+    },
+    {
+     "year": 1959,
+     "total": 308
+    },
+    {
+     "year": 1970,
+     "total": 331
+    },
+    {
+     "year": 1979,
+     "total": 324
+    },
+    {
+     "year": 1989,
+     "total": 367
+    }
+   ],
+   "wikipedia_az": "Əfəndi_(Göyçə)",
+   "pack": 25
+  },
+  {
+   "wikidata": "Q1024602",
+   "name_az": "Əmirxeyir",
+   "name_current": "Kalavan",
+   "aliases": [
+    "Amirkher"
+   ],
+   "lon": 45.10857,
+   "lat": 40.64941,
+   "rayon": "cemberek",
+   "elevation_m": 1614,
+   "lake_distance_km": 6.0,
+   "population": [
+    {
+     "year": 1897,
+     "total": 161
+    },
+    {
+     "year": 1926,
+     "total": 216
+    },
+    {
+     "year": 1939,
+     "total": 295
+    },
+    {
+     "year": 1959,
+     "total": 343
+    },
+    {
+     "year": 1970,
+     "total": 712
+    },
+    {
+     "year": 1979,
+     "total": 720
+    },
+    {
+     "year": 1989,
+     "total": 70
+    }
+   ],
+   "wikipedia_az": "Əmirxeyir",
+   "pack": 11
+  },
+  {
+   "wikidata": "Q2536423",
+   "name_az": "Əyrivəng",
+   "name_current": "Hayravank",
+   "aliases": [
+    "Ajrivan",
+    "Ayravank'",
+    "Ayravank’",
+    "Ayrivan",
+    "Hayravank'",
+    "Hayravank’",
+    "Hayravanq"
+   ],
+   "lon": 45.09833,
+   "lat": 40.43312,
+   "rayon": "kever",
+   "elevation_m": 1937,
+   "lake_distance_km": 1.0,
+   "population": [
+    {
+     "year": 1831,
+     "total": 65
+    },
+    {
+     "year": 1873,
+     "total": 326
+    },
+    {
+     "year": 1914,
+     "total": 896
+    },
+    {
+     "year": 1931,
+     "total": 456
+    },
+    {
+     "year": 1959,
+     "total": 597
+    },
+    {
+     "year": 1970,
+     "total": 647
+    },
+    {
+     "year": 1979,
+     "total": 875
+    },
+    {
+     "year": 1989,
+     "total": 919
+    }
+   ],
+   "wikipedia_az": "Əyrivəng_(Kəvər)",
+   "pack": 16
+  }
+ ],
+ "people": [
+  {
+   "wikidata": "Q6585163",
+   "name_az": "Miskin Abdal",
+   "born": "1430",
+   "died": "1535",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2672981"
+  },
+  {
+   "wikidata": "Q12835684",
+   "name_az": "Şair Alməmməd",
+   "born": "1800",
+   "died": "1868",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q2530813"
+  },
+  {
+   "wikidata": "Q12849447",
+   "name_az": "Şair Məmmədhüseyn",
+   "born": "1800",
+   "died": "1880",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q4073559",
+   "name_az": "Aşıq Alı",
+   "born": "1801",
+   "died": "1911",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2650168"
+  },
+  {
+   "wikidata": "Q2636522",
+   "name_az": "Aşıq Ələsgər",
+   "born": "1821",
+   "died": "1926",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2530813"
+  },
+  {
+   "wikidata": "Q12849446",
+   "name_az": "Şair Aydın",
+   "born": "1825",
+   "died": "1915",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q930125"
+  },
+  {
+   "wikidata": "Q4073569",
+   "name_az": "Aşıq Musa",
+   "born": "1830",
+   "died": "1912",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2530813"
+  },
+  {
+   "wikidata": "Q16370107",
+   "name_az": "Mirzə Bəylər",
+   "born": "1837",
+   "died": "1919",
+   "living": false,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q745934"
+  },
+  {
+   "wikidata": "Q16368489",
+   "name_az": "Hacı Əliş ağa",
+   "born": "1838",
+   "died": "1919",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q745934"
+  },
+  {
+   "wikidata": "Q12842912",
+   "name_az": "Məşədi İsə",
+   "born": "1845",
+   "died": "1924",
+   "living": false,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q2672989"
+  },
+  {
+   "wikidata": "Q12837145",
+   "name_az": "Aşıq Şirin",
+   "born": "1847",
+   "died": "1940",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2649959"
+  },
+  {
+   "wikidata": "Q16374644",
+   "name_az": "Səməd ağa Kəsəmənli",
+   "born": "1848",
+   "died": "1919",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Xeyriyyəçi",
+   "village": "Q745934"
+  },
+  {
+   "wikidata": "Q16365333",
+   "name_az": "Aşıq Vəli",
+   "born": "1854",
+   "died": "1929",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2650158"
+  },
+  {
+   "wikidata": "Q12848597",
+   "name_az": "Çoban Məhəmməd",
+   "born": "1857",
+   "died": "1937",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q2530813"
+  },
+  {
+   "wikidata": "Q12840146",
+   "name_az": "Hacı Rəhim",
+   "born": "1860",
+   "died": "1920",
+   "living": false,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q12842904",
+   "name_az": "Məşədi Qasım",
+   "born": "1863",
+   "died": "1921",
+   "living": false,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q12847021",
+   "name_az": "Usta Abdulla Zodlu",
+   "born": "1865",
+   "died": "1943",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q745934"
+  },
+  {
+   "wikidata": "Q16365302",
+   "name_az": "Daşkəndli Aşıq Nəcəf",
+   "born": "1867",
+   "died": "1919",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q16365317",
+   "name_az": "Aşıq Qurban",
+   "born": "1870",
+   "died": "1915",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2530813"
+  },
+  {
+   "wikidata": "Q16378016",
+   "name_az": "Şair Əbdüləzim",
+   "born": "1873",
+   "died": "1943",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q2530813"
+  },
+  {
+   "wikidata": "Q4073558",
+   "name_az": "Aşıq Əsəd",
+   "born": "1874",
+   "died": "1951",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2649943"
+  },
+  {
+   "wikidata": "Q12837137",
+   "name_az": "Aşıq Talıb",
+   "born": "1877",
+   "died": "1979",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2530813"
+  },
+  {
+   "wikidata": "Q16365550",
+   "name_az": "Başxanım Şəfiqızı",
+   "born": "1880",
+   "died": "1958",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q124043162",
+   "name_az": "Aşıq Ağayar",
+   "born": "1880",
+   "died": "1978",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q745934"
+  },
+  {
+   "wikidata": "Q12837123",
+   "name_az": "Aşıq Məhəmməd Rzayev",
+   "born": "1884",
+   "died": "1968",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2649943"
+  },
+  {
+   "wikidata": "Q12837135",
+   "name_az": "Aşıq Savad",
+   "born": "1885",
+   "died": "1970",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q25543138",
+   "name_az": "Aşıq Yunis",
+   "born": "1888",
+   "died": "1974",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q1024597"
+  },
+  {
+   "wikidata": "Q4073563",
+   "name_az": "Aşıq İslam Yusifov",
+   "born": "1893",
+   "died": "1968",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2643326"
+  },
+  {
+   "wikidata": "Q12837357",
+   "name_az": "Bala Əfəndiyev",
+   "born": "1893",
+   "died": "1938",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q1024554"
+  },
+  {
+   "wikidata": "Q16365348",
+   "name_az": "Aşıq İdris",
+   "born": "1894",
+   "died": "1945",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2649959"
+  },
+  {
+   "wikidata": "Q16376191",
+   "name_az": "Xəstə Bayraməli",
+   "born": "1899",
+   "died": "1952",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q2643326"
+  },
+  {
+   "wikidata": "Q16365305",
+   "name_az": "Aşıq Nəcəf Ağkilsəli",
+   "born": "1900",
+   "died": "1968",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2530813"
+  },
+  {
+   "wikidata": "Q16365271",
+   "name_az": "Aşıq Bəhmən Göyçəli",
+   "born": "1901",
+   "died": "1976",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2643326"
+  },
+  {
+   "wikidata": "Q16371931",
+   "name_az": "Növrəs İman",
+   "born": "1903",
+   "died": "2000",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2530813"
+  },
+  {
+   "wikidata": "Q133566625",
+   "name_az": "Fatma Əfəndiyeva",
+   "born": "1906",
+   "died": "1990",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Jurnalist",
+   "village": "Q1024554"
+  },
+  {
+   "wikidata": "Q55703141",
+   "name_az": "Talıb Musayev",
+   "born": "1908",
+   "died": "2005",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q2643326"
+  },
+  {
+   "wikidata": "Q50383672",
+   "name_az": "Murad Zeynalov",
+   "born": "1908",
+   "died": null,
+   "living": false,
+   "death_unknown": true,
+   "occupation": null,
+   "village": "Q1024554"
+  },
+  {
+   "wikidata": "Q16365282",
+   "name_az": "Aşıq Musa Ağkilsəli",
+   "born": "1909",
+   "died": "1948",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2530813"
+  },
+  {
+   "wikidata": "Q16365285",
+   "name_az": "Aşıq Müseyib",
+   "born": "1909",
+   "died": "1995",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q1024597"
+  },
+  {
+   "wikidata": "Q12837139",
+   "name_az": "Aşıq İslam Yarpızlı",
+   "born": "1910",
+   "died": "1943",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2650158"
+  },
+  {
+   "wikidata": "Q16365345",
+   "name_az": "Aşıq Ziyad",
+   "born": "1911",
+   "died": "1942",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q20564940",
+   "name_az": "Şahmar Əhmədov",
+   "born": "1911",
+   "died": "1972",
+   "living": false,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q2650143"
+  },
+  {
+   "wikidata": "Q16372748",
+   "name_az": "Qəmgin Fəzi",
+   "born": "1912",
+   "died": "2000",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q12837106",
+   "name_az": "Aşıq Abbasəli",
+   "born": "1913",
+   "died": "2007",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q16365363",
+   "name_az": "Aşıq Əli Şairov",
+   "born": "1913",
+   "died": "1943",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q4506853",
+   "name_az": "Abbas Çayxorski",
+   "born": "1917",
+   "died": "2008",
+   "living": false,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q3195920"
+  },
+  {
+   "wikidata": "Q12837111",
+   "name_az": "Aşıq Cahad",
+   "born": "1917",
+   "died": "2013",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2649943"
+  },
+  {
+   "wikidata": "Q55199834",
+   "name_az": "Tapdıq Əmiraslanov",
+   "born": "1918",
+   "died": "1976",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q745934"
+  },
+  {
+   "wikidata": "Q16370581",
+   "name_az": "Muxayıl Göyçəli",
+   "born": "1918",
+   "died": "1944",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q12837129",
+   "name_az": "Aşıq Oruc",
+   "born": "1920",
+   "died": "1976",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2650158"
+  },
+  {
+   "wikidata": "Q12837134",
+   "name_az": "Aşıq Səfiyar",
+   "born": "1920",
+   "died": "1943",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q105819406",
+   "name_az": "Mustafa Məmmədov",
+   "born": "1921",
+   "died": "2001",
+   "living": false,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q1024560"
+  },
+  {
+   "wikidata": "Q16368914",
+   "name_az": "Həbib Həsənov",
+   "born": "1922",
+   "died": "2004",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q1529772"
+  },
+  {
+   "wikidata": "Q12848092",
+   "name_az": "Yunis Rzayev",
+   "born": "1924",
+   "died": "1985",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q930125"
+  },
+  {
+   "wikidata": "Q20565228",
+   "name_az": "Əli Həsənov",
+   "born": "1924",
+   "died": "1977",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q2392033"
+  },
+  {
+   "wikidata": "Q12849223",
+   "name_az": "İslam Ələsgər",
+   "born": "1925",
+   "died": "2014",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2530813"
+  },
+  {
+   "wikidata": "Q16375284",
+   "name_az": "Təmkin",
+   "born": "1925",
+   "died": "2014",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q745934"
+  },
+  {
+   "wikidata": "Q16369499",
+   "name_az": "Kərim Paşayev",
+   "born": "1925",
+   "died": "1999",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q1024715"
+  },
+  {
+   "wikidata": "Q16417381",
+   "name_az": "Hüseyn Əhmədov",
+   "born": "1926",
+   "died": "2020",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024548"
+  },
+  {
+   "wikidata": "Q139545599",
+   "name_az": "Ağababa İsgəndərov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q12837141",
+   "name_az": "Aşıq Şahsuvar",
+   "born": "1927",
+   "died": "1996",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2650158"
+  },
+  {
+   "wikidata": "Q12849924",
+   "name_az": "Əhməd Paşa",
+   "born": "1927",
+   "died": "1997",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q1024715"
+  },
+  {
+   "wikidata": "Q16365360",
+   "name_az": "Aşıq Əli",
+   "born": "1927",
+   "died": "1990",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2649959"
+  },
+  {
+   "wikidata": "Q78778744",
+   "name_az": "İsmayıl Əliyev",
+   "born": "1927",
+   "died": "2010",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Jurnalist",
+   "village": "Q2649962"
+  },
+  {
+   "wikidata": "Q12837138",
+   "name_az": "Aşıq İmran",
+   "born": "1928",
+   "died": "1999",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q1024539"
+  },
+  {
+   "wikidata": "Q12849231",
+   "name_az": "İsmayıl Mahir",
+   "born": "1928",
+   "died": "1995",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2649950"
+  },
+  {
+   "wikidata": "Q32771787",
+   "name_az": "Abbas Vəfadağlı",
+   "born": "1929",
+   "died": "2026",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Yazıçı",
+   "village": "Q1024597"
+  },
+  {
+   "wikidata": "Q12837127",
+   "name_az": "Aşıq Novruz",
+   "born": "1929",
+   "died": "2000",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q12844208",
+   "name_az": "Qara Namazov",
+   "born": "1930",
+   "died": "2016",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024602"
+  },
+  {
+   "wikidata": "Q12850039",
+   "name_az": "Əli Qurban Dastançı",
+   "born": "1930",
+   "died": "2004",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Yazıçı",
+   "village": "Q2530813"
+  },
+  {
+   "wikidata": "Q12835367",
+   "name_az": "Abuzər Xələfov",
+   "born": "1931",
+   "died": "2020",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024597"
+  },
+  {
+   "wikidata": "Q12837116",
+   "name_az": "Aşıq Hacı Göyçəli",
+   "born": "1931",
+   "died": "2011",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q25542033",
+   "name_az": "Məmmədhəsən Qafarov",
+   "born": "1932",
+   "died": "1998",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2649937"
+  },
+  {
+   "wikidata": "Q25543079",
+   "name_az": "Zərbəli Qurbanov",
+   "born": "1932",
+   "died": "2003",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q2643326"
+  },
+  {
+   "wikidata": "Q12842293",
+   "name_az": "Murad Niyazlı",
+   "born": "1933",
+   "died": "2005",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2422901"
+  },
+  {
+   "wikidata": "Q16377817",
+   "name_az": "İsmixan Didərgin",
+   "born": "1933",
+   "died": "1994",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q2530813"
+  },
+  {
+   "wikidata": "Q12844812",
+   "name_az": "Qəşəm Aslanov",
+   "born": "1934",
+   "died": "1984",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q2649937"
+  },
+  {
+   "wikidata": "Q8075125",
+   "name_az": "Zülfü Hacıyev",
+   "born": "1935",
+   "died": "1991",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q2650143"
+  },
+  {
+   "wikidata": "Q12837122",
+   "name_az": "Aşıq Mahmud Məmmədov",
+   "born": "1935",
+   "died": "2020",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q1024539"
+  },
+  {
+   "wikidata": "Q12841685",
+   "name_az": "Maqsud Cəlilov",
+   "born": "1935",
+   "died": "2009",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2643326"
+  },
+  {
+   "wikidata": "Q12844566",
+   "name_az": "Qurban Bayramov",
+   "born": "1935",
+   "died": "1996",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2643326"
+  },
+  {
+   "wikidata": "Q16364666",
+   "name_az": "Asif Ata",
+   "born": "1935",
+   "died": "1997",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024554"
+  },
+  {
+   "wikidata": "Q16417219",
+   "name_az": "Səfiyar Musayev",
+   "born": "1935",
+   "died": "1999",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2643326"
+  },
+  {
+   "wikidata": "Q25547170",
+   "name_az": "Mehdi Həsənov",
+   "born": "1935",
+   "died": "1971",
+   "living": false,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q1529772"
+  },
+  {
+   "wikidata": "Q12843225",
+   "name_az": "Nağı Əbdüləzimov",
+   "born": "1936",
+   "died": "2001",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q745934"
+  },
+  {
+   "wikidata": "Q12840568",
+   "name_az": "Həsən Göyçəli",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q2649950"
+  },
+  {
+   "wikidata": "Q12848836",
+   "name_az": "İbrahim Köçkün",
+   "born": "1937",
+   "died": "2016",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q6368148"
+  },
+  {
+   "wikidata": "Q12841636",
+   "name_az": "Maksim Musayev",
+   "born": "1938",
+   "died": "2021",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q2643326"
+  },
+  {
+   "wikidata": "Q12846908",
+   "name_az": "Təvəkkül Hüseynov",
+   "born": "1938",
+   "died": "1995",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q12848250",
+   "name_az": "Zaman Abdulla",
+   "born": "1938",
+   "died": "2004",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q3195920"
+  },
+  {
+   "wikidata": "Q16378859",
+   "name_az": "Əli Vəkil",
+   "born": "1938",
+   "died": "2022",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Yazıçı",
+   "village": "Q2536585"
+  },
+  {
+   "wikidata": "Q12835697",
+   "name_az": "Alqayıt",
+   "born": "1939",
+   "died": "2013",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q12848347",
+   "name_az": "Ziyad Abbasov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2649937"
+  },
+  {
+   "wikidata": "Q12848415",
+   "name_az": "Zəki İslam",
+   "born": "1939",
+   "died": "2018",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q1024597"
+  },
+  {
+   "wikidata": "Q16371177",
+   "name_az": "Məmmədəli Balayev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "İncəsənət",
+   "village": "Q2649937"
+  },
+  {
+   "wikidata": "Q16379267",
+   "name_az": "Ənvər Bayramov",
+   "born": "1939",
+   "died": "2015",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q766506"
+  },
+  {
+   "wikidata": "Q12844068",
+   "name_az": "Pənah Qurbanov",
+   "born": "1940",
+   "died": "2011",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2530813"
+  },
+  {
+   "wikidata": "Q12848096",
+   "name_az": "Yunus Məmmədli",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2503739"
+  },
+  {
+   "wikidata": "Q16377666",
+   "name_az": "İsa Qurbanov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024597"
+  },
+  {
+   "wikidata": "Q12837118",
+   "name_az": "Aşıq Fətulla",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2643326"
+  },
+  {
+   "wikidata": "Q111669071",
+   "name_az": "Murad Aşurov",
+   "born": "1941",
+   "died": "2017",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q745934"
+  },
+  {
+   "wikidata": "Q794773",
+   "name_az": "Sərraf Şiruyə",
+   "born": "1942",
+   "died": "2015",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q12839024",
+   "name_az": "Eldar İsmayıl",
+   "born": "1942",
+   "died": "2021",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q1024539"
+  },
+  {
+   "wikidata": "Q12845362",
+   "name_az": "Sabir Vəliyev",
+   "born": "1942",
+   "died": "2020",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2503739"
+  },
+  {
+   "wikidata": "Q16364959",
+   "name_az": "Ayvaz Xələfli",
+   "born": "1942",
+   "died": "2026",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024597"
+  },
+  {
+   "wikidata": "Q16370566",
+   "name_az": "Mustafa Əliyev",
+   "born": "1942",
+   "died": "2011",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024602"
+  },
+  {
+   "wikidata": "Q122855561",
+   "name_az": "Nurəddin Mustafayev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q2672989"
+  },
+  {
+   "wikidata": "Q16376635",
+   "name_az": "Zakir Sərdarov",
+   "born": "1943",
+   "died": "1999",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q554466"
+  },
+  {
+   "wikidata": "Q50809162",
+   "name_az": "Ələddin Şamilov",
+   "born": "1943",
+   "died": "2024",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2535511"
+  },
+  {
+   "wikidata": "Q4200424",
+   "name_az": "Nəriman İmranov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q930125"
+  },
+  {
+   "wikidata": "Q12845370",
+   "name_az": "Sabir Əliyev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024602"
+  },
+  {
+   "wikidata": "Q55202816",
+   "name_az": "Tofiq Hüseynzadə",
+   "born": "1946",
+   "died": "2006",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q2672981"
+  },
+  {
+   "wikidata": "Q4279848",
+   "name_az": "İsmayıl Məmmədli",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2649962"
+  },
+  {
+   "wikidata": "Q16374834",
+   "name_az": "Tahir İbrahimov",
+   "born": "1946",
+   "died": "2025",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024597"
+  },
+  {
+   "wikidata": "Q20557808",
+   "name_az": "Elbrus Cəfərov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q739670"
+  },
+  {
+   "wikidata": "Q4064363",
+   "name_az": "Əhliman Əmiraslanov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q745934"
+  },
+  {
+   "wikidata": "Q12840167",
+   "name_az": "Hacı Əli Məmmədov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Mühəndis",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q23692172",
+   "name_az": "Ələddin Allahverdiyev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2649937"
+  },
+  {
+   "wikidata": "Q12847148",
+   "name_az": "Vaqif Hüseynov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q1024539"
+  },
+  {
+   "wikidata": "Q16376825",
+   "name_az": "Ziyəddin Məhərrəmov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2535511"
+  },
+  {
+   "wikidata": "Q31291900",
+   "name_az": "Qurban Namazov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Mühəndis",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q4073063",
+   "name_az": "Ələddin Əhmədov",
+   "born": "1948",
+   "died": "2014",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2650143"
+  },
+  {
+   "wikidata": "Q16378881",
+   "name_az": "Əli Şamil",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2649950"
+  },
+  {
+   "wikidata": "Q58683967",
+   "name_az": "Vidadi Musayev",
+   "born": "1948",
+   "died": "2018",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2643326"
+  },
+  {
+   "wikidata": "Q61122297",
+   "name_az": "Rafiq Hüseynzadə",
+   "born": "1948",
+   "died": "1971",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q2672981"
+  },
+  {
+   "wikidata": "Q12842534",
+   "name_az": "Məcnun Göyçəli",
+   "born": "1949",
+   "died": "2021",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q766506"
+  },
+  {
+   "wikidata": "Q136816664",
+   "name_az": "Zeynəb Quliyeva",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q4279860",
+   "name_az": "Rasim Məmmədov",
+   "born": "1950",
+   "died": "2026",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2643326"
+  },
+  {
+   "wikidata": "Q12843202",
+   "name_az": "Nazim Veysov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q2650143"
+  },
+  {
+   "wikidata": "Q55199696",
+   "name_az": "Süleyman Allahverdiyev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024554"
+  },
+  {
+   "wikidata": "Q12836336",
+   "name_az": "Azər Kərimov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q20562165",
+   "name_az": "Nəsib Quliyev",
+   "born": "1951",
+   "died": "2024",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2422901"
+  },
+  {
+   "wikidata": "Q31309754",
+   "name_az": "Aslan İsmayılov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q1024602"
+  },
+  {
+   "wikidata": "Q55698773",
+   "name_az": "Yusif Sevdimalıyev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q1024554"
+  },
+  {
+   "wikidata": "Q1099741",
+   "name_az": "Əvəz Ələkbərov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024597"
+  },
+  {
+   "wikidata": "Q4204114",
+   "name_az": "Hüseyn İsmayılov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024539"
+  },
+  {
+   "wikidata": "Q16367665",
+   "name_az": "Firudin Qəmbər Saleh",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q2422901"
+  },
+  {
+   "wikidata": "Q16378721",
+   "name_az": "Əli Allahverdiyev",
+   "born": "1952",
+   "died": "2021",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024597"
+  },
+  {
+   "wikidata": "Q4073064",
+   "name_az": "Əli Əhmədov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q2672995"
+  },
+  {
+   "wikidata": "Q12846889",
+   "name_az": "Tərlan Göyçəli",
+   "born": "1953",
+   "died": "2001",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q1024552"
+  },
+  {
+   "wikidata": "Q16374724",
+   "name_az": "Sərdar Kərimov",
+   "born": "1954",
+   "died": "2003",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2649937"
+  },
+  {
+   "wikidata": "Q16377150",
+   "name_az": "İbrahim Bayramov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024548"
+  },
+  {
+   "wikidata": "Q20559716",
+   "name_az": "Həsən Həsənov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Jurnalist",
+   "village": "Q1024715"
+  },
+  {
+   "wikidata": "Q134511161",
+   "name_az": "Siyasət Alıyev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Hüquqşünas",
+   "village": "Q2650149"
+  },
+  {
+   "wikidata": "Q108743553",
+   "name_az": "Məhəmməd Kərimov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Həkim",
+   "village": "Q1024715"
+  },
+  {
+   "wikidata": "Q12837128",
+   "name_az": "Aşıq Nuriddin",
+   "born": "1956",
+   "died": "2017",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q16368535",
+   "name_az": "Hafiz Hacıyev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q745934"
+  },
+  {
+   "wikidata": "Q16375491",
+   "name_az": "Vaqif Abdullayev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q2422901"
+  },
+  {
+   "wikidata": "Q16372739",
+   "name_az": "Qələndər Canbaxışov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Həkim",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q16365397",
+   "name_az": "Babək Göyüş",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Yazıçı",
+   "village": "Q1024602"
+  },
+  {
+   "wikidata": "Q4134058",
+   "name_az": "Məlahət İbrahimqızı",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q766506"
+  },
+  {
+   "wikidata": "Q2079809",
+   "name_az": "Xələf Xələfov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q1024597"
+  },
+  {
+   "wikidata": "Q12850009",
+   "name_az": "Əli Bayramov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q930125"
+  },
+  {
+   "wikidata": "Q20564868",
+   "name_az": "İsmət Əliyev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Hərbçi",
+   "village": "Q1024602"
+  },
+  {
+   "wikidata": "Q55706076",
+   "name_az": "Arif Babayev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024554"
+  },
+  {
+   "wikidata": "Q19368372",
+   "name_az": "Almaz Ülvi",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2649937"
+  },
+  {
+   "wikidata": "Q110747528",
+   "name_az": "Aşıq Bəhmən Kazımov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q1024715"
+  },
+  {
+   "wikidata": "Q116650650",
+   "name_az": "Rüstəm Dastanoğlu",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Yazıçı",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q12839732",
+   "name_az": "Fərrux Rüstəmov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024597"
+  },
+  {
+   "wikidata": "Q4406550",
+   "name_az": "Arzu Səmədbəyli",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q2649959"
+  },
+  {
+   "wikidata": "Q18427879",
+   "name_az": "Salman Vilayətoğlu",
+   "born": "1962",
+   "died": "2009",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Yazıçı",
+   "village": "Q2649943"
+  },
+  {
+   "wikidata": "Q61122049",
+   "name_az": "Tanrıverdi Mustafayev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024593"
+  },
+  {
+   "wikidata": "Q113470428",
+   "name_az": "Zahid Şərifov",
+   "born": "1962",
+   "died": "2022",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q766506"
+  },
+  {
+   "wikidata": "Q18427814",
+   "name_az": "Nuru Bayramov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2643326"
+  },
+  {
+   "wikidata": "Q12839423",
+   "name_az": "Faiq Şabanov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q2672984"
+  },
+  {
+   "wikidata": "Q12839655",
+   "name_az": "Füzuli Sabiroğlu",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "İncəsənət",
+   "village": "Q766506"
+  },
+  {
+   "wikidata": "Q16373861",
+   "name_az": "Sahib Alıyev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Jurnalist",
+   "village": "Q2422901"
+  },
+  {
+   "wikidata": "Q20561755",
+   "name_az": "Natiq Əliyev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Hərbçi",
+   "village": "Q1024602"
+  },
+  {
+   "wikidata": "Q12837103",
+   "name_az": "Aşıq Arzuman",
+   "born": "1966",
+   "died": "2010",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q12847147",
+   "name_az": "Vaqif Kərim",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q1024715"
+  },
+  {
+   "wikidata": "Q55203468",
+   "name_az": "Şahrəddin Əsgərov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024715"
+  },
+  {
+   "wikidata": "Q12837117",
+   "name_az": "Aşıq Firudin",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Aşıq",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q12835906",
+   "name_az": "Aqil Səmədbəyli",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q2649959"
+  },
+  {
+   "wikidata": "Q110105361",
+   "name_az": "Qədir Nəsibov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q1024597"
+  },
+  {
+   "wikidata": "Q4054583",
+   "name_az": "Şövqiyar Abdullayev",
+   "born": "1969",
+   "died": "1992",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Milli Qəhrəman",
+   "village": "Q2643326"
+  },
+  {
+   "wikidata": "Q13534527",
+   "name_az": "Şahvələd Çobanoğlu",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Jurnalist",
+   "village": "Q1024597"
+  },
+  {
+   "wikidata": "Q16377102",
+   "name_az": "Ülvi Bünyadzadə",
+   "born": "1969",
+   "died": "1990",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Şair",
+   "village": "Q2649937"
+  },
+  {
+   "wikidata": "Q12841891",
+   "name_az": "Mikayıl Abbasov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Mühəndis",
+   "village": "Q1024597"
+  },
+  {
+   "wikidata": "Q12850391",
+   "name_az": "Əvəz Zeynallı",
+   "born": "1970",
+   "died": "2026",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Jurnalist",
+   "village": "Q1024539"
+  },
+  {
+   "wikidata": "Q16364113",
+   "name_az": "Abbasəli Abbasəliyev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024539"
+  },
+  {
+   "wikidata": "Q23685112",
+   "name_az": "Ramiz Bayramov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q2649959"
+  },
+  {
+   "wikidata": "Q4131534",
+   "name_az": "Etibar Hacıyev",
+   "born": "1971",
+   "died": "1992",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Milli Qəhrəman",
+   "village": "Q745934"
+  },
+  {
+   "wikidata": "Q16367132",
+   "name_az": "Elşad Nəsirov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Hərbçi",
+   "village": "Q545527"
+  },
+  {
+   "wikidata": "Q99070922",
+   "name_az": "Elman  Paşayev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Hüquqşünas",
+   "village": "Q930125"
+  },
+  {
+   "wikidata": "Q4409619",
+   "name_az": "Mehman Qəzənfər oğlu Sayadov",
+   "born": "1972",
+   "died": "1992",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Milli Qəhrəman",
+   "village": "Q2650149"
+  },
+  {
+   "wikidata": "Q16377921",
+   "name_az": "Şahin Qurbanov",
+   "born": "1972",
+   "died": "1994",
+   "living": false,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q2649943"
+  },
+  {
+   "wikidata": "Q12836313",
+   "name_az": "Azay Kazımov",
+   "born": "1973",
+   "died": "1994",
+   "living": false,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q745934"
+  },
+  {
+   "wikidata": "Q20558125",
+   "name_az": "Elçin Süleymanov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q930125"
+  },
+  {
+   "wikidata": "Q129825",
+   "name_az": "Könül Bünyadzadə",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q745934"
+  },
+  {
+   "wikidata": "Q12844163",
+   "name_az": "Qalib İmanov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Həkim",
+   "village": "Q2535511"
+  },
+  {
+   "wikidata": "Q51037460",
+   "name_az": "Tofiq Hüseynov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Hərbçi",
+   "village": "Q1024715"
+  },
+  {
+   "wikidata": "Q16378212",
+   "name_az": "Şəfa Məmmədova",
+   "born": "1975",
+   "died": "2005",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "İncəsənət",
+   "village": "Q1024560"
+  },
+  {
+   "wikidata": "Q124607779",
+   "name_az": "Rizvan Nabiyev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q2639861"
+  },
+  {
+   "wikidata": "Q16372836",
+   "name_az": "Rafiq Bayramov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Həkim",
+   "village": "Q2536508"
+  },
+  {
+   "wikidata": "Q20650422",
+   "name_az": "Üzeyir Novruzov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": null,
+   "village": "Q2649943"
+  },
+  {
+   "wikidata": "Q136324501",
+   "name_az": "Qabil Sayadov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "İdman",
+   "village": "Q2650149"
+  },
+  {
+   "wikidata": "Q28973625",
+   "name_az": "Ramin Həsənov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q1024548"
+  },
+  {
+   "wikidata": "Q12844822",
+   "name_az": "Radik İsmayılov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Jurnalist",
+   "village": "Q2643326"
+  },
+  {
+   "wikidata": "Q130281441",
+   "name_az": "Qaya Məmmədov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q745934"
+  },
+  {
+   "wikidata": "Q97314519",
+   "name_az": "Ramin Bayramlı",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Alim",
+   "village": "Q1024548"
+  },
+  {
+   "wikidata": "Q73017523",
+   "name_az": "Elnur Rzayev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q2422901"
+  },
+  {
+   "wikidata": "Q16366814",
+   "name_az": "Elməddin Cəfərov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "İncəsənət",
+   "village": "Q745934"
+  },
+  {
+   "wikidata": "Q55199727",
+   "name_az": "Talıb Tale",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "İncəsənət",
+   "village": "Q2530813"
+  },
+  {
+   "wikidata": "Q4849417",
+   "name_az": "Bəxtiyar Hacıyev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q745934"
+  },
+  {
+   "wikidata": "Q110146625",
+   "name_az": "Məhərrəm İbrahimov",
+   "born": "1982",
+   "died": "2021",
+   "living": false,
+   "death_unknown": false,
+   "occupation": "Jurnalist",
+   "village": "Q1024715"
+  },
+  {
+   "wikidata": "Q16371462",
+   "name_az": "Naqif Həmzəyev",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "Dövlət xadimi",
+   "village": "Q2643326"
+  },
+  {
+   "wikidata": "Q123684680",
+   "name_az": "Ruhin İsmayılov",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "İncəsənət",
+   "village": "Q2643326"
+  },
+  {
+   "wikidata": "Q94677923",
+   "name_az": "Gülyanə Güvəndiyeva",
+   "born": null,
+   "died": null,
+   "living": true,
+   "death_unknown": false,
+   "occupation": "İdman",
+   "village": "Q39542"
+  }
+ ],
+ "family_trees": [
+  {
+   "village": "Q2530813",
+   "root": {
+    "n": "Şair Alməmməd",
+    "b": "1800",
+    "d": "1868",
+    "v": "Q2530813",
+    "c": [
+     {
+      "n": "Aşıq Ələsgər",
+      "b": "1821",
+      "d": "1926",
+      "v": "Q2530813",
+      "c": [
+       {
+        "n": "Şair Bəşir",
+        "b": "1867",
+        "d": "1934",
+        "v": "",
+        "c": []
+       },
+       {
+        "n": "Şair Əbdüləzim",
+        "b": "1873",
+        "d": "1943",
+        "v": "Q2530813",
+        "c": []
+       },
+       {
+        "n": "Aşıq Talıb",
+        "b": "1877",
+        "d": "1979",
+        "v": "Q2530813",
+        "c": [
+         {
+          "n": "İslam Ələsgər",
+          "b": "1925",
+          "d": "2014",
+          "v": "Q2530813",
+          "c": []
+         },
+         {
+          "n": "Haqverdi Talıboğlu",
+          "b": "1930",
+          "d": "2018",
+          "v": "",
+          "c": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "n": "Çoban Məhəmməd",
+      "b": "1857",
+      "d": "1937",
+      "v": "Q2530813",
+      "c": []
+     }
+    ]
+   }
+  },
+  {
+   "village": "Q2536508",
+   "root": {
+    "n": "Məşədi Qasım",
+    "b": "1863",
+    "d": "1921",
+    "v": "Q2536508",
+    "c": [
+     {
+      "n": "Qəmgin Fəzi",
+      "b": "1914",
+      "d": "2000",
+      "v": "Q2536508",
+      "c": [
+       {
+        "n": "Azər Kərimov",
+        "b": "",
+        "d": "",
+        "v": "Q2536508",
+        "c": []
+       },
+       {
+        "n": "Yasif Kərimov",
+        "b": "1973",
+        "d": "1992",
+        "v": "",
+        "c": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "village": "Q2536508",
+   "root": {
+    "n": "Başxanım Şəfiqızı",
+    "b": "1880",
+    "d": "1958",
+    "v": "Q2536508",
+    "c": [
+     {
+      "n": "Həsən Xəyallı",
+      "b": "1902",
+      "d": "1966",
+      "v": "",
+      "c": [
+       {
+        "n": "Sərraf Şiruyə",
+        "b": "1942",
+        "d": "2015",
+        "v": "Q2536508",
+        "c": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "village": "Q2650158",
+   "root": {
+    "n": "Aşıq Vəli",
+    "b": "1854",
+    "d": "1929",
+    "v": "Q2650158",
+    "c": [
+     {
+      "n": "Aşıq Oruc",
+      "b": "1920",
+      "d": "1976",
+      "v": "Q2650158",
+      "c": [
+       {
+        "n": "İsmayıl Məmmədli",
+        "b": "",
+        "d": "",
+        "v": "Q2649962",
+        "c": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "village": "Q745934",
+   "root": {
+    "n": "Təmkin",
+    "b": "1925",
+    "d": "2014",
+    "v": "Q745934",
+    "c": [
+     {
+      "n": "Aydın Mirzəzadə",
+      "b": "",
+      "d": "",
+      "v": "",
+      "c": []
+     }
+    ]
+   }
+  },
+  {
+   "village": "Q745934",
+   "root": {
+    "n": "Tapdıq Əmiraslanov",
+    "b": "1918",
+    "d": "1976",
+    "v": "Q745934",
+    "c": [
+     {
+      "n": "Əhliman Əmiraslanov",
+      "b": "",
+      "d": "",
+      "v": "Q745934",
+      "c": []
+     }
+    ]
+   }
+  },
+  {
+   "village": "Q2649959",
+   "root": {
+    "n": "Aşıq Şirin",
+    "b": "1847",
+    "d": "1940",
+    "v": "Q2649959",
+    "c": [
+     {
+      "n": "Aşıq İdris",
+      "b": "1894",
+      "d": "1945",
+      "v": "Q2649959",
+      "c": []
+     }
+    ]
+   }
+  },
+  {
+   "village": "Q2536508",
+   "root": {
+    "n": "Qələndər Canbaxışov",
+    "b": "",
+    "d": "",
+    "v": "Q2536508",
+    "c": [
+     {
+      "n": "Turab Canbaxışov",
+      "b": "",
+      "d": "",
+      "v": "",
+      "c": []
+     }
+    ]
+   }
+  },
+  {
+   "village": "Q2649937",
+   "root": {
+    "n": "Qəşəm Aslanov",
+    "b": "1934",
+    "d": "1984",
+    "v": "Q2649937",
+    "c": [
+     {
+      "n": "Xəzər Aslanov",
+      "b": "",
+      "d": "",
+      "v": "",
+      "c": []
+     }
+    ]
+   }
+  },
+  {
+   "village": "Q2643326",
+   "root": {
+    "n": "Xəstə Bayraməli",
+    "b": "1899",
+    "d": "1952",
+    "v": "Q2643326",
+    "c": [
+     {
+      "n": "Maşallah Xudubəyli",
+      "b": "1950",
+      "d": "2017",
+      "v": "",
+      "c": []
+     }
+    ]
+   }
+  },
+  {
+   "village": "Q2643326",
+   "root": {
+    "n": "Talıb Musayev",
+    "b": "1908",
+    "d": "2005",
+    "v": "Q2643326",
+    "c": [
+     {
+      "n": "Maksim Musayev",
+      "b": "1938",
+      "d": "2021",
+      "v": "Q2643326",
+      "c": []
+     }
+    ]
+   }
+  },
+  {
+   "village": "Q1024715",
+   "root": {
+    "n": "Əli İbrahimov",
+    "b": "1913",
+    "d": "1990",
+    "v": "",
+    "c": [
+     {
+      "n": "Məhərrəm İbrahimov",
+      "b": "1982",
+      "d": "2021",
+      "v": "Q1024715",
+      "c": []
+     }
+    ]
+   }
+  },
+  {
+   "village": "Q2536508",
+   "root": {
+    "n": "Hacı Əli Məmmədov",
+    "b": "",
+    "d": "",
+    "v": "Q2536508",
+    "c": [
+     {
+      "n": "Sahib Məmmədov",
+      "b": "",
+      "d": "",
+      "v": "",
+      "c": []
+     }
+    ]
+   }
+  },
+  {
+   "village": "Q2672981",
+   "root": {
+    "n": "Tofiq Hüseynzadə",
+    "b": "1946",
+    "d": "2006",
+    "v": "Q2672981",
+    "c": [
+     {
+      "n": "Mehdi Hüseynzadə",
+      "b": "",
+      "d": "",
+      "v": "",
+      "c": []
+     }
+    ]
+   }
+  },
+  {
+   "village": "Q2643326",
+   "root": {
+    "n": "Yusif Bayramov",
+    "b": "1929",
+    "d": "2013",
+    "v": "",
+    "c": [
+     {
+      "n": "Nuru Bayramov",
+      "b": "",
+      "d": "",
+      "v": "Q2643326",
+      "c": []
+     }
+    ]
+   }
+  },
+  {
+   "village": "Q1024548",
+   "root": {
+    "n": "Hüseyn Əhmədov",
+    "b": "1926",
+    "d": "2020",
+    "v": "Q1024548",
+    "c": [
+     {
+      "n": "Hümeyir Əhmədov",
+      "b": "",
+      "d": "",
+      "v": "",
+      "c": []
+     }
+    ]
+   }
+  },
+  {
+   "village": "Q1024597",
+   "root": {
+    "n": "Abbas Vəfadağlı",
+    "b": "1929",
+    "d": "2026",
+    "v": "Q1024597",
+    "c": [
+     {
+      "n": "İlqar Mazanov",
+      "b": "",
+      "d": "",
+      "v": "",
+      "c": []
+     }
+    ]
+   }
+  }
+ ]
+}

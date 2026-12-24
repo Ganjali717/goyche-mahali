@@ -1,0 +1,8 @@
+SELECT ?s ?az ?hy ?en ?c ?art (GROUP_CONCAT(DISTINCT CONCAT(STR(?pop),"@",STR(YEAR(?d)));separator=";") AS ?pops) (GROUP_CONCAT(DISTINCT ?alt;separator=";") AS ?alts) WHERE {
+ SERVICE wikibase:box { ?s wdt:P625 ?c . bd:serviceParam wikibase:cornerSouthWest "Point(44.80 39.98)"^^geo:wktLiteral ; wikibase:cornerNorthEast "Point(46.02 40.78)"^^geo:wktLiteral . }
+ ?s wdt:P31/wdt:P279* wd:Q486972 .
+ OPTIONAL{?s rdfs:label ?az FILTER(LANG(?az)="az")} OPTIONAL{?s rdfs:label ?hy FILTER(LANG(?hy)="hy")} OPTIONAL{?s rdfs:label ?en FILTER(LANG(?en)="en")}
+ OPTIONAL{?s skos:altLabel ?alt FILTER(LANG(?alt)="az")}
+ OPTIONAL{?s p:P1082 ?st . ?st ps:P1082 ?pop . OPTIONAL{?st pq:P585 ?d}}
+ OPTIONAL{?art schema:about ?s ; schema:isPartOf <https://az.wikipedia.org/>}
+} GROUP BY ?s ?az ?hy ?en ?c ?art
