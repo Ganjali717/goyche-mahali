@@ -1,0 +1,178 @@
+name: Deploy
+
+# main: проверки, образы, staging. Тег vX.Y.Z: те же самые образы, prod после ручного «да».
+# Пока переменные STAGING_DEPLOY и PROD_DEPLOY не равны on, деплой пропускается.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref_type }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  REPO: ghcr.io/ganjali717/goyche-mahali
+
+jobs:
+  ci:
+    name: Проверки
+    if: github.ref_type == 'branch'
+    uses: ./.github/workflows/ci.yml
+
+  detect:
+    name: Какие образы собирать
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      images: ${{ steps.t.outputs.images }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: t
+        run: infra/ci/targets.sh | grep '^images=' >>"$GITHUB_OUTPUT"
+
+  build:
+    name: Образ ${{ matrix.app }} (${{ matrix.runner.arch }})
+    needs: detect
+    if: needs.detect.outputs.images != '[]'
+    strategy:
+      matrix:
+        app: ${{ fromJSON(needs.detect.outputs.images) }}
+        runner:
+          - { os: ubuntu-24.04, arch: amd64 }
+          - { os: ubuntu-24.04-arm, arch: arm64 }
+    runs-on: ${{ matrix.runner.os }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    env:
+      APP: ${{ matrix.app }}
+      ARCH: ${{ matrix.runner.arch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - run: |
+          file=$APP/Dockerfile
+          [[ -f $file ]] || file=infra/$file
+          docker buildx build -f "$file" --provenance=false --push \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            -t "$REPO/$APP:sha-$GITHUB_SHA-$ARCH" .
+
+  # Общая метка появляется, только если собрались все образы и прошли все проверки.
+  publish:
+    name: Публикация sha-…
+    needs: [ci, detect, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      packages: write
+    steps:
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - env:
+          IMAGES: ${{ needs.detect.outputs.images }}
+          READY: ${{ vars.STAGING_DEPLOY }}
+        run: |
+          for app in $(jq -r '.[]' <<<"$IMAGES"); do
+            docker buildx imagetools create -t "$REPO/$app:sha-$GITHUB_SHA" \
+              "$REPO/$app:sha-$GITHUB_SHA-amd64" "$REPO/$app:sha-$GITHUB_SHA-arm64"
+          done
+          if [[ $READY != on ]]; then
+            echo "::warning::Деплой на staging ПРОПУЩЕН: переменная STAGING_DEPLOY не равна on. Образы опубликованы"
+            echo "⚠️ Деплой на staging пропущен, образы опубликованы" >>"$GITHUB_STEP_SUMMARY"
+          fi
+
+  staging:
+    name: Staging
+    needs: publish
+    if: vars.STAGING_DEPLOY == 'on'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: staging
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: infra/deploy/ci-ssh.sh "$GITHUB_SHA"
+
+  release:
+    name: Проверка тега
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      packages: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - env:
+          READY: ${{ vars.PROD_DEPLOY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ $GITHUB_REF_NAME =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Тег должен быть вида vX.Y.Z"; exit 1; }
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::Этого коммита нет в main"; exit 1; }
+          for app in backend frontend clamav; do
+            # Тот же образ, что работал на staging, а не новая сборка.
+            docker buildx imagetools create -t "$REPO/$app:$GITHUB_REF_NAME" "$REPO/$app:sha-$GITHUB_SHA" ||
+              { echo "::error::Нет образа $app для этого коммита: дождитесь сборки main"; exit 1; }
+          done
+          if [[ $READY != on ]]; then
+            echo "::warning::Деплой на prod ПРОПУЩЕН: переменная PROD_DEPLOY не равна on"
+            exit 0
+          fi
+          # Без этого правила GitHub выкатил бы prod без вопроса.
+          gh api "repos/$GITHUB_REPOSITORY/environments/production" \
+            --jq '[.protection_rules[]? | select(.type == "required_reviewers")] | length' | grep -qx '[1-9][0-9]*' ||
+            { echo "::error::У окружения production нет Required reviewers, без ручного подтверждения prod не обновляем"; exit 1; }
+
+  prod:
+    name: Prod
+    needs: release
+    if: vars.PROD_DEPLOY == 'on'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: infra/deploy/ci-ssh.sh "$GITHUB_REF_NAME"

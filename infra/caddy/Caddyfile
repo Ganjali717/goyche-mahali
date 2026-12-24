@@ -1,6 +1,8 @@
 # Единая точка входа: одинаково в разработке, staging и prod.
 #   API_UPSTREAM, WEB_UPSTREAM   адреса приложения внутри сети
 #   HSTS                         значение заголовка, пусто в разработке
+#   ROBOTS                       X-Robots-Tag, на staging noindex
+#   UPSTREAM_WAIT                сколько ждать приложение, пока оно перезапускается
 {
 	admin off
 	auto_https off
@@ -55,6 +57,8 @@
 
 	@nohsts expression `"{$HSTS}" == ""`
 	header @nohsts -Strict-Transport-Security
+	@robots expression `"{$ROBOTS}" != ""`
+	header @robots X-Robots-Tag "{$ROBOTS}"
 
 	# Проверки наружу не нужны никому, кроме мониторинга на самом сервере.
 	@internal path /readyz /metrics /debug/*
@@ -71,6 +75,8 @@
 		reverse_proxy {$API_UPSTREAM:api:8080} {
 			header_up X-Real-IP {client_ip}
 			header_up X-Forwarded-For {client_ip}
+			lb_try_duration {$UPSTREAM_WAIT:0s}
+			lb_try_interval 300ms
 		}
 	}
 
@@ -78,6 +84,8 @@
 		reverse_proxy {$WEB_UPSTREAM:web:3000} {
 			header_up X-Real-IP {client_ip}
 			header_up X-Forwarded-For {client_ip}
+			lb_try_duration {$UPSTREAM_WAIT:0s}
+			lb_try_interval 300ms
 		}
 	}
 

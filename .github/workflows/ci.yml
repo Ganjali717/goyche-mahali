@@ -2,8 +2,7 @@ name: CI
 
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_call: # для main его вызывает deploy.yml
 
 # Секретов этот workflow не использует: PR из форка их не увидит.
 permissions:
@@ -72,6 +71,25 @@ jobs:
           persist-credentials: false
       - run: infra/dev/smoke.sh --clamav
 
+  deploy:
+    name: Деплой на ВМ с SELinux
+    needs: detect
+    if: contains(needs.detect.outputs.images, 'backend') && contains(needs.detect.outputs.images, 'frontend')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends qemu-system-x86 qemu-utils genisoimage
+          sudo chmod 0666 /dev/kvm
+          docker buildx build -q -f backend/Dockerfile -t goyce-backend:dev --load .
+          docker buildx build -q -f frontend/Dockerfile -t goyce-frontend:dev --load .
+          docker buildx build -q -f infra/clamav/Dockerfile -t goyce-clamav:dev --load .
+      - run: infra/deploy/test/vm.sh
+
   cloudflare:
     name: Cloudflare и Worker
     runs-on: ubuntu-24.04
@@ -90,6 +108,17 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: test/ingress_test.sh
+
+  clamav:
+    name: Посредник ClamAV
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/toolchain
+      - run: cd infra/clamav && go vet ./... && golangci-lint run ./... && go test -race -count=1 ./...
 
   bootstrap:
     name: Сервер, Rocky Linux 10 ARM64
@@ -238,7 +267,9 @@ jobs:
       - name: Сборка
         run: |
           mkdir -p "$RUNNER_TEMP/image"
-          docker buildx build -f "$APP/Dockerfile" -t "goyce-$APP:ci" \
+          file=$APP/Dockerfile
+          [[ -f $file ]] || file=infra/$file
+          docker buildx build -f "$file" -t "goyce-$APP:ci" \
             --output "type=docker,dest=$RUNNER_TEMP/image/$APP.tar" \
             .
           docker load -i "$RUNNER_TEMP/image/$APP.tar"
@@ -249,7 +280,7 @@ jobs:
   gate:
     name: CI
     if: ${{ always() }}
-    needs: [detect, infra, stack, bootstrap, vm, cloudflare, lint, test, build, e2e, images]
+    needs: [detect, infra, stack, bootstrap, vm, cloudflare, clamav, deploy, lint, test, build, e2e, images]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

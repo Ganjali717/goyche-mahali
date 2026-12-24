@@ -28,6 +28,8 @@ want "$out" build=true
 want "$out" test=false # присваивание не цель
 want "$out" e2e=false  # .PHONY не цель
 want "$out" 'images=["backend"]'
+mkdir -p infra/clamav && touch infra/clamav/Dockerfile
+want "$("$here/targets.sh" 2>/dev/null)" 'images=["backend","clamav"]'
 
 git add -A && git commit -qm base
 printf 'build:\n\ttrue\n' >Makefile
