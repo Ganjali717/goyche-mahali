@@ -1,0 +1,22 @@
+name: Go и Node
+description: Ставит Go по backend/go.mod, Node и зависимости по lock-файлам, если они есть
+runs:
+  using: composite
+  steps:
+    - if: hashFiles('backend/go.mod') != ''
+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      with:
+        go-version-file: backend/go.mod
+        cache-dependency-path: backend/go.sum
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 24
+        package-manager-cache: false
+    - shell: bash
+      run: |
+        for d in . frontend e2e; do
+          [[ -f $d/package-lock.json ]] || continue
+          echo "::group::npm ci в $d"
+          npm ci --prefix "$d" --no-audit --no-fund
+          echo "::endgroup::"
+        done

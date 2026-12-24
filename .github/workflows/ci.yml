@@ -1,0 +1,187 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Секретов этот workflow не использует: PR из форка их не увидит.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  detect:
+    name: Что уже можно проверить
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      lint: ${{ steps.t.outputs.lint }}
+      test: ${{ steps.t.outputs.test }}
+      build: ${{ steps.t.outputs.build }}
+      e2e: ${{ steps.t.outputs.e2e }}
+      images: ${{ steps.t.outputs.images }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: t
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # Первый push ветки приходит с нулевым before: сравнивать не с чем.
+          [[ $BASE =~ ^0+$ ]] && BASE=
+          infra/ci/targets.sh "$BASE" | tee -a "$GITHUB_OUTPUT"
+
+  infra:
+    name: Инфраструктура и секреты
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: infra/ci/check.sh shell
+      - if: ${{ !cancelled() }}
+        run: infra/ci/check.sh actions
+      - if: ${{ !cancelled() }}
+        run: infra/ci/check.sh dockerfiles
+      - if: ${{ !cancelled() }}
+        run: infra/ci/check.sh secrets
+      - if: ${{ !cancelled() }}
+        run: infra/ci/check.sh deps
+      - if: ${{ !cancelled() }}
+        run: infra/ci/check.sh selftest
+
+  lint:
+    name: make lint
+    needs: detect
+    if: needs.detect.outputs.lint == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/toolchain
+      - run: make lint
+
+  test:
+    name: make test
+    needs: detect
+    if: needs.detect.outputs.test == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services: &postgres
+      postgres:
+        image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+        env:
+          POSTGRES_USER: goyce
+          POSTGRES_HOST_AUTH_METHOD: trust # одноразовая база внутри раннера, пароля нет
+          POSTGRES_DB: goyce_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U goyce -d goyce_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env: &testenv
+      APP_ENV: development
+      DATABASE_URL: postgres://goyce@localhost:5432/goyce_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/toolchain
+      - run: make test
+
+  build:
+    name: make build
+    needs: detect
+    if: needs.detect.outputs.build == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/toolchain
+      - run: make build
+
+  e2e:
+    name: make e2e
+    needs: detect
+    if: needs.detect.outputs.e2e == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services: *postgres
+    env: *testenv
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/toolchain
+      - run: make e2e
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-report
+          path: |
+            **/playwright-report/
+            **/test-results/
+            !**/node_modules/**
+          if-no-files-found: ignore
+          retention-days: 7
+
+  images:
+    name: Образ ${{ matrix.app }} (${{ matrix.runner.arch }})
+    needs: detect
+    if: needs.detect.outputs.images != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.detect.outputs.images) }}
+        # Сервер на ARM64, поэтому образ собирается на настоящем ARM64, не в эмуляции.
+        runner:
+          - { os: ubuntu-24.04, arch: amd64 }
+          - { os: ubuntu-24.04-arm, arch: arm64 }
+    runs-on: ${{ matrix.runner.os }}
+    timeout-minutes: 30
+    env:
+      APP: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Сборка
+        run: |
+          mkdir -p "$RUNNER_TEMP/image"
+          docker buildx build -f "$APP/Dockerfile" -t "goyce-$APP:ci" \
+            --output "type=docker,dest=$RUNNER_TEMP/image/$APP.tar" \
+            "$(infra/ci/build-context.sh "$APP")"
+          docker load -i "$RUNNER_TEMP/image/$APP.tar"
+          docker image inspect "goyce-$APP:ci" --format '{{.Architecture}} {{.Size}} байт, user={{.Config.User}}'
+      - name: Известные уязвимости с готовым исправлением
+        run: TOOL_MOUNT="$RUNNER_TEMP/image" infra/ci/tool.sh grype "docker-archive:/in/$APP.tar" --only-fixed --fail-on high
+
+  gate:
+    name: CI
+    if: ${{ always() }}
+    needs: [detect, infra, lint, test, build, e2e, images]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: infra/ci/gate.sh
