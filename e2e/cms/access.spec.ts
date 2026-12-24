@@ -102,9 +102,35 @@ test.describe('владелец', () => {
     await guest.getByRole('button', { name: 'Daxil ol' }).click();
     await expect(guest.getByRole('heading', { level: 1 })).toContainText(name);
 
-    // отключение закрывает доступ сразу
+    // смена своего пароля
+    const fresh = [...words.split(' '), 'yeni'].join(' ');
+    await guest.goto('/cms/profile');
+    await guest.getByLabel('İndiki parol').fill(words);
+    await guest.getByLabel('Yeni parol', { exact: true }).fill(fresh);
+    await guest.getByLabel('Yeni parolu təkrar yazın').fill(fresh);
+    await guest.getByRole('button', { name: 'Parolu saxla' }).click();
+    await toast(guest, 'Parol dəyişdi');
+
+    // телефон потерян: владелец сбрасывает код, человек настраивает его заново
     await dialog.getByRole('button', { name: 'Bağla' }).last().click();
     await page.reload();
+    await page.getByRole('button', { name: `Telefon itib: kodu sıfırla: ${name}` }).click();
+    await dialog.getByRole('button', { name: 'Telefon itib: kodu sıfırla' }).click();
+    await expect(dialog).toBeHidden();
+    await guest.goto('/cms');
+    await guest.getByLabel('E-poçt').fill(email);
+    await guest.getByLabel('Parol', { exact: true }).fill(fresh);
+    await guest.getByRole('button', { name: 'Davam et' }).click();
+    await guest.getByText('Kamera işləmir?').click();
+    const again = (await guest.locator('.secret').innerText()).replace(/\s/g, '');
+    expect(again).not.toBe(secret);
+    await guest.getByLabel('6 rəqəmli kod').fill(totp(again));
+    await guest.getByRole('button', { name: 'Yoxla və davam et' }).click();
+    await guest.getByLabel('Kodları saxladım').check();
+    await guest.getByRole('button', { name: 'İşə başla' }).click();
+    await expect(guest.getByRole('heading', { level: 1 })).toContainText(name);
+
+    // отключение закрывает доступ сразу
     await page.getByRole('button', { name: `Dəyiş: ${name}` }).click();
     await dialog.getByLabel('Daxil ola bilər').uncheck();
     await dialog.getByRole('button', { name: 'Yadda saxla' }).click();

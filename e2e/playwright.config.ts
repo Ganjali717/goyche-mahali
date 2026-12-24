@@ -28,5 +28,7 @@ export default defineConfig({
     // вход в CMS один на роль: код одноразовый, а число входов ограничено
     { name: 'cms-login', testMatch: 'cms/login.setup.ts' },
     { name: 'cms', testMatch: 'cms/*.spec.ts', dependencies: ['cms-login'] },
+    // меняет владельца, поэтому после всех
+    { name: 'cms-last', testMatch: 'cms/*.last.ts', dependencies: ['cms'] },
   ],
 });
