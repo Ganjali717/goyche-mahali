@@ -1137,6 +1137,7 @@ main {
 }
 .viewer-bar {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px 32px;
@@ -1151,6 +1152,7 @@ main {
 }
 .viewer-buttons {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
 }
