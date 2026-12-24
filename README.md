@@ -31,3 +31,14 @@ go run ./cmd/goyce admin create
 ```
 
 Сайт откроется на http://localhost:3000. Остальные цели: `make help`. Руководство редактора: [docs/OWNER-GUIDE.md](docs/OWNER-GUIDE.md).
+
+## Проверки в браузере
+
+`make e2e` проверяет сайт и CMS в Chromium. Для Firefox и WebKit (движок Safari) сначала `cd e2e && npx playwright install firefox webkit`, затем:
+
+```
+E2E_BROWSERS=firefox,webkit npx playwright test
+```
+
+- Firefox на компьютере без видеокарты рисует 3D только с экраном: `LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a npx playwright test`.
+- Вход в CMS в WebKit и Safari работает только по https, на `http://localhost` cookie входа не сохранится. Укажите адрес с https в `PUBLIC_URL` и `E2E_BASE_URL`.
