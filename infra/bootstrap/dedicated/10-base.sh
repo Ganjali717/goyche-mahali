@@ -6,7 +6,7 @@ source "$(dirname "$0")/../lib.sh"
 
 # curl бывает из пакета curl или curl-minimal, они исключают друг друга.
 command -v curl >/dev/null || ensure_packages curl
-ensure_packages tar gnupg2 jq openssl policycoreutils-python-utils chrony logrotate
+ensure_packages tar gnupg2 jq iproute openssl policycoreutils-python-utils chrony logrotate
 
 ensure_service chronyd.service
 

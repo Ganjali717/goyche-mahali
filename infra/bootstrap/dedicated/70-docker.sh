@@ -8,6 +8,7 @@ source "$(dirname "$0")/../lib.sh"
 # Публичный отпечаток с docs.docker.com, группами, как его печатают в документации.
 readonly SIGNER="060A 61C5 1B55 8A7F 742B 77AA C52F EB6B 621E 9F35"
 key=/etc/pki/rpm-gpg/RPM-GPG-KEY-docker
+ensure_packages gnupg2
 if [[ ! -s $key ]]; then
   tmp=$(mktemp)
   curl -fsSL --proto '=https' -o "$tmp" https://download.docker.com/linux/centos/gpg

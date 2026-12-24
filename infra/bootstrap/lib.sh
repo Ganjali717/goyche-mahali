@@ -11,6 +11,12 @@ changed() {
 warn() { echo "  внимание: $*" >&2; }
 die() { echo "  ОШИБКА: $*" >&2; exit 1; }
 
+# Контейнеры, которые не относятся к нашим compose-проектам goyce-mahali-*.
+foreign_containers() {
+  docker ps -a --format '{{.Names}}\t{{.Label "com.docker.compose.project"}}\t{{.Status}}' |
+    awk -F'\t' '$2 !~ /^goyce-mahali(-|$)/ { printf "%s (проект %s): %s\n", $1, ($2 == "" ? "без compose" : $2), $3 }'
+}
+
 # В контейнере нет своего ядра: часть настроек там проверить нельзя.
 in_container() { systemd-detect-virt --quiet --container; }
 

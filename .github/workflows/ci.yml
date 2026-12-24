@@ -89,7 +89,13 @@ jobs:
       - run: infra/bootstrap/test/run.sh
 
   vm:
-    name: Сервер, настоящая ВМ с SELinux
+    name: ВМ с SELinux, ${{ matrix.t.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        t:
+          - { name: общий сервер, run: infra/bootstrap/test/shared.sh }
+          - { name: свой сервер, run: infra/bootstrap/test/vm.sh }
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -100,7 +106,7 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q --no-install-recommends qemu-system-x86 qemu-utils genisoimage
           sudo chmod 0666 /dev/kvm
-      - run: infra/bootstrap/test/vm.sh
+      - run: ${{ matrix.t.run }}
 
   lint:
     name: make lint
