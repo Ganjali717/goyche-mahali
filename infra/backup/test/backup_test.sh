@@ -141,5 +141,11 @@ s3 test -f '/data/m-backups/media/masters/2026/şəkil 1.jpg' || die "удале
 s3 sh -c 'echo испорчен >"/data/m-masters/2026/şəkil 1.jpg"'
 if backup media >/dev/null 2>&1; then die "порча исходника не замечена"; fi
 [[ $(s3 stat -c %s '/data/m-backups/media/masters/2026/şəkil 1.jpg') == 300000 ]] || die "порча исходника затёрла копию"
-ok "медиа: копия полная, удаление и порча источника её не трогают"
+# Медиатека пропала: копия возвращает всё, а то, что уцелело, не трогает.
+s3 sh -c 'rm -r /data/m-protected/a.webp /data/m-quarantine/submission'
+backup media-restore 2>/dev/null || die "media-restore"
+s3 cmp /data/m-protected/a.webp /data/m-backups/media/protected/a.webp || die "файл не вернулся"
+s3 test -f /data/m-quarantine/submission/7/ailə.jpg || die "файл заявки не вернулся"
+[[ $(s3 cat '/data/m-masters/2026/şəkil 1.jpg') == испорчен ]] || die "возврат переписал существующий файл"
+ok "медиа: копия полная, удаление и порча источника её не трогают, пропавшее возвращается"
 echo "Бэкапы исправны."
