@@ -8,6 +8,9 @@ FILES=(
   infra/server/lib.sh
   infra/deploy/goyce-mahali
   infra/deploy/ci-gate
+  infra/monitor/monitor
+  infra/deploy/systemd/goyce-mahali-monitor@.service
+  infra/deploy/systemd/goyce-mahali-monitor@.timer
   infra/deploy/systemd/goyce-mahali-backup@.service
   infra/deploy/systemd/goyce-mahali-backup@.timer
 )

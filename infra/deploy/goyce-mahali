@@ -9,6 +9,7 @@
 #   goyce-mahali run staging|prod <команда>      команда goyce, например: run staging admin create
 #   goyce-mahali restart staging|prod            пересоздать контейнеры с текущими секретами
 #   goyce-mahali stop staging|prod               остановить, данные остаются
+#   goyce-mahali health staging|prod             всё ли в порядке прямо сейчас
 #   goyce-mahali backup staging|prod             бэкап базы, медиа и секретов с проверкой восстановления
 #   goyce-mahali backups staging|prod            список бэкапов
 #   goyce-mahali verify staging|prod [имя]       проверить бэкап, восстановив его в чистую базу
@@ -27,7 +28,7 @@ HEALTH_WAIT=${HEALTH_WAIT:-90}
 
 say() { echo "$(date -u +%H:%M:%S) $*"; }
 
-usage() { sed -n '4,15s/^# \{0,1\}//p' "$0"; exit 2; }
+usage() { sed -n '4,16s/^# \{0,1\}//p' "$0"; exit 2; }
 
 # --- compose -----------------------------------------------------------------
 
@@ -177,6 +178,7 @@ cmd_deploy() {
     use_release "$dir/current"
     cleanup_images
     [[ ${#PROFILES[@]} -gt 0 ]] || say "внимание: TUNNEL_TOKEN не задан, сайт снаружи не виден"
+    enable_timer monitor
     [[ -f $dir/backup-ok ]] || say "внимание: бэкапа ещё не было, запустите goyce-mahali backup $ENV_NAME"
     say "готово: $ENV_NAME $version"
     return 0
@@ -221,6 +223,13 @@ cleanup_images() { # только свои образы и только те, н
   done <<<"$(docker image ls --no-trunc --format '{{.Repository}} {{.ID}}' | awk -v r="$IMAGE_REPO/" 'index($1, r) == 1 { print $2 }' | sort -u)"
 }
 
+enable_timer() { # backup или monitor
+  local unit=goyce-mahali-$1@$ENV_NAME.timer
+  if [[ ! -d /run/systemd/system ]] || systemctl is-enabled --quiet "$unit" 2>/dev/null; then return 0; fi
+  systemctl enable --quiet --now "$unit"
+  say "включён таймер $unit"
+}
+
 backup_ready() {
   local k
   for k in R2_BUCKET_BACKUPS BACKUP_R2_ACCESS_KEY_ID BACKUP_R2_SECRET_ACCESS_KEY; do
@@ -250,10 +259,7 @@ cmd_backup() {
   if backup secrets <"$ENV_FILE"; then :; else failed=1; echo "КОПИЯ СЕКРЕТОВ НЕ СОСТОЯЛАСЬ" >&2; fi
   if backup media; then mark media-ok; else failed=1; echo "КОПИЯ МЕДИА НЕ СОСТОЯЛАСЬ" >&2; fi
   ((!failed)) || die "бэкап неполный"
-  if [[ -d /run/systemd/system ]] && ! systemctl is-enabled --quiet "goyce-mahali-backup@$ENV_NAME.timer" 2>/dev/null; then
-    systemctl enable --quiet --now "goyce-mahali-backup@$ENV_NAME.timer"
-    say "включён ежедневный бэкап в 22:15 UTC (02:15 в Баку)"
-  fi
+  enable_timer backup
   say "бэкап $ENV_NAME готов и проверен"
 }
 
@@ -314,7 +320,7 @@ main() {
   [[ -n $cmd ]] || usage
   shift
   [[ $cmd != status ]] || { [[ -z ${1:-} ]] || need_env "$1"; cmd_status "${1:-}"; return; }
-  case $cmd in deploy | rollback | logs | run | restart | stop | backup | backups | verify | restore) ;; *) usage ;; esac
+  case $cmd in deploy | rollback | logs | run | restart | stop | backup | backups | verify | restore | health) ;; *) usage ;; esac
   need_env "${1:-}"
   shift
   if [[ $cmd == deploy || $cmd == rollback || $cmd == restart || $cmd == stop || $cmd == restore ]]; then
@@ -323,6 +329,7 @@ main() {
     flock -n 9 || die "уже идёт другая операция"
   fi
   case $cmd in
+    health) exec "$APP/monitor" "$ENV_NAME" ;;
     deploy) cmd_deploy "$@" ;;
     rollback) cmd_rollback ;;
     *)
@@ -343,7 +350,12 @@ main() {
         backups) backup_ready && backup list ;;
         verify) backup_ready && backup verify "${1:-latest}" ;;
         restore) cmd_restore "$@" ;;
-        stop) dc --profile tunnel stop ;;
+        stop)
+          # Остановили намеренно: наблюдение и бэкап не должны поднимать тревогу.
+          if [[ -d /run/systemd/system ]]; then systemctl disable --quiet --now "goyce-mahali-monitor@$ENV_NAME.timer" "goyce-mahali-backup@$ENV_NAME.timer" || true; fi
+          dc --profile tunnel stop
+          say "остановлено. Снова запустить: goyce-mahali deploy $ENV_NAME $(env_get "$RELEASE" VERSION)"
+          ;;
       esac
       ;;
   esac
