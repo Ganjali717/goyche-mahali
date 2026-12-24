@@ -3441,6 +3441,11 @@ paths:
             summary: Меню сайта
             x-permission: site
         put:
+            parameters:
+                - in: query
+                  name: version
+                  schema:
+                    type: string
             requestBody:
                 content:
                     application/json:
@@ -3655,6 +3660,10 @@ paths:
                   required: true
                   schema:
                     type: string
+                - in: query
+                  name: version
+                  schema:
+                    type: string
             requestBody:
                 content:
                     application/json:
@@ -3679,6 +3688,33 @@ paths:
             security:
                 - session: []
             summary: Сохранить тему или контакты
+            x-permission: site
+    /api/cms/v1/site-history/{key}:
+        get:
+            parameters:
+                - in: path
+                  name: key
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/CmsRevision'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            security:
+                - session: []
+            summary: Версии меню, темы (theme) или контактов (contact)
             x-permission: site
     /api/cms/v1/source-usage/{id}:
         get:

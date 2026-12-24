@@ -1,9 +1,11 @@
 package httpapi
 
 import (
+	"encoding/json"
 	"strings"
 	"testing"
 
+	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/postgres"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/postgres/gen"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/app"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/domain"
@@ -79,6 +81,25 @@ func TestSiteSettingsReachTheSite(t *testing.T) {
 	if got := site[public.Bootstrap](b, 200, "/site?lang=ru"); len(got.Texts) != 0 {
 		t.Error("исходный текст не вернулся")
 	}
+	// версии: прежнее меню можно вернуть, правка поверх чужой не проходит
+	revs := body[[]postgres.Revision](t, a.want(200, "GET", "/site-history/menu", nil))
+	if len(revs) != 2 || revs[0].Version != 2 || !strings.Contains(string(revs[1].Snapshot), "Mədəniyyət") {
+		t.Fatalf("история меню: %+v", revs)
+	}
+	var first []gen.MenuRow
+	if err := json.Unmarshal(revs[1].Snapshot, &first); err != nil {
+		t.Fatal(err)
+	}
+	if e := code(t, a.want(409, "PUT", "/menu?version=1", menuBody{first})); e.Version != 2 || e.By != "admin" {
+		t.Errorf("конфликт меню: %+v", e)
+	}
+	a.want(200, "PUT", "/menu?version=2", menuBody{first})
+	if got := site[public.Bootstrap](b, 200, "/site"); len(got.Menu) != 8 {
+		t.Errorf("меню не вернулось: %d", len(got.Menu))
+	}
+	a.want(409, "PUT", "/settings/theme?version=1", m{"lake": "#0a4a70"})
+	a.want(200, "PUT", "/settings/theme?version=2", m{})
+	a.want(404, "GET", "/site-history/village", nil)
 	a.want(422, "PUT", "/menu", menuBody{[]gen.MenuRow{{Place: "header", LabelAz: "x", Href: "javascript:alert(1)"}}})
 	for _, theme := range []m{{"lake": "#eeeeee"}, {"lake": "red;} body{display:none"}, {"x": "#000000"}} {
 		a.want(422, "PUT", "/settings/theme", theme)

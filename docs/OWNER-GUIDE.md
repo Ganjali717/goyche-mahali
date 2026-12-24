@@ -100,7 +100,7 @@ Videonu YouTube-a qoyun, burada isə **YouTube videosu** basıb linkini yazın.
 2. Düzgün versiyanı tapın. **Nə dəyişib** basıb fərqə baxa bilərsiniz.
 3. **Bu versiyanı qaytar** basın.
 
-Əhali cədvəlinin öz tarixçəsi var: **Cədvəlin tarixçəsi**.
+Əhali cədvəlinin öz tarixçəsi var: **Cədvəlin tarixçəsi**. Saytın menyusu, rəngləri və əlaqə məlumatı üçün tarixçə həmin səhifələrin aşağısındadır.
 
 Eyni materialı başqası da dəyişibsə, sistem hər sətirdə hansı variantın qalacağını soruşacaq. Heç kimin yazdığı xəbərsiz itmir.
 
