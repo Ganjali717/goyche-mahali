@@ -34,7 +34,8 @@ build: deps ## бинарник goyce и фронтенд
 	cd backend && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/goyce ./cmd/goyce
 	cd frontend && npm run build
 
-e2e: ## Playwright и axe против поднятого стека, адрес в E2E_URL (http://localhost:3000)
+e2e: ## Playwright и axe против поднятого стека, адрес в E2E_BASE_URL (http://localhost:3000)
+	e2e/setup.sh
 	cd e2e && npm ci
 	@test -n "$$E2E_CHROMIUM" || (cd e2e && npx playwright install chromium)
 	cd e2e && npx playwright test
