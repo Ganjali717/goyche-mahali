@@ -19,11 +19,14 @@ import (
 )
 
 // sendFile отдаёт файл с поддержкой перемотки. Песочница не даёт файлу выполнить код на нашем адресе.
+// Для PDF её нет: в песочнице Chrome не открывает просмотр, а скрипты PDF до страницы сайта не дотягиваются.
 func sendFile(w http.ResponseWriter, r *http.Request, o storage.Object, kind, name string) {
 	defer func() { _ = o.Close() }()
 	h := w.Header()
 	h.Set("Content-Type", kind)
-	h.Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; sandbox")
+	if kind != "application/pdf" {
+		h.Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; sandbox")
+	}
 	h.Set("Content-Disposition", mime.FormatMediaType("inline", map[string]string{"filename": name}))
 	http.ServeContent(w, r, "", time.Time{}, o)
 }
