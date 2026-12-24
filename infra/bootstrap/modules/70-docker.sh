@@ -37,6 +37,17 @@ put_file /etc/docker/daemon.json 644 <<'CONF'
 }
 CONF
 restart=$FILE_CHANGED
+
+# Docker нужен модуль ядра xt_addrtype, в RHEL 10 он в kernel-modules-extra.
+# Сам пакет Docker подтянул бы его для нового ядра, а работает ещё старое.
+if ! in_container && ! modprobe --dry-run --quiet xt_addrtype; then
+  if dnf -y -q install "kernel-modules-extra-$(uname -r)" >/dev/null 2>&1; then
+    changed "модули ядра $(uname -r) для Docker"
+  else
+    ensure_packages kernel-modules-extra
+    die "установлено новое ядро. Перезагрузите сервер (systemctl reboot) и запустите run.sh ещё раз"
+  fi
+fi
 ensure_packages docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 dockerd --validate --config-file /etc/docker/daemon.json >/dev/null 2>&1 || die "daemon.json не принят"
 was_active=0

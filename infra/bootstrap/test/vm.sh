@@ -18,22 +18,30 @@ fi
 [[ $("$vm" ssh getenforce) == Enforcing ]] || die "в образе выключен SELinux"
 tar cz infra | "$vm" ssh 'mkdir -p /root/repo && tar xz -C /root/repo'
 
-"$vm" ssh /root/repo/infra/bootstrap/run.sh || {
-  "$vm" ssh 'systemctl --failed --no-legend; journalctl -b -p warning --no-pager | tail -40' >&2 || true
-  die "первый запуск"
-}
-export VM_USER=goyce # дальше root по SSH уже не войдёт
-as_root() { "$vm" ssh "sudo bash -euo pipefail -c $(printf '%q' "$1")"; }
+as_root() { VM_USER=goyce "$vm" ssh "sudo bash -euo pipefail -c $(printf '%q' "$1")"; }
+if ! "$vm" ssh /root/repo/infra/bootstrap/run.sh 2>&1 | tee /dev/stderr | grep -q '^Готово'; then
+  # Допустима одна просьба: перезагрузиться в новое ядро и запустить снова.
+  as_root 'rpm -q kernel-modules-extra && ! modprobe -nq xt_addrtype' || {
+    as_root 'systemctl --failed --no-legend; journalctl -b -p warning --no-pager | tail -40' >&2 || true
+    die "первый запуск"
+  }
+  echo "--- перезагрузка в новое ядро по просьбе модуля docker"
+  as_root 'systemctl reboot' || true
+  sleep 10
+  VM_USER=goyce "$vm" wait
+  as_root '/root/repo/infra/bootstrap/run.sh' || die "запуск после смены ядра"
+fi
+as_root 'docker run --rm hello-world >/dev/null' || die "контейнер не запускается"
 second=$(as_root '/root/repo/infra/bootstrap/run.sh') || die "второй запуск вернул не 0"
 grep -qx 'Готово. Изменений: 0' <<<"$second" || die "второй запуск что-то менял: $second"
 ok "второй запуск: 0 изменений"
-if VM_USER=root "$vm" ssh true 2>/dev/null; then die "root входит по SSH"; fi
+if "$vm" ssh true 2>/dev/null; then die "root входит по SSH"; fi
 ok "root по SSH не входит"
 
 boot=$(as_root 'cat /proc/sys/kernel/random/boot_id')
 as_root 'systemctl reboot' || true
 sleep 10
-"$vm" wait
+VM_USER=goyce "$vm" wait
 [[ $(as_root 'cat /proc/sys/kernel/random/boot_id') != "$boot" ]] || die "ВМ не перезагрузилась"
 as_root 'systemctl is-active -q docker firewalld sshd chronyd dnf-automatic.timer logrotate.timer' || die "после перезагрузки поднялось не всё"
 [[ $(as_root getenforce) == Enforcing ]] || die "SELinux после перезагрузки"
