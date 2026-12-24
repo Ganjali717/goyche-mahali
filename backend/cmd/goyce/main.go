@@ -91,7 +91,7 @@ func serve(ctx context.Context) error {
 	media := &app.Media{Store: store, Files: files, Scanner: antivirus(cfg), Content: content, Key: cfg.MediaKey}
 	content.AfterChange = map[string]func(context.Context, int64) error{"media": media.AfterChange}
 	go every(ctx, 5*time.Minute, "медиатека", media.Reconcile)
-	api := &httpapi.Server{Config: cfg, DB: db, Store: store, Auth: auth, Content: content, Media: media, Captcha: captcha(cfg), Limiter: app.NewLimiter(), Site: &public.Site{Store: store, ShowUnreviewed: cfg.ShowUnreviewed, CaptchaKey: cfg.TurnstileSiteKey}}
+	api := &httpapi.Server{Config: cfg, DB: db, Store: store, Auth: auth, Content: content, Media: media, Captcha: captcha(cfg), Limiter: app.NewLimiter(), Admin: &app.SiteAdmin{Store: store}, Site: &public.Site{Store: store, ShowUnreviewed: cfg.ShowUnreviewed, CaptchaKey: cfg.TurnstileSiteKey}}
 	srv := &http.Server{
 		Addr: cfg.Addr, Handler: api.Handler(),
 		ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 2 * time.Minute,

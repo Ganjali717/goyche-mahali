@@ -52,7 +52,7 @@ func newTestServer(cfg config.Config, store *postgres.Store, auth *app.Auth) *Se
 	content := &app.Content{Store: store}
 	media := &app.Media{Store: store, Files: storage.FS{Dir: cfg.StorageDir}, Scanner: scanner.Off{}, Content: content, Key: cfg.MediaKey, Now: auth.Now}
 	content.AfterChange = map[string]func(context.Context, int64) error{"media": media.AfterChange}
-	return &Server{Config: cfg, DB: store.Pool, Store: store, Auth: auth, Content: content, Media: media, Captcha: turnstile.Off{}, Limiter: auth.Attempts, Site: &public.Site{Store: store, ShowUnreviewed: cfg.ShowUnreviewed}}
+	return &Server{Config: cfg, DB: store.Pool, Store: store, Auth: auth, Content: content, Media: media, Captcha: turnstile.Off{}, Limiter: auth.Attempts, Admin: &app.SiteAdmin{Store: store}, Site: &public.Site{Store: store, ShowUnreviewed: cfg.ShowUnreviewed}}
 }
 
 // agent: браузер одного пользователя.

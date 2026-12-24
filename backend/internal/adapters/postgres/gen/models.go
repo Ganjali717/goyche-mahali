@@ -551,16 +551,18 @@ type Submission struct {
 }
 
 type Translation struct {
-	EntityType string    `json:"entity_type"`
-	EntityID   int64     `json:"entity_id"`
-	Field      string    `json:"field"`
-	Lang       string    `json:"lang"`
-	Value      string    `json:"value"`
-	IsMachine  bool      `json:"is_machine"`
-	Status     string    `json:"status"`
-	SourceHash string    `json:"source_hash"`
-	UpdatedBy  *int64    `json:"updated_by"`
-	UpdatedAt  time.Time `json:"updated_at"`
+	EntityType     string    `json:"entity_type"`
+	EntityID       int64     `json:"entity_id"`
+	Field          string    `json:"field"`
+	Lang           string    `json:"lang"`
+	Value          string    `json:"value"`
+	IsMachine      bool      `json:"is_machine"`
+	Status         string    `json:"status"`
+	SourceHash     string    `json:"source_hash"`
+	UpdatedBy      *int64    `json:"updated_by"`
+	UpdatedAt      time.Time `json:"updated_at"`
+	Pending        *string   `json:"pending"`
+	PendingMachine bool      `json:"pending_machine"`
 }
 
 type UiText struct {

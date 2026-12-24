@@ -264,3 +264,6 @@ func YearsConflict(parentBorn, childBorn int) error {
 	}
 	return nil
 }
+
+// Check проверяет одно значение по правилам поля: так проверяются переводы.
+func (f Field) Check(v any, sanitize func(string) string) (any, string) { return f.clean(v, sanitize) }
