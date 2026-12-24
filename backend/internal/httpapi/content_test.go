@@ -293,8 +293,8 @@ func TestAutosaveAndPresence(t *testing.T) {
 	}
 }
 
-// Любой материал создаётся, если заполнены только обязательные поля.
-func TestEveryEntityAcceptsMinimalForm(t *testing.T) {
+// Любой материал создаётся с одними обязательными полями, публикуется, правится и возвращается к прошлой версии.
+func TestEveryEntityLifeCycle(t *testing.T) {
 	b := newBench(t)
 	a := b.user(domain.Editor)
 	refs := map[string]int64{}
@@ -328,8 +328,29 @@ func TestEveryEntityAcceptsMinimalForm(t *testing.T) {
 		if it.Title == "" {
 			t.Errorf("%s: нет заголовка", e.Name)
 		}
-		if _, info := a.save(200, e.Name, it, nil); info.Code != "" { // прочитанное сохраняется без правок
-			t.Errorf("%s: %+v", e.Name, info)
+		// правим первое текстовое поле, потом возвращаем прошлую версию
+		field := ""
+		for _, f := range e.Fields {
+			if f.Kind == domain.Text || f.Kind == domain.Area {
+				if f.Name != "youtube_id" && f.Name != "url" && !f.ReadOnly {
+					field = f.Name
+					break
+				}
+			}
+		}
+		was := it.Data[field]
+		next, _ := a.save(200, e.Name, it, m{field: "Dəyişdi"})
+		if field == "" || next.Data[field] != "Dəyişdi" {
+			t.Errorf("%s.%s не изменилось: %v", e.Name, field, next.Data[field])
+		}
+		path := "/content/" + e.Name + "/" + itoa(it.ID)
+		for _, rev := range body[[]postgres.Revision](t, a.want(200, "GET", path+"/revisions", nil)) {
+			if rev.Version == it.Version {
+				next = body[itemOut](t, a.want(200, "POST", path+"/restore", restoreIn{rev.ID, next.Version}))
+			}
+		}
+		if next.Data[field] != was || next.Version != it.Version+2 || next.Status != domain.StatusPublished {
+			t.Errorf("%s: возврат версии: %v, ждали %v", e.Name, next.Data[field], was)
 		}
 	}
 }
