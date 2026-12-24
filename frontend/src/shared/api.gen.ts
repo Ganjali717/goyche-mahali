@@ -373,6 +373,644 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/cms/v1/bulk/{entity}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Сменить статус у нескольких материалов */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entity: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["BulkIn"];
+                };
+            };
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BulkOut"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/content/{entity}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Список материалов; фильтр по полю: f.<поле>=значение */
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    status?: string;
+                    fact?: string;
+                    sort?: string;
+                    page?: string;
+                    per?: string;
+                    mine?: string;
+                    no_source?: string;
+                    no_population?: string;
+                };
+                header?: never;
+                path: {
+                    entity: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ListOut"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /** Создать черновик */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entity: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CmsSaveInput"];
+                };
+            };
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ItemOut"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/content/{entity}/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Материал с источниками */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entity: string;
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ItemOut"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        /** Сохранить */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entity: string;
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CmsSaveInput"];
+                };
+            };
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ItemOut"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/content/{entity}/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Вернуть прошлую версию */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entity: string;
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RestoreIn"];
+                };
+            };
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ItemOut"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/content/{entity}/{id}/revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** История версий */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entity: string;
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CmsRevision"][];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/content/{entity}/{id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Сменить статус */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entity: string;
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["StatusIn"];
+                };
+            };
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ItemOut"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Главная страница CMS */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Dashboard"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/drafts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Мои несохранённые правки */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CmsMyDraftsRow"][];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/drafts/{entity}/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Автосохранённая форма */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entity: string;
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DraftOut"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        /** Автосохранить форму */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entity: string;
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DraftIn"];
+                };
+            };
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OkBody"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        /** Удалить автосохранение */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entity: string;
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["None"];
+                };
+            };
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OkBody"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/lookup/{entity}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Подсказка для поля-ссылки */
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                };
+                header?: never;
+                path: {
+                    entity: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["LookupRow"][];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/cms/v1/me/lang": {
         parameters: {
             query?: never;
@@ -597,6 +1235,247 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["OkBody"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/presence/{entity}/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Я здесь; в ответ те, кто открыл тот же материал */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entity: string;
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["None"];
+                };
+            };
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Here"][];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/schema": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Описание материалов: по нему строятся списки и формы */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CmsEntity"][];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/source-usage/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Где используется источник */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UsageRow"][];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/tree": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Все связанные с человеком или родом */
+        get: {
+            parameters: {
+                query?: {
+                    person?: string;
+                    family?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CmsTree"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/tree/relative": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Добавить родителя, ребёнка или супруга */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CmsRelativeInput"];
+                };
+            };
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CmsRelative"];
                     };
                 };
                 /** @description Готово */
@@ -924,6 +1803,186 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["CmsUserSessionsRow"][];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/villages/{id}/population": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Население по годам */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CmsPopulation"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        /** Сохранить таблицу населения */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PopulationIn"];
+                };
+            };
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CmsPopulation"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/villages/{id}/population/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Вернуть прошлую таблицу */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RestoreIn"];
+                };
+            };
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CmsPopulation"];
+                    };
+                };
+                /** @description Готово */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cms/v1/villages/{id}/population/revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** История таблицы населения */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Готово */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CmsRevision"][];
                     };
                 };
                 /** @description Готово */
@@ -1863,6 +2922,19 @@ export interface components {
             turnstile_site_key: string;
             villages: components["schemas"]["VillageRef"][];
         };
+        BulkIn: {
+            items: {
+                id: number;
+                version: number;
+            }[];
+            status: string;
+        };
+        BulkOut: {
+            done: number[];
+            failed: {
+                [key: string]: string;
+            };
+        };
         CmsAuditPageRow: {
             action: string;
             /** Format: date-time */
@@ -1874,13 +2946,175 @@ export interface components {
             title: string;
             user_name: string;
         };
+        CmsCitation: {
+            claim: string;
+            field: string;
+            page: string;
+            source_id: number;
+            source_title?: string;
+        };
         CmsEnrollment: {
             qr: string;
             secret: string;
         };
+        CmsEntity: {
+            fact: boolean;
+            fields: components["schemas"]["CmsField"][];
+            group: string;
+            label: components["schemas"]["CmsL"];
+            name: string;
+            one: components["schemas"]["CmsL"];
+            path?: string;
+            write: string;
+        };
+        CmsField: {
+            filter?: boolean;
+            help?: components["schemas"]["CmsL"] | null;
+            kind: string;
+            label: components["schemas"]["CmsL"];
+            list?: boolean;
+            max?: number | null;
+            maxLen?: number;
+            min?: number | null;
+            name: string;
+            options?: components["schemas"]["CmsOption"][];
+            readOnly?: boolean;
+            ref?: string;
+            required?: boolean;
+            translate?: boolean;
+        };
+        CmsGapsRow: {
+            media_without_rights: number;
+            people_unreviewed: number;
+            people_without_source: number;
+            villages_unreviewed: number;
+            villages_without_history: number;
+            villages_without_population: number;
+        };
         CmsInvite: {
             link: string;
             user_id: number;
+        };
+        CmsItem: {
+            /** Format: date-time */
+            created_at: string;
+            created_by: number | null;
+            data: {
+                [key: string]: unknown;
+            };
+            fact?: string;
+            id: number;
+            labels: {
+                [key: string]: string;
+            };
+            published_at: string | null;
+            sources: number;
+            status: string;
+            title: string;
+            /** Format: date-time */
+            updated_at: string;
+            updated_by: string;
+            version: number;
+        };
+        CmsL: {
+            az: string;
+            en: string;
+            ru: string;
+        };
+        CmsMyDraftsRow: {
+            entity_id: number;
+            entity_type: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        CmsOption: {
+            label: components["schemas"]["CmsL"];
+            value: string;
+        };
+        CmsPopRow: {
+            fact: string;
+            female: number | null;
+            households: number | null;
+            imported: boolean;
+            male: number | null;
+            note: string;
+            page: string;
+            source_id: number | null;
+            source_title?: string;
+            total: number;
+            year: number;
+        };
+        CmsPopulation: {
+            by: string;
+            rows: components["schemas"]["CmsPopRow"][];
+            version: number;
+        };
+        CmsRecentChangesRow: {
+            action: string;
+            /** Format: date-time */
+            at: string;
+            entity_id: number | null;
+            entity_type: string;
+            id: number;
+            title: string;
+            user_name: string;
+        };
+        CmsRelative: {
+            link_id: number;
+            person_id: number;
+        };
+        CmsRelativeInput: {
+            citations: components["schemas"]["CmsCitation"][];
+            existing_id: number;
+            fact: string;
+            new: {
+                [key: string]: unknown;
+            };
+            person_id: number;
+            relation: string;
+        };
+        CmsRevision: {
+            action: string;
+            /** Format: date-time */
+            created_at: string;
+            id: number;
+            snapshot?: unknown;
+            user_name: string;
+            version: number;
+        };
+        CmsSaveInput: {
+            citations: components["schemas"]["CmsCitation"][];
+            data: {
+                [key: string]: unknown;
+            };
+            fact: string;
+            version: number;
+        };
+        CmsTree: {
+            cut: boolean;
+            links: components["schemas"]["CmsTreeLink"][];
+            persons: components["schemas"]["CmsTreePerson"][];
+        };
+        CmsTreeLink: {
+            a: number;
+            b: number;
+            fact: string;
+            id: number;
+            kind: string;
+            sources: number;
+            status: string;
+            version: number;
+        };
+        CmsTreePerson: {
+            born_year: number | null;
+            died_year: number | null;
+            fact: string;
+            gender: string;
+            id: number;
+            living: string;
+            name: string;
+            status: string;
+            village: string;
         };
         CmsUserSessionsRow: {
             /** Format: date-time */
@@ -1908,6 +3142,15 @@ export interface components {
         CodeIn: {
             code: string;
         };
+        Dashboard: {
+            counts: {
+                [key: string]: number;
+            };
+            drafts: components["schemas"]["CmsMyDraftsRow"][];
+            gaps: components["schemas"]["CmsGapsRow"];
+            recent: components["schemas"]["CmsRecentChangesRow"][];
+            review: components["schemas"]["ReviewRow"][];
+        };
         Document: {
             body: string;
             date_label: string;
@@ -1928,6 +3171,16 @@ export interface components {
             village: string;
             village_slug: string;
             year: number | null;
+        };
+        DraftIn: {
+            base_version: number;
+            data: unknown;
+        };
+        DraftOut: {
+            base_version: number;
+            data: unknown;
+            found: boolean;
+            updated_at: string | null;
         };
         EnrollOut: {
             csrf: string;
@@ -1989,6 +3242,11 @@ export interface components {
             village: string;
             village_slug: string;
         };
+        Here: {
+            name: string;
+            /** Format: date-time */
+            seen_at: string;
+        };
         History: {
             articles: components["schemas"]["ArticleRef"][];
             documents: components["schemas"]["DocumentRef"][];
@@ -2005,12 +3263,49 @@ export interface components {
             password: string;
             token: string;
         };
+        ItemOut: {
+            can_edit: boolean;
+            citations: components["schemas"]["CmsCitation"][];
+            /** Format: date-time */
+            created_at: string;
+            created_by: number | null;
+            data: {
+                [key: string]: unknown;
+            };
+            fact?: string;
+            id: number;
+            labels: {
+                [key: string]: string;
+            };
+            next: string[];
+            published_at: string | null;
+            sources: number;
+            status: string;
+            title: string;
+            /** Format: date-time */
+            updated_at: string;
+            updated_by: string;
+            url: string;
+            version: number;
+        };
         LangIn: {
             lang: string;
+        };
+        ListOut: {
+            items: components["schemas"]["CmsItem"][];
+            page: number;
+            per: number;
+            total: number;
         };
         LoginIn: {
             email: string;
             password: string;
+        };
+        LookupRow: {
+            id: number;
+            note: string;
+            status: string;
+            title: string;
         };
         Media: {
             date_label: string;
@@ -2130,6 +3425,10 @@ export interface components {
             total: number;
             year: number;
         };
+        PopulationIn: {
+            rows: components["schemas"]["CmsPopRow"][];
+            version: number;
+        };
         Rayon: {
             center_now: string;
             description: string;
@@ -2150,6 +3449,18 @@ export interface components {
         Redirect: {
             permanent: boolean;
             to: string;
+        };
+        RestoreIn: {
+            revision_id: number;
+            version: number;
+        };
+        ReviewRow: {
+            by: string;
+            entity: string;
+            id: number;
+            title: string;
+            /** Format: date-time */
+            updated_at: string;
         };
         SessionInfo: {
             csrf: string;
@@ -2175,6 +3486,10 @@ export interface components {
             url: string;
             year: number | null;
         };
+        StatusIn: {
+            status: string;
+            version: number;
+        };
         TransferIn: {
             password: string;
             user_id: number;
@@ -2192,6 +3507,13 @@ export interface components {
             id: number;
             name: string;
             slug: string;
+        };
+        UsageRow: {
+            entity: string;
+            field: string;
+            id: number;
+            page: string;
+            title: string;
         };
         UserEdit: {
             active: boolean;

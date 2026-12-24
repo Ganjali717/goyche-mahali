@@ -45,7 +45,7 @@ func newBench(t *testing.T) *bench {
 }
 
 func newTestServer(cfg config.Config, store *postgres.Store, auth *app.Auth) *Server {
-	return &Server{Config: cfg, DB: store.Pool, Store: store, Auth: auth, Site: &public.Site{Store: store, ShowUnreviewed: cfg.ShowUnreviewed}}
+	return &Server{Config: cfg, DB: store.Pool, Store: store, Auth: auth, Content: &app.Content{Store: store}, Site: &public.Site{Store: store, ShowUnreviewed: cfg.ShowUnreviewed}}
 }
 
 // agent: браузер одного пользователя.

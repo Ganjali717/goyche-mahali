@@ -80,7 +80,7 @@ func serve(ctx context.Context) error {
 	defer db.Close()
 	store := &postgres.Store{Pool: db}
 	auth := &app.Auth{Store: store, SessionKey: cfg.SessionKey, TOTPKey: cfg.TOTPKey, PublicURL: cfg.PublicURL, Attempts: app.NewLimiter()}
-	api := &httpapi.Server{Config: cfg, DB: db, Store: store, Auth: auth, Site: &public.Site{Store: store, ShowUnreviewed: cfg.ShowUnreviewed}}
+	api := &httpapi.Server{Config: cfg, DB: db, Store: store, Auth: auth, Content: &app.Content{Store: store}, Site: &public.Site{Store: store, ShowUnreviewed: cfg.ShowUnreviewed}}
 	srv := &http.Server{
 		Addr: cfg.Addr, Handler: api.Handler(),
 		ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 2 * time.Minute,
