@@ -1,0 +1,127 @@
+// goyce: один бинарник платформы. Команды: serve, migrate, admin create, import.
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"log/slog"
+	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
+
+	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/postgres"
+	"github.com/Ganjali717/goyche-mahali/backend/internal/config"
+	"github.com/Ganjali717/goyche-mahali/backend/internal/httpapi"
+	"github.com/Ganjali717/goyche-mahali/backend/internal/importer"
+	"github.com/Ganjali717/goyche-mahali/backend/internal/public"
+)
+
+const usage = `goyce <команда>
+
+  serve                     запустить API
+  migrate up|down|status    миграции базы
+  import [файл]             загрузить data/goyce-db.json; повторный запуск не затирает правки
+`
+
+func main() {
+	slog.SetDefault(slog.New(slog.NewJSONHandler(os.Stderr, nil)))
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	if err := run(ctx, os.Args[1:]); err != nil {
+		fmt.Fprintln(os.Stderr, "ошибка:", err)
+		os.Exit(1)
+	}
+}
+
+func run(ctx context.Context, args []string) error {
+	if len(args) == 0 {
+		fmt.Fprint(os.Stderr, usage)
+		return errors.New("команда не указана")
+	}
+	switch args[0] {
+	case "serve":
+		return serve(ctx)
+	case "migrate":
+		command := "up"
+		if len(args) > 1 {
+			command = args[1]
+		}
+		url, err := config.Database()
+		if err != nil {
+			return err
+		}
+		return postgres.Migrate(ctx, url, command, false)
+	case "import":
+		return importData(ctx, args[1:])
+	default:
+		fmt.Fprint(os.Stderr, usage)
+		return fmt.Errorf("неизвестная команда %q", args[0])
+	}
+}
+
+func serve(ctx context.Context) error {
+	cfg, err := config.Load()
+	if err != nil {
+		return err
+	}
+	db, err := postgres.Open(ctx, cfg.DatabaseURL)
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+	store := &postgres.Store{Pool: db}
+	api := &httpapi.Server{Config: cfg, DB: db, Site: &public.Site{Store: store, ShowUnreviewed: cfg.ShowUnreviewed}}
+	srv := &http.Server{
+		Addr: cfg.Addr, Handler: api.Handler(),
+		ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 2 * time.Minute,
+	}
+	failed := make(chan error, 1)
+	go func() { failed <- srv.ListenAndServe() }()
+	slog.Info("API запущен", "addr", cfg.Addr, "env", cfg.Env)
+	select {
+	case err := <-failed:
+		return err
+	case <-ctx.Done():
+	}
+	stopCtx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+	return srv.Shutdown(stopCtx)
+}
+
+func importData(ctx context.Context, args []string) error {
+	path := ""
+	if len(args) > 0 {
+		path = args[0]
+	}
+	for _, p := range []string{"data/goyce-db.json", "../data/goyce-db.json", "/data/goyce-db.json"} {
+		if _, err := os.Stat(p); path == "" && err == nil {
+			path = p
+		}
+	}
+	f, err := os.Open(path) // #nosec G304 G703 -- путь задаёт администратор в командной строке
+	if err != nil {
+		return err
+	}
+	defer func() { _ = f.Close() }()
+	url, err := config.Database()
+	if err != nil {
+		return err
+	}
+	db, err := postgres.Open(ctx, url)
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+	report, err := importer.Run(ctx, &postgres.Store{Pool: db}, f)
+	if err != nil {
+		return err
+	}
+	report.Print(os.Stdout)
+	if n := len(report.Errors); n > 0 {
+		return fmt.Errorf("не загружено записей: %d", n)
+	}
+	return nil
+}

@@ -1,0 +1,1532 @@
+components:
+    schemas:
+        Article:
+            properties:
+                author:
+                    type: string
+                body:
+                    type: string
+                cover:
+                    anyOf:
+                        - $ref: '#/components/schemas/Media'
+                        - type: "null"
+                fact:
+                    type: string
+                is_legend:
+                    type: boolean
+                person:
+                    type: string
+                person_slug:
+                    type: string
+                section:
+                    type: string
+                slug:
+                    type: string
+                sources:
+                    items:
+                        $ref: '#/components/schemas/Source'
+                    type: array
+                summary:
+                    type: string
+                title:
+                    type: string
+                translated:
+                    type: boolean
+                village:
+                    type: string
+                village_slug:
+                    type: string
+            required:
+                - slug
+                - section
+                - title
+                - summary
+                - author
+                - is_legend
+                - village
+                - village_slug
+                - fact
+                - body
+                - translated
+                - person
+                - person_slug
+                - cover
+                - sources
+            type: object
+        ArticleRef:
+            properties:
+                author:
+                    type: string
+                fact:
+                    type: string
+                is_legend:
+                    type: boolean
+                section:
+                    type: string
+                slug:
+                    type: string
+                summary:
+                    type: string
+                title:
+                    type: string
+                village:
+                    type: string
+                village_slug:
+                    type: string
+            required:
+                - slug
+                - section
+                - title
+                - summary
+                - author
+                - is_legend
+                - village
+                - village_slug
+                - fact
+            type: object
+        Bootstrap:
+            properties:
+                contact:
+                    additionalProperties:
+                        type: string
+                    type: object
+                menu:
+                    items:
+                        $ref: '#/components/schemas/MenuItem'
+                    type: array
+                people:
+                    type: integer
+                rayons:
+                    items:
+                        $ref: '#/components/schemas/RayonRef'
+                    type: array
+                texts:
+                    additionalProperties:
+                        type: string
+                    type: object
+                theme:
+                    additionalProperties:
+                        type: string
+                    type: object
+                turnstile_site_key:
+                    type: string
+                villages:
+                    items:
+                        $ref: '#/components/schemas/VillageRef'
+                    type: array
+            required:
+                - menu
+                - texts
+                - theme
+                - contact
+                - rayons
+                - villages
+                - people
+                - turnstile_site_key
+            type: object
+        Document:
+            properties:
+                body:
+                    type: string
+                date_label:
+                    type: string
+                fact:
+                    type: string
+                file:
+                    anyOf:
+                        - $ref: '#/components/schemas/Media'
+                        - type: "null"
+                slug:
+                    type: string
+                sources:
+                    items:
+                        $ref: '#/components/schemas/Source'
+                    type: array
+                title:
+                    type: string
+                village:
+                    type: string
+                village_slug:
+                    type: string
+                year:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+            required:
+                - slug
+                - title
+                - date_label
+                - year
+                - village
+                - village_slug
+                - fact
+                - body
+                - file
+                - sources
+            type: object
+        DocumentRef:
+            properties:
+                date_label:
+                    type: string
+                fact:
+                    type: string
+                slug:
+                    type: string
+                title:
+                    type: string
+                village:
+                    type: string
+                village_slug:
+                    type: string
+                year:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+            required:
+                - slug
+                - title
+                - date_label
+                - year
+                - village
+                - village_slug
+                - fact
+            type: object
+        ErrorBody:
+            properties:
+                error:
+                    $ref: '#/components/schemas/ErrorInfo'
+            required:
+                - error
+            type: object
+        ErrorInfo:
+            properties:
+                by:
+                    type: string
+                code:
+                    type: string
+                fields:
+                    additionalProperties:
+                        type: string
+                    type: object
+                version:
+                    type: integer
+            required:
+                - code
+            type: object
+        Event:
+            properties:
+                body:
+                    type: string
+                date_label:
+                    type: string
+                fact:
+                    type: string
+                featured:
+                    type: boolean
+                id:
+                    type: integer
+                sources:
+                    items:
+                        $ref: '#/components/schemas/Source'
+                    type: array
+                title:
+                    type: string
+                year_from:
+                    type: integer
+                year_to:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+            required:
+                - id
+                - title
+                - date_label
+                - year_from
+                - year_to
+                - body
+                - featured
+                - fact
+                - sources
+            type: object
+        Family:
+            properties:
+                description:
+                    type: string
+                fact:
+                    type: string
+                founder:
+                    type: string
+                hidden:
+                    type: integer
+                links:
+                    items:
+                        $ref: '#/components/schemas/TreeLink'
+                    type: array
+                members:
+                    type: integer
+                name:
+                    type: string
+                nodes:
+                    items:
+                        $ref: '#/components/schemas/TreeNode'
+                    type: array
+                rayon:
+                    type: string
+                root:
+                    type: integer
+                slug:
+                    type: string
+                sources:
+                    items:
+                        $ref: '#/components/schemas/Source'
+                    type: array
+                village:
+                    type: string
+                village_slug:
+                    type: string
+            required:
+                - slug
+                - name
+                - village
+                - village_slug
+                - rayon
+                - founder
+                - members
+                - fact
+                - description
+                - root
+                - nodes
+                - links
+                - hidden
+                - sources
+            type: object
+        FamilyRef:
+            properties:
+                fact:
+                    type: string
+                founder:
+                    type: string
+                members:
+                    type: integer
+                name:
+                    type: string
+                rayon:
+                    type: string
+                slug:
+                    type: string
+                village:
+                    type: string
+                village_slug:
+                    type: string
+            required:
+                - slug
+                - name
+                - village
+                - village_slug
+                - rayon
+                - founder
+                - members
+                - fact
+            type: object
+        History:
+            properties:
+                articles:
+                    items:
+                        $ref: '#/components/schemas/ArticleRef'
+                    type: array
+                documents:
+                    items:
+                        $ref: '#/components/schemas/DocumentRef'
+                    type: array
+                events:
+                    items:
+                        $ref: '#/components/schemas/Event'
+                    type: array
+                migrations:
+                    items:
+                        $ref: '#/components/schemas/Move'
+                    type: array
+            required:
+                - events
+                - migrations
+                - documents
+                - articles
+            type: object
+        Hit:
+            properties:
+                note:
+                    type: string
+                path:
+                    type: string
+                title:
+                    type: string
+                type:
+                    type: string
+            required:
+                - type
+                - title
+                - note
+                - path
+            type: object
+        Media:
+            properties:
+                date_label:
+                    type: string
+                description:
+                    type: string
+                duration_s:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                fact:
+                    type: string
+                id:
+                    type: integer
+                kind:
+                    type: string
+                license:
+                    type: string
+                owner:
+                    type: string
+                then_now:
+                    type: string
+                title:
+                    type: string
+                variants:
+                    items:
+                        $ref: '#/components/schemas/Variant'
+                    type: array
+                village:
+                    type: string
+                village_slug:
+                    type: string
+                year:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                youtube_id:
+                    type: string
+            required:
+                - id
+                - kind
+                - title
+                - description
+                - youtube_id
+                - year
+                - date_label
+                - then_now
+                - owner
+                - license
+                - duration_s
+                - village
+                - village_slug
+                - fact
+                - variants
+            type: object
+        MenuItem:
+            properties:
+                href:
+                    type: string
+                label:
+                    type: string
+                place:
+                    type: string
+            required:
+                - place
+                - label
+                - href
+            type: object
+        Move:
+            properties:
+                destination:
+                    type: string
+                fact:
+                    type: string
+                households:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                note:
+                    type: string
+                village:
+                    type: string
+                village_slug:
+                    type: string
+                year:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+            required:
+                - village
+                - village_slug
+                - destination
+                - year
+                - households
+                - note
+                - fact
+            type: object
+        NameRow:
+            properties:
+                era:
+                    type: string
+                fact:
+                    type: string
+                name:
+                    type: string
+                note:
+                    type: string
+                year_from:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                year_to:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+            required:
+                - name
+                - era
+                - year_from
+                - year_to
+                - note
+                - fact
+            type: object
+        Page:
+            properties:
+                body:
+                    type: string
+                slug:
+                    type: string
+                summary:
+                    type: string
+                title:
+                    type: string
+            required:
+                - slug
+                - title
+                - summary
+                - body
+            type: object
+        Person:
+            properties:
+                articles:
+                    items:
+                        $ref: '#/components/schemas/ArticleRef'
+                    type: array
+                biography:
+                    type: string
+                born:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                children:
+                    items:
+                        $ref: '#/components/schemas/PersonRef'
+                    type: array
+                died:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                fact:
+                    type: string
+                family:
+                    anyOf:
+                        - $ref: '#/components/schemas/FamilyRef'
+                        - type: "null"
+                media:
+                    items:
+                        $ref: '#/components/schemas/Media'
+                    type: array
+                name:
+                    type: string
+                occupation:
+                    type: string
+                occupation_az:
+                    type: string
+                parents:
+                    items:
+                        $ref: '#/components/schemas/PersonRef'
+                    type: array
+                portrait:
+                    anyOf:
+                        - $ref: '#/components/schemas/Media'
+                        - type: "null"
+                private:
+                    type: boolean
+                rayon:
+                    type: string
+                slug:
+                    type: string
+                sources:
+                    items:
+                        $ref: '#/components/schemas/Source'
+                    type: array
+                spouses:
+                    items:
+                        $ref: '#/components/schemas/PersonRef'
+                    type: array
+                village:
+                    type: string
+                village_slug:
+                    type: string
+            required:
+                - slug
+                - name
+                - occupation
+                - occupation_az
+                - born
+                - died
+                - village
+                - village_slug
+                - rayon
+                - fact
+                - biography
+                - private
+                - family
+                - portrait
+                - parents
+                - spouses
+                - children
+                - media
+                - articles
+                - sources
+            type: object
+        PersonRef:
+            properties:
+                born:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                died:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                fact:
+                    type: string
+                name:
+                    type: string
+                occupation:
+                    type: string
+                occupation_az:
+                    type: string
+                rayon:
+                    type: string
+                slug:
+                    type: string
+                village:
+                    type: string
+                village_slug:
+                    type: string
+            required:
+                - slug
+                - name
+                - occupation
+                - occupation_az
+                - born
+                - died
+                - village
+                - village_slug
+                - rayon
+                - fact
+            type: object
+        Place:
+            properties:
+                description:
+                    type: string
+                fact:
+                    type: string
+                kind:
+                    type: string
+                lat:
+                    anyOf:
+                        - type: number
+                        - type: "null"
+                lon:
+                    anyOf:
+                        - type: number
+                        - type: "null"
+                name:
+                    type: string
+                slug:
+                    type: string
+                sources:
+                    items:
+                        $ref: '#/components/schemas/Source'
+                    type: array
+                village:
+                    type: string
+                village_slug:
+                    type: string
+            required:
+                - slug
+                - name
+                - kind
+                - description
+                - lon
+                - lat
+                - fact
+                - village
+                - village_slug
+                - sources
+            type: object
+        PlaceRef:
+            properties:
+                description:
+                    type: string
+                fact:
+                    type: string
+                kind:
+                    type: string
+                lat:
+                    anyOf:
+                        - type: number
+                        - type: "null"
+                lon:
+                    anyOf:
+                        - type: number
+                        - type: "null"
+                name:
+                    type: string
+                slug:
+                    type: string
+            required:
+                - slug
+                - name
+                - kind
+                - description
+                - lon
+                - lat
+                - fact
+            type: object
+        PopRow:
+            properties:
+                fact:
+                    type: string
+                female:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                households:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                male:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                page:
+                    type: string
+                source:
+                    type: string
+                total:
+                    type: integer
+                year:
+                    type: integer
+            required:
+                - year
+                - total
+                - male
+                - female
+                - households
+                - source
+                - page
+                - fact
+            type: object
+        Rayon:
+            properties:
+                center_now:
+                    type: string
+                description:
+                    type: string
+                fact:
+                    type: string
+                name:
+                    type: string
+                people:
+                    type: integer
+                slug:
+                    type: string
+                sources:
+                    items:
+                        $ref: '#/components/schemas/Source'
+                    type: array
+                villages:
+                    items:
+                        $ref: '#/components/schemas/VillageRef'
+                    type: array
+            required:
+                - slug
+                - name
+                - center_now
+                - fact
+                - people
+                - description
+                - villages
+                - sources
+            type: object
+        RayonRef:
+            properties:
+                center_now:
+                    type: string
+                fact:
+                    type: string
+                name:
+                    type: string
+                people:
+                    type: integer
+                slug:
+                    type: string
+            required:
+                - slug
+                - name
+                - center_now
+                - fact
+                - people
+            type: object
+        Redirect:
+            properties:
+                permanent:
+                    type: boolean
+                to:
+                    type: string
+            required:
+                - to
+                - permanent
+            type: object
+        Source:
+            properties:
+                archive_ref:
+                    type: string
+                author:
+                    type: string
+                claim:
+                    type: string
+                field:
+                    type: string
+                kind:
+                    type: string
+                license:
+                    type: string
+                page:
+                    type: string
+                publisher:
+                    type: string
+                title:
+                    type: string
+                url:
+                    type: string
+                year:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+            required:
+                - kind
+                - title
+                - author
+                - year
+                - publisher
+                - url
+                - archive_ref
+                - license
+                - field
+                - page
+                - claim
+            type: object
+        TreeLink:
+            properties:
+                a:
+                    type: integer
+                b:
+                    type: integer
+                fact:
+                    type: string
+                kind:
+                    type: string
+            required:
+                - kind
+                - a
+                - b
+                - fact
+            type: object
+        TreeNode:
+            properties:
+                born:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                died:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                fact:
+                    type: string
+                id:
+                    type: integer
+                name:
+                    type: string
+                slug:
+                    type: string
+            required:
+                - id
+                - slug
+                - name
+                - born
+                - died
+                - fact
+            type: object
+        Variant:
+            properties:
+                height:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                mime:
+                    type: string
+                name:
+                    type: string
+                url:
+                    type: string
+                width:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+            required:
+                - name
+                - url
+                - mime
+                - width
+                - height
+            type: object
+        Village:
+            properties:
+                aliases:
+                    items:
+                        type: string
+                    type: array
+                articles:
+                    items:
+                        $ref: '#/components/schemas/ArticleRef'
+                    type: array
+                current:
+                    type: string
+                description:
+                    type: string
+                elevation_m:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                fact:
+                    type: string
+                families:
+                    items:
+                        $ref: '#/components/schemas/FamilyRef'
+                    type: array
+                lake_distance_km:
+                    anyOf:
+                        - type: number
+                        - type: "null"
+                lat:
+                    type: number
+                lon:
+                    type: number
+                media:
+                    items:
+                        $ref: '#/components/schemas/Media'
+                    type: array
+                migrations:
+                    items:
+                        $ref: '#/components/schemas/Move'
+                    type: array
+                name:
+                    type: string
+                names:
+                    items:
+                        $ref: '#/components/schemas/NameRow'
+                    type: array
+                people:
+                    type: integer
+                persons:
+                    items:
+                        $ref: '#/components/schemas/PersonRef'
+                    type: array
+                places:
+                    items:
+                        $ref: '#/components/schemas/PlaceRef'
+                    type: array
+                population:
+                    items:
+                        $ref: '#/components/schemas/PopRow'
+                    type: array
+                rayon:
+                    type: string
+                rayon_name:
+                    type: string
+                resettled:
+                    type: string
+                scene:
+                    type: string
+                slug:
+                    type: string
+                sources:
+                    items:
+                        $ref: '#/components/schemas/Source'
+                    type: array
+                wikipedia_az:
+                    type: string
+            required:
+                - slug
+                - name
+                - current
+                - aliases
+                - rayon
+                - lon
+                - lat
+                - elevation_m
+                - lake_distance_km
+                - scene
+                - people
+                - fact
+                - rayon_name
+                - description
+                - resettled
+                - wikipedia_az
+                - names
+                - population
+                - persons
+                - families
+                - places
+                - media
+                - articles
+                - migrations
+                - sources
+            type: object
+        VillageRef:
+            properties:
+                aliases:
+                    items:
+                        type: string
+                    type: array
+                current:
+                    type: string
+                elevation_m:
+                    anyOf:
+                        - type: integer
+                        - type: "null"
+                fact:
+                    type: string
+                lake_distance_km:
+                    anyOf:
+                        - type: number
+                        - type: "null"
+                lat:
+                    type: number
+                lon:
+                    type: number
+                name:
+                    type: string
+                people:
+                    type: integer
+                rayon:
+                    type: string
+                scene:
+                    type: string
+                slug:
+                    type: string
+            required:
+                - slug
+                - name
+                - current
+                - aliases
+                - rayon
+                - lon
+                - lat
+                - elevation_m
+                - lake_distance_km
+                - scene
+                - people
+                - fact
+            type: object
+        Word:
+            properties:
+                audio:
+                    type: string
+                example:
+                    type: string
+                fact:
+                    type: string
+                meaning:
+                    type: string
+                village:
+                    type: string
+                village_slug:
+                    type: string
+                word:
+                    type: string
+            required:
+                - word
+                - meaning
+                - example
+                - village
+                - village_slug
+                - audio
+                - fact
+            type: object
+    securitySchemes:
+        session:
+            in: cookie
+            name: __Host-goyce
+            type: apiKey
+info:
+    description: Файл создаёт make generate. Руками не править.
+    title: Göyçə Mahalı API
+    version: "1"
+openapi: 3.1.0
+paths:
+    /api/v1/articles:
+        get:
+            parameters:
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+                - in: query
+                  name: section
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/ArticleRef'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Статьи и воспоминания
+    /api/v1/articles/{slug}:
+        get:
+            parameters:
+                - in: path
+                  name: slug
+                  required: true
+                  schema:
+                    type: string
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Article'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Статья
+    /api/v1/bibliography:
+        get:
+            parameters:
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/Source'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Книги, статьи и сайты
+    /api/v1/dialect:
+        get:
+            parameters:
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/Word'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Словарь говора
+    /api/v1/documents/{slug}:
+        get:
+            parameters:
+                - in: path
+                  name: slug
+                  required: true
+                  schema:
+                    type: string
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Document'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Документ
+    /api/v1/families:
+        get:
+            parameters:
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/FamilyRef'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Роды
+    /api/v1/families/{slug}:
+        get:
+            parameters:
+                - in: path
+                  name: slug
+                  required: true
+                  schema:
+                    type: string
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Family'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Родословное дерево
+    /api/v1/history:
+        get:
+            parameters:
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/History'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Хронология, переселения, документы
+    /api/v1/media:
+        get:
+            parameters:
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+                - in: query
+                  name: kind
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/Media'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Медиатека
+    /api/v1/pages/{slug}:
+        get:
+            parameters:
+                - in: path
+                  name: slug
+                  required: true
+                  schema:
+                    type: string
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Page'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Страница из CMS
+    /api/v1/people:
+        get:
+            parameters:
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/PersonRef'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Все люди
+    /api/v1/people/{slug}:
+        get:
+            parameters:
+                - in: path
+                  name: slug
+                  required: true
+                  schema:
+                    type: string
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Person'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Человек
+    /api/v1/places/{slug}:
+        get:
+            parameters:
+                - in: path
+                  name: slug
+                  required: true
+                  schema:
+                    type: string
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Place'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Место
+    /api/v1/rayons/{slug}:
+        get:
+            parameters:
+                - in: path
+                  name: slug
+                  required: true
+                  schema:
+                    type: string
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Rayon'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Район
+    /api/v1/redirect:
+        get:
+            parameters:
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+                - in: query
+                  name: path
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Redirect'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Куда переехал адрес
+    /api/v1/search:
+        get:
+            parameters:
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+                - in: query
+                  name: q
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                items:
+                                    $ref: '#/components/schemas/Hit'
+                                type: array
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Поиск по сайту
+    /api/v1/site:
+        get:
+            parameters:
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Bootstrap'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: 'Меню, тема, тексты, районы и сёла: всё, что нужно каждой странице'
+    /api/v1/villages/{slug}:
+        get:
+            parameters:
+                - in: path
+                  name: slug
+                  required: true
+                  schema:
+                    type: string
+                - in: query
+                  name: lang
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Village'
+                    description: Готово
+                default:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorBody'
+                    description: Готово
+            summary: Село
