@@ -29,10 +29,26 @@ for _ in $(seq 60); do
   docker exec goyce-mahali-shared-clamav-1 sh -c 'test -e /var/lib/clamav/main.cvd -o -e /var/lib/clamav/main.cld' && break
   sleep 5
 done
-start=$SECONDS
-# shellcheck disable=SC2016
-answer=$(printf '%s%s' 'X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR' '-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*' | timeout 200 docker run --rm -i --network goyce-mahali-scan busybox:1.37 sh -c '{ printf "zINSTREAM\0\0\0\0\104"; cat; printf "\0\0\0\0"; sleep 90; } | nc clamav 3310 & sleep 80; kill %1 2>/dev/null; true' | tr -d '\0')
-[[ $answer == *FOUND* ]] || { echo "FAIL: ClamAV: $answer" >&2; docker logs --tail 20 goyce-mahali-shared-clamav-1 >&2; exit 1; }
+ip=$(docker inspect -f '{{(index .NetworkSettings.Networks "goyce-mahali-scan").IPAddress}}' goyce-mahali-shared-clamav-1)
+python3 - "$ip" <<'PY'
+import os, socket, struct, sys, time
+def scan(chunks):
+    s = socket.create_connection((sys.argv[1], 3310), 10)
+    s.settimeout(290)
+    s.sendall(b"zINSTREAM\0")
+    for c in chunks:
+        s.sendall(struct.pack(">I", len(c)) + c)
+    s.sendall(bytes(4))
+    return s.recv(4096)
+t = time.time()
+r = scan([b"X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR" + b"-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*"])
+assert b"FOUND" in r, r
+print(f"антивирус нашёл EICAR за {time.time() - t:.0f} с вместе с запуском clamd")
+b, t = os.urandom(1 << 20), time.time()
+r = scan(b for _ in range(300))
+assert r.endswith(b" OK\0"), r
+print(f"файл 300 МБ проверен за {time.time() - t:.0f} с")
+PY
 scan_peak=$(own "$(cg goyce-mahali-shared-clamav-1)")
 total_scan=$(own "$slice")
 echo "антивирус нашёл EICAR ($((SECONDS - start)) с вместе с ожиданием теста)"
