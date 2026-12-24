@@ -228,8 +228,12 @@ backup_ready() {
   done
   grep -qE '^(age1|ssh-ed25519 )' "$ETC/backup-recipients.txt" 2>/dev/null ||
     die "бэкап не настроен: нет ключа владельца в $ETC/backup-recipients.txt. См. docs/SECRETS.md"
+  # age не даёт смешивать постквантовые ключи с обычными, а SSH-ключи обычные.
+  if grep -q '^age1pq' "$ETC/backup-recipients.txt"; then
+    die "постквантовый ключ age1pq… не подходит. Создайте обычный: age-keygen -pq=false, или возьмите SSH-ключ ed25519"
+  fi
   if [[ -z $(env_get "$ENV_FILE" BACKUP_IDENTITY) ]]; then
-    dc run --rm --no-deps -T --entrypoint age-keygen backup 2>/dev/null | grep '^AGE-SECRET-KEY-' | env_set "$ENV_FILE" BACKUP_IDENTITY
+    dc run --rm --no-deps -T --entrypoint age-keygen backup -pq=false 2>/dev/null | grep '^AGE-SECRET-KEY-' | env_set "$ENV_FILE" BACKUP_IDENTITY
     [[ -n $(env_get "$ENV_FILE" BACKUP_IDENTITY) ]] || die "не удалось создать ключ сервера"
     say "создан ключ сервера BACKUP_IDENTITY"
     rm -f "$VARS"
