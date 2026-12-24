@@ -54,7 +54,7 @@ for _ in $(seq 60); do
   sleep 5
 done
 ip=$(docker inspect -f '{{(index .NetworkSettings.Networks "goyce-mahali-scan").IPAddress}}' goyce-mahali-shared-clamav-1)
-python3 - "$ip" <<'PY'
+python3 - "$ip" <<'PY' || { docker logs --tail 15 goyce-mahali-shared-clamav-1; cat "$slice/memory.events" "$(cg goyce-mahali-shared-clamav-1)/memory.events"; exit 1; } >&2
 import os, socket, struct, sys, time
 def scan(chunks):
     s = socket.create_connection((sys.argv[1], 3310), 10)
@@ -64,14 +64,17 @@ def scan(chunks):
         s.sendall(struct.pack(">I", len(c)) + c)
     s.sendall(bytes(4))
     return s.recv(4096)
+def scan_twice(make):  # второй раз по уже загруженным базам
+    scan(make())
+    return scan(make())
 t = time.time()
 r = scan([b"X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR" + b"-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*"])
 assert b"FOUND" in r, r
 print(f"антивирус нашёл EICAR за {time.time() - t:.0f} с вместе с запуском clamd")
 b, t = os.urandom(1 << 20), time.time()
-r = scan(b for _ in range(300))
+r = scan_twice(lambda: (b for _ in range(300)))
 assert r.endswith(b" OK\0"), r
-print(f"файл 300 МБ проверен за {time.time() - t:.0f} с")
+print(f"файл 300 МБ проверен дважды за {time.time() - t:.0f} с")
 PY
 scan_peak=$(own "$(cg goyce-mahali-shared-clamav-1)")
 total_scan=$(own "$slice")
