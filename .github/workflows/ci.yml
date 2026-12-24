@@ -133,7 +133,7 @@ jobs:
     timeout-minutes: 30
     env:
       E2E_BASE_URL: http://localhost:8088
-      DATABASE_URL: postgres://goyce@localhost:5432/goyce?sslmode=disable
+      DATABASE_URL: postgres://goyce@localhost:5432/goyce_dev?sslmode=disable
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

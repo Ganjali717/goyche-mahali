@@ -26,7 +26,7 @@ die() { echo "FAIL: $*" >&2; dc logs --tail 8 >&2 || true; exit 1; }
 
 dc up -d --wait --quiet-pull 2>/dev/null || die "стек не поднялся"
 
-ver=$(dc exec -T postgres psql -U goyce -d goyce -Atc 'create extension pg_trgm; show server_version_num' | tail -n1)
+ver=$(dc exec -T postgres psql -U goyce -d goyce_dev -Atc 'create extension pg_trgm; show server_version_num' | tail -n1)
 [[ $ver == 18* ]] || die "ожидался PostgreSQL 18, получен $ver"
 ok "PostgreSQL 18, pg_trgm"
 
@@ -71,6 +71,8 @@ route /cms/people web
 route /api/v1/villages api
 route /api/cms/v1/people api
 route /healthz api
+route /media/x.jpg api
+route /sitemap.xml api
 [[ $(get "$base/readyz") == 404 ]] || die "/readyz виден снаружи"
 ok "маршруты Caddy"
 

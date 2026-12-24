@@ -12,9 +12,6 @@ for a in "$@"; do
   case $a in
     --app)
       profiles+=(--profile app)
-      BACKEND_CONTEXT=$(infra/ci/build-context.sh backend)
-      FRONTEND_CONTEXT=$(infra/ci/build-context.sh frontend)
-      export BACKEND_CONTEXT FRONTEND_CONTEXT
       export DEV_API_UPSTREAM=api:8080 DEV_WEB_UPSTREAM=web:3000
       ;;
     --scan)

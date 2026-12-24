@@ -12,7 +12,7 @@ docker compose -f compose.dev.yml --profile app --profile scan down -v   # и с
 | Что | Адрес |
 |---|---|
 | Сайт через Caddy | http://localhost:8088 |
-| PostgreSQL | `localhost:5432`, пользователь и база `goyce`, без пароля |
+| PostgreSQL | `localhost:5432`, пользователь `goyce`, база `goyce_dev`, без пароля |
 | S3 | http://localhost:7070, ключи в `.env` |
 | ClamAV | `localhost:3310` |
 

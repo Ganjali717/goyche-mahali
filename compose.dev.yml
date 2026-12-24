@@ -12,13 +12,13 @@ services:
     image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
     environment:
       POSTGRES_USER: goyce
-      POSTGRES_DB: goyce
+      POSTGRES_DB: goyce_dev
       POSTGRES_HOST_AUTH_METHOD: trust
     ports: ["127.0.0.1:${DEV_PG_PORT:-5432}:5432"]
     # С 18-й версии том монтируется на уровень выше каталога данных.
     volumes: ["pg:/var/lib/postgresql"]
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "goyce", "-d", "goyce"]
+      test: ["CMD", "pg_isready", "-U", "goyce", "-d", "goyce_dev"]
       interval: 3s
       timeout: 3s
       retries: 20
@@ -67,12 +67,12 @@ services:
     profiles: [app]
     image: goyce-backend:dev
     build: &backend
-      context: ${BACKEND_CONTEXT:-backend}
-      dockerfile: ${PWD}/backend/Dockerfile
+      context: .
+      dockerfile: backend/Dockerfile
     command: ["migrate", "up"]
     environment: &appenv
       APP_ENV: development
-      DATABASE_URL: postgres://goyce@postgres:5432/goyce?sslmode=disable
+      DATABASE_URL: postgres://goyce@postgres:5432/goyce_dev?sslmode=disable
       PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8088}
       SESSION_KEY: ${SESSION_KEY-}
       TOTP_KEY: ${TOTP_KEY-}
@@ -107,9 +107,11 @@ services:
     profiles: [app]
     image: goyce-frontend:dev
     build:
-      context: ${FRONTEND_CONTEXT:-frontend}
-      dockerfile: ${PWD}/frontend/Dockerfile
-    environment: *appenv
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8088}
+      API_URL: http://api:8080
 
 volumes:
   pg:
