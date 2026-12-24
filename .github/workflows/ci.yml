@@ -90,6 +90,7 @@ jobs:
           docker buildx build -q -f infra/clamav/Dockerfile -t goyce-clamav:dev --load .
           docker buildx build -q -f infra/backup/Dockerfile -t goyce-backup:dev --load .
       - run: infra/backup/test/backup_test.sh
+      - run: infra/test/app_media.sh
       - run: infra/deploy/test/vm.sh
 
   cloudflare:
