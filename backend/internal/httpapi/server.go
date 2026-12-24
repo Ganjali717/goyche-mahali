@@ -23,11 +23,12 @@ const sessionCookie = "__Host-goyce"
 type Pinger interface{ Ping(context.Context) error }
 
 type Server struct {
-	Config config.Config
-	DB     Pinger
-	Site   *public.Site
-	Store  *postgres.Store
-	Auth   *app.Auth
+	Config  config.Config
+	DB      Pinger
+	Site    *public.Site
+	Store   *postgres.Store
+	Auth    *app.Auth
+	Content *app.Content
 }
 
 func (s *Server) queries() *gen.Queries { return gen.New(s.Store.Pool) }
@@ -57,7 +58,7 @@ func (s *Server) health(mux *http.ServeMux) {
 }
 
 func (s *Server) routes() []route {
-	return slices.Concat(s.publicRoutes(), s.authRoutes(), s.userRoutes())
+	return slices.Concat(s.publicRoutes(), s.authRoutes(), s.userRoutes(), s.contentRoutes(), s.workRoutes())
 }
 
 func (s *Server) handle(r route) http.Handler {
