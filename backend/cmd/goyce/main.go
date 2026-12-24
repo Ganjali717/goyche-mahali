@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/postgres"
+	"github.com/Ganjali717/goyche-mahali/backend/internal/app"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/config"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/httpapi"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/importer"
@@ -23,6 +24,7 @@ const usage = `goyce <команда>
 
   serve                     запустить API
   migrate up|down|status    миграции базы
+  admin create              создать владельца, а если он есть, администратора
   import [файл]             загрузить data/goyce-db.json; повторный запуск не затирает правки
 `
 
@@ -54,6 +56,10 @@ func run(ctx context.Context, args []string) error {
 			return err
 		}
 		return postgres.Migrate(ctx, url, command, false)
+	case "admin":
+		return adminCommand(ctx, args[1:])
+	case "demo-users":
+		return demoUsers(ctx, args[1:])
 	case "import":
 		return importData(ctx, args[1:])
 	default:
@@ -73,7 +79,8 @@ func serve(ctx context.Context) error {
 	}
 	defer db.Close()
 	store := &postgres.Store{Pool: db}
-	api := &httpapi.Server{Config: cfg, DB: db, Site: &public.Site{Store: store, ShowUnreviewed: cfg.ShowUnreviewed}}
+	auth := &app.Auth{Store: store, SessionKey: cfg.SessionKey, TOTPKey: cfg.TOTPKey, PublicURL: cfg.PublicURL, Attempts: app.NewLimiter()}
+	api := &httpapi.Server{Config: cfg, DB: db, Store: store, Auth: auth, Site: &public.Site{Store: store, ShowUnreviewed: cfg.ShowUnreviewed}}
 	srv := &http.Server{
 		Addr: cfg.Addr, Handler: api.Handler(),
 		ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 2 * time.Minute,
