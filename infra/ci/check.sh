@@ -64,7 +64,7 @@ deps() {
 
 selftest() {
   local t
-  for t in infra/ci/test/*.sh; do
+  for t in infra/ci/test/*.sh infra/server/test/*.sh; do
     echo "== $t"
     bash "$t"
   done

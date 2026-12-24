@@ -1,0 +1,15 @@
+{
+  "name": "goyce-mahali-cloudflare",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.mjs'"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "miniflare": "^4.20260730.0"
+  }
+}
