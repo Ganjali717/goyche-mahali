@@ -8,6 +8,15 @@
   --good-wash: #e4f3ea;
   --warn-wash: #fdf3dc;
 }
+/* длинное слово переносится и не распирает страницу; в таблицах и на кнопках слова целые */
+body {
+  overflow-wrap: anywhere;
+}
+th,
+nav,
+button {
+  overflow-wrap: break-word;
+}
 h1,
 h2,
 h3 {
