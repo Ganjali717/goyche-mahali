@@ -132,10 +132,12 @@ export function Header({ over = false }: { over?: boolean }) {
 /** Выбор хранится в cookie: сервер сразу отдаёт крупную страницу, она не мигает. */
 function BigFont() {
   const { t } = useSite();
-  const [big, setBig] = useState(use(EnvContext).big);
+  const env = use(EnvContext);
   const root = () => document.documentElement;
-  // шапка пересоздаётся при переходах, а выбор уже стоит на странице
-  useEffect(() => setBig(root().hasAttribute('data-big')), []);
+  // шапка пересоздаётся при переходах, а выбор уже стоит на странице: на сервере он из cookie, в браузере с неё
+  const [big, setBig] = useState(() =>
+    typeof document === 'undefined' ? env.big : root().hasAttribute('data-big'),
+  );
   return (
     <button
       type="button"
