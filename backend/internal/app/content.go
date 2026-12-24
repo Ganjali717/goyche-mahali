@@ -232,6 +232,24 @@ func (c *Content) toStatus(ctx context.Context, actor domain.Actor, e domain.Ent
 	}
 }
 
+// publishSources: сайт показывает только опубликованные источники. Источник заявки ждёт проверки вместе
+// с материалом, поэтому и выходит вместе с ним. Архивный источник редактор убрал сам, его не трогаем.
+func (c *Content) publishSources(ctx context.Context, tx pgx.Tx, actor domain.Actor, cites []postgres.Citation) error {
+	e, _ := domain.FindEntity("source")
+	for _, ct := range cites {
+		src, err := postgres.GetItem(ctx, tx, e, ct.SourceID, true)
+		if err != nil {
+			return err
+		}
+		if src.Status == domain.StatusDraft || src.Status == domain.StatusReview {
+			if _, err := c.changeTx(ctx, tx, actor, e, src.ID, src.Version, "published", c.toStatus(ctx, actor, e, src.ID, domain.StatusPublished)); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
 type changeFunc func(tx pgx.Tx, old postgres.Item) (map[string]any, []postgres.Citation, domain.Status, domain.Fact, error)
 
 func (c *Content) change(ctx context.Context, actor domain.Actor, e domain.Entity, id int64, version int, action string, f changeFunc) (postgres.Item, error) {
@@ -272,6 +290,11 @@ func (c *Content) changeTx(ctx context.Context, tx pgx.Tx, actor domain.Actor, e
 	}
 	if err := moveAddress(ctx, tx, e, old, data); err != nil {
 		return old, err
+	}
+	if status == domain.StatusPublished && old.Status != status {
+		if err := c.publishSources(ctx, tx, actor, cites); err != nil {
+			return old, err
+		}
 	}
 	return c.record(ctx, tx, actor, e, id, action)
 }

@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -226,5 +227,63 @@ func TestSearchForgivesTyposAndCase(t *testing.T) {
 	}
 	for _, q := range []string{"", "%", "_", "'; DROP TABLE village; --"} {
 		must[[]public.Hit](t)(s.Search(ctx, "az", q))
+	}
+}
+
+// Спорный факт показан вместе со словами каждого источника; о скрытых людях спор не выдаёт ничего.
+func TestDisputedFactsShowEveryVersion(t *testing.T) {
+	s := site(t, true)
+	exec(t, s, `INSERT INTO village_name (village_id, name, era, status, fact_status) SELECT id, 'Köhnə ad', 'historical', 'published', 'disputed' FROM village WHERE slug = 'agkilse'`)
+	exec(t, s, `INSERT INTO migration (village_id, destination, status, fact_status) SELECT id, 'Goranboy', 'published', 'disputed' FROM village WHERE slug = 'agkilse'`)
+	exec(t, s, `UPDATE kinship SET fact_status = 'disputed' WHERE person_a = (SELECT id FROM person WHERE slug = 'qemgin-fezi')`)
+	exec(t, s, `DELETE FROM citation WHERE entity_type = 'kinship'`)
+	exec(t, s, `INSERT INTO citation (source_id, entity_type, entity_id, claim, page)
+		SELECT src.id, x.type, x.id, 'versiya ' || src.n, '7' FROM (SELECT id, row_number() OVER (ORDER BY id) AS n FROM source WHERE status = 'published' LIMIT 2) src,
+		(SELECT 'village_name' AS type, id FROM village_name UNION ALL SELECT 'migration', id FROM migration UNION ALL SELECT 'kinship', id FROM kinship) x`)
+
+	check := func(what string, got []public.Version, disputed bool) {
+		t.Helper()
+		if !disputed && len(got) != 0 {
+			t.Errorf("%s: версии у бесспорного факта: %+v", what, got)
+		}
+		if disputed && (len(got) != 2 || got[0].Claim != "versiya 1" || got[1].Claim != "versiya 2" || got[0].Title == "" || got[0].Page != "7") {
+			t.Errorf("%s: версии неполные: %+v", what, got)
+		}
+	}
+	v := must[public.Village](t)(s.Village(ctx, "az", "agkilse"))
+	found := 0
+	for _, n := range v.Names {
+		check(n.Name, n.Versions, n.Fact == "disputed")
+		if n.Fact == "disputed" {
+			found++
+		}
+	}
+	for _, m := range v.Migrations {
+		check(m.Destination, m.Versions, m.Fact == "disputed")
+		if m.Fact == "disputed" {
+			found++
+		}
+	}
+	if found != 2 {
+		t.Fatalf("спорных строк %d, ждали 2", found)
+	}
+
+	// живой сын без согласия: связь с ним не названа ни у отца, ни в дереве
+	father := must[public.Person](t)(s.Person(ctx, "az", "qemgin-fezi"))
+	tree := must[public.Family](t)(s.Family(ctx, "az", "mesedi-qasim-nesli"))
+	for _, d := range slices.Concat(father.Kin.Disputes, tree.Kin.Disputes) {
+		if strings.Contains(d.A+d.B, "Azər") {
+			t.Errorf("спор выдаёт скрытого человека: %+v", d)
+		}
+	}
+	exec(t, s, `UPDATE person SET consent_by = 'özü', consent_on = '2026-12-01' WHERE slug = 'azer-kerimov'`)
+	father = must[public.Person](t)(s.Person(ctx, "az", "qemgin-fezi"))
+	if len(father.Kin.Disputes) == 0 {
+		t.Fatal("спор о родстве не показан")
+	}
+	check("родство", father.Kin.Disputes[0].Versions, true)
+	tree = must[public.Family](t)(s.Family(ctx, "az", "mesedi-qasim-nesli"))
+	if len(tree.Kin.Disputes) == 0 {
+		t.Fatal("спор о родстве не показан в дереве")
 	}
 }

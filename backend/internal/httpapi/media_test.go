@@ -238,7 +238,7 @@ func TestMemoryBecomesArticle(t *testing.T) {
 	cover := body[itemOut](t, editor.want(200, "GET", "/content/media/"+itoa(refInt(it.Data["cover_id"])), nil))
 	editor.status("media", cover, domain.StatusPublished)
 	editor.status("article", it, domain.StatusPublished)
-	if a := site[public.Article](b, 200, "/articles/nenemin-xatiresi"); a.Village != "Ağkilsə" || a.Cover == nil || len(a.Cover.Variants) != 3 {
+	if a := site[public.Article](b, 200, "/articles/nenemin-xatiresi"); a.Village != "Ağkilsə" || a.Cover == nil || len(a.Cover.Variants) != 3 || len(a.Sources) != 1 {
 		t.Errorf("на сайте: %+v", a)
 	}
 }
@@ -269,6 +269,9 @@ func TestOtherSubmissions(t *testing.T) {
 	rejected := send("memory", nil, "Mətn")
 	mod.want(422, "POST", rejected+"/reject", noteIn{})
 	mod.want(200, "POST", rejected+"/take", noteIn{"baxıram"})
+	if e := code(t, b.user(domain.Editor).want(409, "POST", rejected+"/take", noteIn{})); e.By != "moderator" {
+		t.Errorf("заявку взяли двое: %+v", e)
+	}
 	mod.want(200, "POST", rejected+"/reject", noteIn{"Müəllif razı deyil"})
 	list := body[submissionList](t, mod.want(200, "GET", "/submissions?state=rejected", nil))
 	if len(list.Items) != 1 || list.Counts["accepted"] != 4 {

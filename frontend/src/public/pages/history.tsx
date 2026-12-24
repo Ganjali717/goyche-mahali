@@ -1,7 +1,7 @@
 import type { Api } from '../api';
 import { page } from '../page';
 import { useSite } from '../site';
-import { A, Empty, Fact, listFacts, Page, RichText, Scroll, Sources, submitPath } from '../ui';
+import { A, Empty, Fact, Versions, listFacts, Page, RichText, Scroll, Sources, submitPath } from '../ui';
 import { ArticleList } from './culture';
 
 type Event = Api['Event'];
@@ -128,6 +128,7 @@ function Migrations({ moves }: { moves: Api['Move'][] }) {
                 <td>
                   {m.destination} {mark(m)}
                   {m.note && <span className="soft"> {m.note}</span>}
+                  <Versions list={m.versions} />
                 </td>
                 <td>{m.year}</td>
                 <td>{m.households}</td>

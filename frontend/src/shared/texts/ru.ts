@@ -248,6 +248,9 @@ export const ru: Texts = {
   'fact.unchecked.item': 'Редактор ещё не проверял эти сведения.',
   'fact.disputed': 'Источники расходятся',
   'fact.disputed.text': 'Источники говорят разное. Показываем все версии.',
+  'kin.unchecked': 'Часть этих связей редактор ещё не проверил.',
+  'kin.parent': '{a} (родитель) и {b} (ребёнок)',
+  'kin.spouse': '{a} и {b} (супруги)',
   'sources.title': 'Источники',
   'sources.page': 'с. {page}',
 

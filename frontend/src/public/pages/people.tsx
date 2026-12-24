@@ -11,6 +11,7 @@ import {
   Crumbs,
   Empty,
   Fact,
+  KinFacts,
   Page,
   personLine,
   PersonList,
@@ -308,6 +309,7 @@ function PersonView({ data: p }: { data: Api['Person'] }) {
               <PersonList people={list} />
             </div>
           ))}
+          <KinFacts kin={p.kin} />
         </section>
       )}
       {p.media.length > 0 && (

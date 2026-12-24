@@ -185,6 +185,13 @@ func (s *Media) decide(ctx context.Context, actor domain.Actor, id int64, state 
 		if x.State == "accepted" { // материал уже создан, второй раз решать нечего
 			return &ConflictError{By: x.State}
 		}
+		if x.State == "in_work" && state == "in_work" && x.HandledBy != nil && *x.HandledBy != actor.ID {
+			u, err := q.UserByID(ctx, *x.HandledBy)
+			if err != nil {
+				return err
+			}
+			return &ConflictError{By: u.Name} // заявку уже разбирает другой модератор
+		}
 		out := Accepted{}
 		if f != nil {
 			if out, err = f(tx, x); err != nil {

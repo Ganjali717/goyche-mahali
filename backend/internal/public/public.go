@@ -97,6 +97,19 @@ func (s *Site) sources(ctx context.Context, entity string, id int64) ([]Source, 
 		FROM citation c JOIN source s ON s.id = c.source_id WHERE c.entity_type = $1 AND c.entity_id = $2 AND s.status = 'published' ORDER BY c.id`, entity, id)
 }
 
+// Version это слова одного источника о спорном факте.
+type Version struct {
+	Claim string `json:"claim"`
+	Title string `json:"title"`
+	Page  string `json:"page"`
+}
+
+// versions собирает версии спорного факта для строк, у которых нет своей страницы с источниками. У остальных список пуст.
+func versions(entity, t string) string {
+	return `CASE WHEN ` + t + `.fact_status = 'disputed' THEN coalesce((SELECT jsonb_agg(jsonb_build_object('claim', c.claim, 'title', s.title, 'page', c.page) ORDER BY c.id)
+		FROM citation c JOIN source s ON s.id = c.source_id WHERE c.entity_type = '` + entity + `' AND c.entity_id = ` + t + `.id AND s.status = 'published'), '[]') ELSE '[]' END`
+}
+
 type Variant struct {
 	Name   string `json:"name"`
 	URL    string `json:"url"`
@@ -270,6 +283,8 @@ type NameRow struct {
 	To   *int   `json:"year_to"`
 	Note string `json:"note"`
 	Fact string `json:"fact"`
+
+	Versions []Version `json:"versions"`
 }
 
 type PopRow struct {
@@ -301,6 +316,8 @@ type Move struct {
 	Households  *int   `json:"households"`
 	Note        string `json:"note"`
 	Fact        string `json:"fact"`
+
+	Versions []Version `json:"versions"`
 }
 
 type Village struct {
@@ -335,7 +352,7 @@ func (s *Site) Village(ctx context.Context, lang, slug string) (Village, error) 
 	if i := slices.IndexFunc(all, func(v VillageRef) bool { return v.Slug == slug }); i >= 0 {
 		out.VillageRef = all[i]
 	}
-	if out.Names, err = collect[NameRow](ctx, s.q(), "SELECT n.name, n.era, n.year_from, n.year_to, n.note, n.fact_status::text FROM village_name n WHERE n.village_id = $1 AND "+s.vis("n")+
+	if out.Names, err = collect[NameRow](ctx, s.q(), "SELECT n.name, n.era, n.year_from, n.year_to, n.note, n.fact_status::text, "+versions("village_name", "n")+" FROM village_name n WHERE n.village_id = $1 AND "+s.vis("n")+
 		" ORDER BY CASE n.era WHEN 'historical' THEN 1 WHEN 'soviet' THEN 2 ELSE 3 END, n.year_from NULLS FIRST, n.id", id); err != nil {
 		return out, err
 	}
@@ -372,10 +389,10 @@ func withMainNames(list []NameRow, v VillageRef) []NameRow {
 		return slices.ContainsFunc(list, func(n NameRow) bool { return n.Era == era })
 	}
 	if !has("historical") {
-		list = append([]NameRow{{Name: v.Name, Era: "historical", Fact: v.Fact}}, list...)
+		list = append([]NameRow{{Name: v.Name, Era: "historical", Fact: v.Fact, Versions: []Version{}}}, list...)
 	}
 	if !has("current") && v.Current != "" {
-		list = append(list, NameRow{Name: v.Current, Era: "current", Fact: v.Fact})
+		list = append(list, NameRow{Name: v.Current, Era: "current", Fact: v.Fact, Versions: []Version{}})
 	}
 	return list
 }
@@ -386,7 +403,7 @@ func (s *Site) places(ctx context.Context, lang, where string, args ...any) ([]P
 
 func (s *Site) moves(ctx context.Context, lang, where string, args ...any) ([]Move, error) {
 	return collect[Move](ctx, s.q(), "SELECT "+tr("village", "v", "name_az", lang)+", v.slug, "+tr("migration", "g", "destination", lang)+", g.year, g.households, "+tr("migration", "g", "note", lang)+
-		", g.fact_status::text FROM migration g JOIN village v ON v.id = g.village_id WHERE "+s.vis("g")+" AND "+s.vis("v")+" AND "+where+" ORDER BY g.year NULLS LAST, v.name_az", args...)
+		", g.fact_status::text, "+versions("migration", "g")+" FROM migration g JOIN village v ON v.id = g.village_id WHERE "+s.vis("g")+" AND "+s.vis("v")+" AND "+where+" ORDER BY g.year NULLS LAST, v.name_az", args...)
 }
 
 type Place struct {

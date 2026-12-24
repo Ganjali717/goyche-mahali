@@ -215,7 +215,7 @@ func validHref(s string) bool {
 	return err == nil && (u.Scheme == "https" || u.Scheme == "http") && u.Host != ""
 }
 
-func (s *SiteAdmin) SaveMenu(ctx context.Context, actor domain.Actor, items []gen.MenuRow) error {
+func (s *SiteAdmin) SaveMenu(ctx context.Context, actor domain.Actor, items []gen.MenuRow, base int) error {
 	errs := domain.FieldErrors{}
 	for i, m := range items {
 		key := strconv.Itoa(i)
@@ -244,6 +244,9 @@ func (s *SiteAdmin) SaveMenu(ctx context.Context, actor domain.Actor, items []ge
 		if err != nil {
 			return err
 		}
+		if err := remember(ctx, tx, actor, "menu", base, old, items); err != nil {
+			return err
+		}
 		if err := q.ClearMenu(ctx); err != nil {
 			return err
 		}
@@ -253,8 +256,40 @@ func (s *SiteAdmin) SaveMenu(ctx context.Context, actor domain.Actor, items []ge
 				return err
 			}
 		}
-		return postgres.Audit(ctx, tx, actor, "menu", "setting", 0, "Menyu", map[string]any{"before": old})
+		return postgres.Audit(ctx, tx, actor, "menu", "setting", 0, "Menyu", nil)
 	})
+}
+
+// remember записывает новую версию меню, темы или контактов. Самая первая правка сохраняет и то, что было до неё.
+// base: версия, которую видел редактор; -1, если он её не прислал.
+func remember(ctx context.Context, tx pgx.Tx, actor domain.Actor, name string, base int, old, next any) error {
+	if _, err := tx.Exec(ctx, "SELECT pg_advisory_xact_lock(hashtext('goyce.setting.' || $1))", name); err != nil {
+		return err
+	}
+	var last int
+	var by string
+	err := tx.QueryRow(ctx, "SELECT version, user_name FROM revision WHERE entity_type = $1 AND entity_id = 0 ORDER BY version DESC LIMIT 1", name).Scan(&last, &by)
+	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+		return err
+	}
+	if base >= 0 && base != last {
+		return &ConflictError{Version: last, By: by}
+	}
+	if last == 0 {
+		if err := postgres.SaveRevision(ctx, tx, name, 0, 1, "import", old, domain.System("")); err != nil {
+			return err
+		}
+		last = 1
+	}
+	return postgres.SaveRevision(ctx, tx, name, 0, last+1, "update", next, actor)
+}
+
+// History: версии меню, темы или контактов.
+func (s *SiteAdmin) History(ctx context.Context, name string) ([]postgres.Revision, error) {
+	if name != "menu" && name != "theme" && name != "contact" {
+		return nil, postgres.ErrNotFound
+	}
+	return postgres.Revisions(ctx, s.Store.Pool, name, 0)
 }
 
 var textKey = regexp.MustCompile(`^[a-zA-Z0-9_.-]{1,120}$`)
@@ -288,7 +323,7 @@ var themeColors = map[string]string{"ink": "#0b2a3f", "lake": "#0e5a86", "action
 
 var hexColor = regexp.MustCompile(`^#[0-9a-f]{6}$`)
 
-func (s *SiteAdmin) SaveSetting(ctx context.Context, actor domain.Actor, key string, value map[string]string) error {
+func (s *SiteAdmin) SaveSetting(ctx context.Context, actor domain.Actor, key string, value map[string]string, base int) error {
 	errs := domain.FieldErrors{}
 	clean := map[string]string{}
 	for k, v := range value {
@@ -343,6 +378,13 @@ func (s *SiteAdmin) SaveSetting(ctx context.Context, actor domain.Actor, key str
 		return err
 	}
 	return s.Store.Tx(ctx, func(tx pgx.Tx) error {
+		old := map[string]string{}
+		if err := tx.QueryRow(ctx, "SELECT coalesce((SELECT value FROM setting WHERE key = $1), '{}')", key).Scan(&old); err != nil {
+			return err
+		}
+		if err := remember(ctx, tx, actor, key, base, old, clean); err != nil {
+			return err
+		}
 		if err := gen.New(tx).SetSetting(ctx, gen.SetSettingParams{Key: key, Value: raw, UpdatedBy: optional(actor.ID)}); err != nil {
 			return err
 		}
