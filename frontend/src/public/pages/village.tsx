@@ -10,6 +10,7 @@ import {
   Crumbs,
   Empty,
   Fact,
+  Versions,
   listFacts,
   Page,
   PersonList,
@@ -159,6 +160,7 @@ function Names({ names }: { names: Village['names'] }) {
             </dt>
             <dd>
               {n.name} {mark(n)}
+              <Versions list={n.versions} />
             </dd>
             {n.note && <dd className="soft">{n.note}</dd>}
           </div>
@@ -261,6 +263,7 @@ function Moves({ moves }: { moves: Village['migrations'] }) {
             </span>
             {m.note && <span>{m.note}</span>}
             {mark(m)}
+            <Versions list={m.versions} />
           </li>
         ))}
       </ul>

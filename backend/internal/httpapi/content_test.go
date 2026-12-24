@@ -297,6 +297,16 @@ func TestAutosaveAndPresence(t *testing.T) {
 	if d := body[draftOut](t, a.want(200, "GET", "/drafts/village/0", nil)); d.Found {
 		t.Error("черновик не удалён")
 	}
+	// переводчик хранит черновик перевода, но не самого материала
+	tr, author := b.user(domain.Translator), b.user(domain.Author)
+	tr.want(200, "PUT", "/drafts/tr.village/7", m{"base_version": 0, "data": m{"ru": m{}}})
+	if d := body[draftOut](t, tr.want(200, "GET", "/drafts/tr.village/7", nil)); !d.Found {
+		t.Error("черновик перевода потерян")
+	}
+	tr.want(403, "PUT", "/drafts/village/7", m{"base_version": 0, "data": m{"name_az": "x"}})
+	author.want(403, "PUT", "/drafts/tr.village/7", m{"base_version": 0, "data": m{"ru": m{}}})
+	tr.want(404, "GET", "/drafts/tr.village/0", nil)
+	tr.want(404, "GET", "/drafts/tr.population/7", nil)
 	a.want(200, "POST", "/presence/village/7", m{})
 	if list := body[[]here](t, other.want(200, "POST", "/presence/village/7", m{})); len(list) != 1 || list[0].Name != "editor" {
 		t.Errorf("не видно, кто ещё правит: %+v", list)

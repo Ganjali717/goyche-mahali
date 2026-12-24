@@ -1045,6 +1045,24 @@ components:
                 - counts
                 - submissions
             type: object
+        Dispute:
+            properties:
+                a:
+                    type: string
+                b:
+                    type: string
+                kind:
+                    type: string
+                versions:
+                    items:
+                        $ref: '#/components/schemas/Version'
+                    type: array
+            required:
+                - kind
+                - a
+                - b
+                - versions
+            type: object
         Document:
             properties:
                 body:
@@ -1254,6 +1272,8 @@ components:
                     type: string
                 hidden:
                     type: integer
+                kin:
+                    $ref: '#/components/schemas/Kin'
                 links:
                     items:
                         $ref: '#/components/schemas/TreeLink'
@@ -1293,6 +1313,7 @@ components:
                 - root
                 - nodes
                 - links
+                - kin
                 - hidden
                 - sources
             type: object
@@ -1465,6 +1486,18 @@ components:
                 - next
                 - url
             type: object
+        Kin:
+            properties:
+                disputes:
+                    items:
+                        $ref: '#/components/schemas/Dispute'
+                    type: array
+                unchecked:
+                    type: boolean
+            required:
+                - unchecked
+                - disputes
+            type: object
         LangIn:
             properties:
                 lang:
@@ -1605,6 +1638,10 @@ components:
                         - type: "null"
                 note:
                     type: string
+                versions:
+                    items:
+                        $ref: '#/components/schemas/Version'
+                    type: array
                 village:
                     type: string
                 village_slug:
@@ -1621,6 +1658,7 @@ components:
                 - households
                 - note
                 - fact
+                - versions
             type: object
         NameRow:
             properties:
@@ -1632,6 +1670,10 @@ components:
                     type: string
                 note:
                     type: string
+                versions:
+                    items:
+                        $ref: '#/components/schemas/Version'
+                    type: array
                 year_from:
                     anyOf:
                         - type: integer
@@ -1647,6 +1689,7 @@ components:
                 - year_to
                 - note
                 - fact
+                - versions
             type: object
         None:
             properties: {}
@@ -1718,6 +1761,8 @@ components:
                     anyOf:
                         - $ref: '#/components/schemas/FamilyRef'
                         - type: "null"
+                kin:
+                    $ref: '#/components/schemas/Kin'
                 media:
                     items:
                         $ref: '#/components/schemas/Media'
@@ -1772,6 +1817,7 @@ components:
                 - parents
                 - spouses
                 - children
+                - kin
                 - media
                 - articles
                 - sources
@@ -2383,6 +2429,19 @@ components:
                 - mime
                 - width
                 - height
+            type: object
+        Version:
+            properties:
+                claim:
+                    type: string
+                page:
+                    type: string
+                title:
+                    type: string
+            required:
+                - claim
+                - title
+                - page
             type: object
         Village:
             properties:
@@ -3086,7 +3145,7 @@ paths:
             security:
                 - session: []
             summary: Мои несохранённые правки
-            x-permission: content.write
+            x-permission: content.read
     /api/cms/v1/drafts/{entity}/{id}:
         delete:
             parameters:
@@ -3122,7 +3181,7 @@ paths:
             security:
                 - session: []
             summary: Удалить автосохранение
-            x-permission: content.write
+            x-permission: content.read
         get:
             parameters:
                 - in: path
@@ -3151,7 +3210,7 @@ paths:
             security:
                 - session: []
             summary: Автосохранённая форма
-            x-permission: content.write
+            x-permission: content.read
         put:
             parameters:
                 - in: path
@@ -3186,7 +3245,7 @@ paths:
             security:
                 - session: []
             summary: Автосохранить форму
-            x-permission: content.write
+            x-permission: content.read
     /api/cms/v1/export/{entity}/{format}:
         get:
             parameters:

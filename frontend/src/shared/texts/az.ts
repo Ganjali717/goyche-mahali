@@ -244,6 +244,9 @@ export const az = {
   'fact.unchecked.item': 'Bu məlumatı redaktor hələ yoxlamayıb.',
   'fact.disputed': 'Mübahisəli',
   'fact.disputed.text': 'Mənbələr fərqli məlumat verir. Hamısını göstəririk.',
+  'kin.unchecked': 'Bu qohumluqların bir hissəsini redaktor hələ yoxlamayıb.',
+  'kin.parent': '{a} (valideyn) və {b} (övlad)',
+  'kin.spouse': '{a} və {b} (həyat yoldaşları)',
   'sources.title': 'Mənbələr',
   'sources.page': 's. {page}',
 

@@ -247,6 +247,9 @@ export const en: Texts = {
   'fact.unchecked.item': 'An editor has not checked this information yet.',
   'fact.disputed': 'Disputed',
   'fact.disputed.text': 'Sources disagree. We show every version.',
+  'kin.unchecked': 'Some of these family links have not been checked yet.',
+  'kin.parent': '{a} (parent) and {b} (child)',
+  'kin.spouse': '{a} and {b} (spouses)',
   'sources.title': 'Sources',
   'sources.page': 'p. {page}',
 

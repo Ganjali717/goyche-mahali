@@ -322,12 +322,23 @@ func (s *Server) sourceUsage(r *http.Request) ([]usageRow, error) {
 }
 
 // slot: место черновика. Номер 0 у ещё не созданного материала.
+// trDraft: приставка черновика перевода. У перевода свои права, поэтому и черновик у него свой.
+const trDraft = "tr."
+
 func slot(r *http.Request) (string, int64, error) {
 	name := r.PathValue("entity")
-	if _, ok := domain.FindEntity(name); !ok && name != "population" {
+	need := domain.PermContentWrite
+	entity, isTr := strings.CutPrefix(name, trDraft)
+	if isTr {
+		need = domain.PermTranslate
+	}
+	if _, ok := domain.FindEntity(entity); !ok && name != "population" {
 		return "", 0, postgres.ErrNotFound
 	}
-	if r.PathValue("id") == "0" {
+	if !actorOf(r).Role.Can(need) {
+		return "", 0, app.ErrForbidden
+	}
+	if r.PathValue("id") == "0" && !isTr {
 		return name, 0, nil
 	}
 	id, err := pathID(r)
@@ -341,10 +352,10 @@ type here struct {
 
 func (s *Server) workRoutes() []route {
 	return []route{
-		read("/drafts", domain.PermContentWrite, "Мои несохранённые правки", func(r *http.Request) ([]gen.MyDraftsRow, error) {
+		read("/drafts", domain.PermContentRead, "Мои несохранённые правки", func(r *http.Request) ([]gen.MyDraftsRow, error) {
 			return s.queries().MyDrafts(r.Context(), actorOf(r).ID)
 		}),
-		read("/drafts/{entity}/{id}", domain.PermContentWrite, "Автосохранённая форма", func(r *http.Request) (draftOut, error) {
+		read("/drafts/{entity}/{id}", domain.PermContentRead, "Автосохранённая форма", func(r *http.Request) (draftOut, error) {
 			name, id, err := slot(r)
 			if err != nil {
 				return draftOut{}, err
@@ -355,7 +366,7 @@ func (s *Server) workRoutes() []route {
 			}
 			return draftOut{Found: err == nil, BaseVersion: int(d.BaseVersion), Data: d.Data, UpdatedAt: &d.UpdatedAt}, err
 		}),
-		write("PUT", "/drafts/{entity}/{id}", domain.PermContentWrite, "Автосохранить форму", func(_ http.ResponseWriter, r *http.Request, in draftIn) (okBody, error) {
+		write("PUT", "/drafts/{entity}/{id}", domain.PermContentRead, "Автосохранить форму", func(_ http.ResponseWriter, r *http.Request, in draftIn) (okBody, error) {
 			name, id, err := slot(r)
 			if err != nil {
 				return okBody{}, err
@@ -365,7 +376,7 @@ func (s *Server) workRoutes() []route {
 			}
 			return done(s.queries().PutDraft(r.Context(), gen.PutDraftParams{UserID: actorOf(r).ID, EntityType: name, EntityID: id, BaseVersion: int32(min(max(in.BaseVersion, 0), 1<<30)), Data: in.Data})) // #nosec G115
 		}),
-		write("DELETE", "/drafts/{entity}/{id}", domain.PermContentWrite, "Удалить автосохранение", func(_ http.ResponseWriter, r *http.Request, _ none) (okBody, error) {
+		write("DELETE", "/drafts/{entity}/{id}", domain.PermContentRead, "Удалить автосохранение", func(_ http.ResponseWriter, r *http.Request, _ none) (okBody, error) {
 			name, id, err := slot(r)
 			if err != nil {
 				return okBody{}, err

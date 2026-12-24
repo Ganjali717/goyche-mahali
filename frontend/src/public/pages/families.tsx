@@ -6,7 +6,20 @@ import { excerpt } from '../head';
 import { page } from '../page';
 import { useSite } from '../site';
 import { CARD, layoutTree, type Couple } from '../tree';
-import { A, Crumbs, Empty, Fact, listFacts, Page, RichText, Scroll, Sources, submitPath, years } from '../ui';
+import {
+  A,
+  Crumbs,
+  Empty,
+  Fact,
+  KinFacts,
+  listFacts,
+  Page,
+  RichText,
+  Scroll,
+  Sources,
+  submitPath,
+  years,
+} from '../ui';
 
 type Family = Api['Family'];
 
@@ -216,6 +229,7 @@ export const familyPage = page<Family>('nesil/:slug', {
           <FamilyPlace family={f} />
           {f.description && <RichText html={f.description} />}
           {f.nodes.length ? <FamilyTree family={f} /> : <Empty>{t('families.empty')}</Empty>}
+          <KinFacts kin={f.kin} />
           <p className="actions">
             <A className="button" to={submitPath('family', f.village)}>
               {t('families.add')}

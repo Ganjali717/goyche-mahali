@@ -818,6 +818,21 @@ main {
   font-size: var(--text);
   font-weight: 700;
 }
+.versions {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0 0 0 12px;
+  border-left: 2px solid currentcolor;
+  list-style: none;
+  font-weight: 400;
+}
+.versions b {
+  display: block;
+}
+.dispute {
+  margin-top: 16px;
+}
 .rich {
   max-width: 780px;
 }

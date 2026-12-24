@@ -16,8 +16,14 @@ const GAPS: { key: keyof Dashboard['gaps']; label: Key; to: string }[] = [
   { key: 'media_without_rights', label: 'gap.rights', to: '/content/media?f.rights=unknown' },
 ];
 
-const linkTo = (entity: string, id: number | null) =>
-  entity === 'population' ? `/content/village/${id}/population` : `/content/${entity}/${id || 'new'}`;
+/** Черновик перевода лежит под именем с приставкой: tr.village. */
+const TR = 'tr.';
+
+const linkTo = (entity: string, id: number | null) => {
+  if (entity === 'population') return `/content/village/${id}/population`;
+  if (entity.startsWith(TR)) return `/translations/${entity.slice(TR.length)}/${id}`;
+  return `/content/${entity}/${id || 'new'}`;
+};
 
 /** Выгрузка списка ничего не меняет, и открыть у неё нечего. */
 const recent = (d: Dashboard) => d.recent.filter((r) => r.entity_id);
@@ -27,7 +33,8 @@ export function HomePage() {
   const { me, entity, can, canPublish } = useSession();
   const when = useWhen();
   const loaded = useLoad('home', () => api.get<Dashboard>('/dashboard'));
-  const one = (name: string) => {
+  const one = (name: string): string => {
+    if (name.startsWith(TR)) return `${t('tr.title')}: ${one(name.slice(TR.length))}`;
     const e = entity(name);
     return e ? l(e.one) : t('tab.population');
   };
@@ -70,7 +77,7 @@ export function HomePage() {
                 )}
               </section>
             )}
-            {can('content.write') && (
+            {(can('content.write') || can('translate')) && (
               <section className="box">
                 <h2>{t('home.drafts')}</h2>
                 {d.drafts.length ? (
@@ -81,7 +88,9 @@ export function HomePage() {
                           <strong>
                             {r.entity_id ? (
                               <RefTitle
-                                entity={r.entity_type === 'population' ? 'village' : r.entity_type}
+                                entity={
+                                  r.entity_type === 'population' ? 'village' : r.entity_type.replace(TR, '')
+                                }
                                 id={r.entity_id}
                               />
                             ) : (
