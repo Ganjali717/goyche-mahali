@@ -5,7 +5,7 @@ import { errorText, useI18n } from '../i18n';
 import { badColors, THEME, type Theme } from '../lib/contrast';
 import { same } from '../lib/form';
 import { day } from '../lib/format';
-import { Async, Btn, Confirm, Note, Page, useLoad } from '../ui/base';
+import { Async, Btn, Confirm, Note, Page, useLoad, useWhen } from '../ui/base';
 import { DataTable } from '../ui/DataTable';
 import { Check, Field, TextField } from '../ui/Field';
 import { useToast } from '../ui/toast';
@@ -59,6 +59,70 @@ function useForm<T>(initial: T, send: (v: T) => Promise<unknown>) {
   return { value, setValue, error, save, bar };
 }
 
+/** Версии меню, цветов или контактов: вернуть прежние и не затереть чужую правку. */
+function useVersions(name: 'menu' | 'theme' | 'contact') {
+  const list = useLoad(`site-history:${name}`, () =>
+    api.get<Schemas['CmsRevision'][]>(`/site-history/${name}`),
+  );
+  const base = list.data ? `?version=${list.data[0]?.version ?? 0}` : '';
+  const { reload } = list;
+  const put = async (path: string, body: object) => {
+    await api.put(path + base, body);
+    reload();
+  };
+  return { list: list.data ?? [], put };
+}
+
+function Versions({
+  list,
+  onRestore,
+}: {
+  list: Schemas['CmsRevision'][];
+  onRestore: (old: unknown) => void;
+}) {
+  const { t } = useI18n();
+  const when = useWhen();
+  const [asked, setAsked] = useState<Schemas['CmsRevision'] | null>(null);
+  if (list.length < 2) return null;
+  return (
+    <details>
+      <summary>{t('tab.history')}</summary>
+      <ol className="menu-list">
+        {list.map((v, i) => (
+          <li key={v.id} className="box version-head">
+            <p>
+              <strong>№ {v.version}</strong> {i === 0 && <span className="tag">{t('history.now')}</span>}
+              <br />
+              <small>{v.version === 1 ? t('history.first') : `${when(v.created_at)}, ${v.user_name}`}</small>
+            </p>
+            {i > 0 && (
+              <Btn
+                icon={RotateCcw}
+                aria-label={`${t('history.restore')}: № ${v.version}`}
+                onClick={() => setAsked(v)}
+              >
+                {t('history.restore')}
+              </Btn>
+            )}
+          </li>
+        ))}
+      </ol>
+      {asked && (
+        <Confirm
+          title={t('restore.title', { n: asked.version })}
+          text={<p>{t('restore.site')}</p>}
+          yes={t('history.restore')}
+          onClose={() => setAsked(null)}
+          onYes={() => {
+            setAsked(null);
+            onRestore(asked.snapshot);
+          }}
+        />
+      )}
+    </details>
+  );
+}
+
 function Problem({ error }: { error: ErrorInfo | null }) {
   const i18n = useI18n();
   if (!error) return null;
@@ -110,7 +174,8 @@ const ofPlace = (list: Item[], place: string) => list.filter((m) => m.place === 
 
 function MenuEditor({ items, pages }: { items: Item[]; pages: ListItem[] }) {
   const { t } = useI18n();
-  const form = useForm(items, (list) => api.put('/menu', { items: ordered(list).map(bare) }));
+  const versions = useVersions('menu');
+  const form = useForm(items, (list) => versions.put('/menu', { items: ordered(list).map(bare) }));
   const list = form.value;
   const targets = [
     ...SECTIONS,
@@ -167,6 +232,10 @@ function MenuEditor({ items, pages }: { items: Item[]; pages: ListItem[] }) {
           </section>
         );
       })}
+      <Versions
+        list={versions.list}
+        onRestore={(old) => void form.save((old as MenuRow[]).map((m) => ({ ...m, key: nextKey++ })))}
+      />
       {form.bar}
     </>
   );
@@ -328,7 +397,8 @@ const own = (theme: Theme) =>
 
 function ThemeEditor({ first }: { first: Theme }) {
   const { t, err } = useI18n();
-  const form = useForm(first, (theme) => api.put('/settings/theme', own(theme)));
+  const versions = useVersions('theme');
+  const form = useForm(first, (theme) => versions.put('/settings/theme', own(theme)));
   const [asking, setAsking] = useState(false);
   const theme = form.value;
   const valid = COLORS.every((c) => /^#[0-9a-f]{6}$/i.test(theme[c]));
@@ -397,6 +467,10 @@ function ThemeEditor({ first }: { first: Theme }) {
           }}
         />
       )}
+      <Versions
+        list={versions.list}
+        onRestore={(old) => void form.save({ ...THEME, ...(old as Partial<Theme>) })}
+      />
       {form.bar}
     </>
   );
@@ -417,7 +491,8 @@ export function ContactsPage() {
 
 function ContactsEditor({ first }: { first: Record<'email' | 'phone' | 'address', string> }) {
   const { t, err } = useI18n();
-  const form = useForm(first, (v) => api.put('/settings/contact', v));
+  const versions = useVersions('contact');
+  const form = useForm(first, (v) => versions.put('/settings/contact', v));
   return (
     <>
       <Problem error={form.error} />
@@ -433,6 +508,12 @@ function ContactsEditor({ first }: { first: Record<'email' | 'phone' | 'address'
           />
         ))}
       </div>
+      <Versions
+        list={versions.list}
+        onRestore={(old) =>
+          void form.save({ email: '', phone: '', address: '', ...(old as Record<string, string>) })
+        }
+      />
       {form.bar}
     </>
   );

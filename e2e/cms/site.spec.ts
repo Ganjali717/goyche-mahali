@@ -149,6 +149,15 @@ test.describe('настройки сайта', () => {
       expect(now.slice(0, 2)).toEqual([first[1], first[0]]);
       expect(now).not.toContain(first[2]);
       expect(now).toContain('Yeni keçid');
+
+      // возврат прежнего меню из истории
+      await page.getByText('Dəyişikliklər tarixçəsi').click();
+      await page
+        .getByRole('button', { name: /^Bu versiyanı qaytar/ })
+        .first()
+        .click();
+      await page.getByRole('dialog').getByRole('button', { name: 'Bu versiyanı qaytar' }).click();
+      await expect.poll(labels).toEqual(first);
     } finally {
       await api.send('PUT', '/menu', before);
     }

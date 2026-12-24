@@ -290,6 +290,8 @@ export const en: Record<keyof typeof az, string> = {
   'restore.text':
     'The item will become what it was then. The current version stays in the history. If the item is on the site, the site updates at once.',
   'restore.pop': 'The table will become what it was then. The current one stays in the history.',
+  'restore.site': 'The site will show that version. The current one stays in the history.',
+  'history.first': 'As it was before the first change',
   'diff.was': 'Before',
   'diff.now': 'After',
   'diff.none': 'These versions are the same.',

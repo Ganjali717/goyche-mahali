@@ -41,7 +41,19 @@ type redirectIn struct {
 	Permanent bool   `json:"permanent"`
 }
 
+// baseVersion: версия, поверх которой правит редактор (?version=). Без неё конфликт не проверяется.
+func baseVersion(r *http.Request) int {
+	if !r.URL.Query().Has("version") {
+		return -1
+	}
+	return int(intQuery(r, "version"))
+}
+
 func (s *Server) siteRoutes() []route {
+	versioned := func(r route) route {
+		r.Query = []string{"version"}
+		return r
+	}
 	return []route{
 		read("/translations/{entity}", domain.PermContentRead, "Что переведено, а что нет", func(r *http.Request) (translationList, error) {
 			e, err := entityOf(r)
@@ -70,9 +82,9 @@ func (s *Server) siteRoutes() []route {
 			items, err := s.queries().Menu(r.Context())
 			return menuBody{items}, err
 		}),
-		write("PUT", "/menu", domain.PermSite, "Сохранить меню целиком", func(_ http.ResponseWriter, r *http.Request, in menuBody) (okBody, error) {
-			return done(s.Admin.SaveMenu(r.Context(), actorOf(r), in.Items))
-		}),
+		versioned(write("PUT", "/menu", domain.PermSite, "Сохранить меню целиком", func(_ http.ResponseWriter, r *http.Request, in menuBody) (okBody, error) {
+			return done(s.Admin.SaveMenu(r.Context(), actorOf(r), in.Items, baseVersion(r)))
+		})),
 		read("/texts", domain.PermPages, "Надписи, которые поменял редактор", func(r *http.Request) ([]gen.UiText, error) { return s.queries().Texts(r.Context()) }),
 		write("PUT", "/texts", domain.PermPages, "Поменять надпись; пустая возвращает исходную", func(_ http.ResponseWriter, r *http.Request, in textIn) (okBody, error) {
 			return done(s.Admin.SetText(r.Context(), actorOf(r), in.Key, in.Lang, in.Value))
@@ -89,8 +101,11 @@ func (s *Server) siteRoutes() []route {
 			}
 			return out, err
 		}),
-		write("PUT", "/settings/{key}", domain.PermSite, "Сохранить тему или контакты", func(_ http.ResponseWriter, r *http.Request, in map[string]string) (okBody, error) {
-			return done(s.Admin.SaveSetting(r.Context(), actorOf(r), r.PathValue("key"), in))
+		versioned(write("PUT", "/settings/{key}", domain.PermSite, "Сохранить тему или контакты", func(_ http.ResponseWriter, r *http.Request, in map[string]string) (okBody, error) {
+			return done(s.Admin.SaveSetting(r.Context(), actorOf(r), r.PathValue("key"), in, baseVersion(r)))
+		})),
+		read("/site-history/{key}", domain.PermSite, "Версии меню, темы (theme) или контактов (contact)", func(r *http.Request) ([]postgres.Revision, error) {
+			return s.Admin.History(r.Context(), r.PathValue("key"))
 		}),
 		read("/redirects", domain.PermSite, "Переехавшие адреса", func(r *http.Request) ([]gen.Redirect, error) { return s.queries().Redirects(r.Context()) }),
 		write("POST", "/redirects", domain.PermSite, "Добавить или изменить переезд", func(_ http.ResponseWriter, r *http.Request, in redirectIn) (okBody, error) {

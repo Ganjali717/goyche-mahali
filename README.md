@@ -8,3 +8,26 @@
 - Исходные данные: `data/goyce-db.json`
 
 Данные импортированы из открытых источников и ещё не проверены редактором. Лицензии перечислены в разделе 11 плана.
+
+## Запуск на своём компьютере
+
+Нужны Docker и Bash.
+
+```sh
+infra/dev/up.sh --app
+docker compose -f compose.dev.yml exec api /goyce import /data/goyce-db.json
+docker compose -f compose.dev.yml exec -it api /goyce admin create
+```
+
+Сайт: http://localhost:8088, админ-панель: http://localhost:8088/cms. При первом входе нужно приложение с кодами на телефоне.
+
+Без контейнеров (Go 1.27, Node 22, PostgreSQL 18 с пользователем и паролем `goyce`, базой `goyce_dev`): `make dev`, затем в другом окне импорт:
+
+```sh
+cd backend
+export APP_ENV=development DATABASE_URL='postgres://goyce:goyce@localhost:5432/goyce_dev?sslmode=disable'
+go run ./cmd/goyce import
+go run ./cmd/goyce admin create
+```
+
+Сайт откроется на http://localhost:3000. Остальные цели: `make help`. Руководство редактора: [docs/OWNER-GUIDE.md](docs/OWNER-GUIDE.md).

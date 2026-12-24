@@ -289,6 +289,8 @@ export const az = {
   'restore.text':
     'Material o vaxtkı kimi olacaq. İndiki versiya da tarixçədə qalacaq, yenidən qaytarmaq olar. Material saytdadırsa, sayt dərhal yenilənəcək.',
   'restore.pop': 'Cədvəl o vaxtkı kimi olacaq. İndiki cədvəl də tarixçədə qalacaq.',
+  'restore.site': 'Saytda o vaxtkı variant görünəcək. İndiki variant da tarixçədə qalacaq.',
+  'history.first': 'İlk dəyişiklikdən əvvəlki vəziyyət',
   'diff.was': 'Əvvəl',
   'diff.now': 'Sonra',
   'diff.none': 'Bu iki versiya eynidir.',
