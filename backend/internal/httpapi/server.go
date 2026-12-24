@@ -33,6 +33,7 @@ type Server struct {
 	Media   *app.Media
 	Captcha turnstile.Checker
 	Limiter *app.Limiter
+	Admin   *app.SiteAdmin
 }
 
 func (s *Server) queries() *gen.Queries { return gen.New(s.Store.Pool) }
@@ -62,7 +63,7 @@ func (s *Server) health(mux *http.ServeMux) {
 }
 
 func (s *Server) routes() []route {
-	return slices.Concat(s.publicRoutes(), s.authRoutes(), s.userRoutes(), s.contentRoutes(), s.workRoutes(), s.mediaRoutes(), s.submissionRoutes())
+	return slices.Concat(s.publicRoutes(), s.authRoutes(), s.userRoutes(), s.contentRoutes(), s.workRoutes(), s.mediaRoutes(), s.submissionRoutes(), s.siteRoutes())
 }
 
 func (s *Server) handle(r route) http.Handler {

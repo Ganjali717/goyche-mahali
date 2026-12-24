@@ -175,7 +175,7 @@ func TestEveryRouteForEveryRole(t *testing.T) {
 		if !strings.HasPrefix(rt.Path, cmsPrefix) {
 			continue
 		}
-		path := strings.NewReplacer("{entity}", "village", "{id}", "999999", "{rev}", "999999", "{n}", "1", "{lang}", "ru", "{key}", "x").Replace(rt.Path)
+		path := strings.NewReplacer("{entity}", "village", "{id}", "999999", "{rev}", "999999", "{n}", "1", "{lang}", "ru", "{key}", "x", "{format}", "csv").Replace(rt.Path)
 		if rt.Perm == "" {
 			if rt.Stage == "" {
 				t.Errorf("%s %s: не указано право", rt.Method, rt.Path)

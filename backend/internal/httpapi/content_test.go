@@ -364,3 +364,23 @@ func TestEveryEntityLifeCycle(t *testing.T) {
 		}
 	}
 }
+
+// Два редактора одновременно записывают друг друга родителями: пройти может только один.
+func TestConcurrentCycle(t *testing.T) {
+	b := newBench(t)
+	a := b.user(domain.Editor)
+	for i := range 5 {
+		x := a.create("person", m{"name_az": "X", "living": "no"}, true).ID
+		y := a.create("person", m{"name_az": "Y", "living": "no"}, true).ID
+		codes := make(chan int, 2)
+		for _, p := range [][2]int64{{x, y}, {y, x}} {
+			one := *a // у каждого запроса своё состояние
+			go func() {
+				codes <- one.do("POST", "/content/kinship", app.SaveInput{Data: m{"kind": "parent", "person_a": p[0], "person_b": p[1]}}).Code
+			}()
+		}
+		if c1, c2 := <-codes, <-codes; c1+c2 != 200+422 {
+			t.Errorf("попытка %d: ответы %d и %d", i, c1, c2)
+		}
+	}
+}
