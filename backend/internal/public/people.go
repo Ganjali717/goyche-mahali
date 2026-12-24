@@ -80,8 +80,12 @@ func (s *Site) Person(ctx context.Context, lang, slug string) (Person, error) {
 	if out.Articles, err = s.articles(ctx, lang, "a.person_id = $1", id); err != nil {
 		return out, err
 	}
-	if out.Sources, err = s.sources(ctx, "person", id); err != nil || out.Private {
+	if out.Sources, err = s.sources(ctx, "person", id); err != nil {
 		return out, err
+	}
+	if out.Private {
+		out.Sources = withoutDetails(out.Sources)
+		return out, nil
 	}
 	if family != nil {
 		families, err := s.families(ctx, lang, "f.id = $1", *family)
@@ -104,6 +108,20 @@ func (s *Site) Person(ctx context.Context, lang, slug string) (Person, error) {
 	return out, err
 }
 
+// withoutDetails убирает из источников всё, что могло бы выдать скрытое: версию факта, страницу и поле.
+// Источник, приложенный к скрытому полю, не показываем совсем.
+func withoutDetails(list []Source) []Source {
+	out := []Source{}
+	for _, s := range list {
+		if s.Field != "" && s.Field != "name_az" && s.Field != "occupation" && s.Field != "village_id" && s.Field != "biography" {
+			continue
+		}
+		s.Field, s.Page, s.Claim = "", "", ""
+		out = append(out, s)
+	}
+	return out
+}
+
 type FamilyRef struct {
 	Slug        string `json:"slug"`
 	Name        string `json:"name"`
@@ -118,11 +136,16 @@ type FamilyRef struct {
 func (s *Site) families(ctx context.Context, lang, where string, args ...any) ([]FamilyRef, error) {
 	return collect[FamilyRef](ctx, s.q(), "SELECT f.slug, "+tr("family", "f", "name_az", lang)+", coalesce("+tr("village", "v", "name_az", lang)+", ''), coalesce(v.slug, ''), coalesce("+tr("rayon", "r", "name_az", lang)+
 		", ''), coalesce((SELECT p.name_az FROM person p WHERE p.id = f.root_person_id AND "+s.vis("p")+"), ''), (SELECT count(*) FROM person p WHERE p.family_id = f.id AND "+s.vis("p")+" AND NOT "+s.protected()+
-		"), f.fact_status::text FROM family f LEFT JOIN village v ON v.id = f.village_id AND "+s.vis("v")+" LEFT JOIN rayon r ON r.id = v.rayon_id WHERE "+s.vis("f")+" AND "+where+" ORDER BY f.id", args...)
+		"), f.fact_status::text FROM family f LEFT JOIN village v ON v.id = f.village_id AND "+s.vis("v")+" LEFT JOIN rayon r ON r.id = v.rayon_id WHERE "+s.familyVis()+" AND "+where+" ORDER BY f.id", args...)
 }
 
 func (s *Site) Families(ctx context.Context, lang string) ([]FamilyRef, error) {
 	return s.families(ctx, lang, "true")
+}
+
+// familyVis: род назван по основателю, поэтому без согласия живого основателя весь род скрыт.
+func (s *Site) familyVis() string {
+	return "(" + s.vis("f") + " AND NOT EXISTS (SELECT 1 FROM person p WHERE p.id = f.root_person_id AND " + s.protected() + "))"
 }
 
 type TreeNode struct {
@@ -229,7 +252,7 @@ func (s *Site) Search(ctx context.Context, lang, query string) ([]Hit, error) {
 	sql := "WITH d AS (" +
 		part("village", "village", "v", "name_az", "v.name_az || ' ' || v.name_current || ' ' || array_to_string(v.aliases, ' ') || ' ' || coalesce((SELECT string_agg(n.name, ' ') FROM village_name n WHERE n.village_id = v.id AND "+s.vis("n")+"), '')", "r.name_az", "'/kend/' || v.slug", "village v JOIN rayon r ON r.id = v.rayon_id") +
 		" UNION ALL " + part("person", "person", "p", "name_az", "p.name_az", "concat_ws(', ', nullif(p.occupation, ''), v.name_az)", "'/insan/' || p.slug", "person p"+fmt.Sprintf(village, "p")) +
-		" UNION ALL " + part("family", "family", "f", "name_az", "f.name_az", "v.name_az", "'/nesil/' || f.slug", "family f"+fmt.Sprintf(village, "f")) +
+		" UNION ALL " + part("family", "family", "f", "name_az", "f.name_az", "v.name_az", "'/nesil/' || f.slug", "family f"+fmt.Sprintf(village, "f")) + " AND " + s.familyVis() +
 		" UNION ALL " + part("article", "article", "a", "title_az", "a.title_az || ' ' || a.author_name", "a.author_name", "'/yazi/' || a.slug", "article a") +
 		" UNION ALL " + part("place", "place", "c", "name_az", "c.name_az", "v.name_az", "'/yer/' || c.slug", "place c"+fmt.Sprintf(village, "c")) +
 		" UNION ALL " + part("document", "document", "o", "title_az", "o.title_az", "o.date_label", "'/sened/' || o.slug", "document o") +

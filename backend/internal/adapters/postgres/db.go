@@ -4,8 +4,10 @@ package postgres
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	_ "github.com/jackc/pgx/v5/stdlib" // драйвер для goose
 	"github.com/pressly/goose/v3"
@@ -39,4 +41,12 @@ func Migrate(ctx context.Context, url, command string, quiet bool) error {
 		return err
 	}
 	return goose.RunContext(ctx, command, db, ".")
+}
+
+// NotFound заменяет «нет строк» на ErrNotFound.
+func NotFound(err error) error {
+	if errors.Is(err, pgx.ErrNoRows) {
+		return ErrNotFound
+	}
+	return err
 }
