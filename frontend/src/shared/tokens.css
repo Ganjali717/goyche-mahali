@@ -1,0 +1,80 @@
+/* Токены из docs/PLAN.md, раздел 2. Цвета и шрифт темы редактор меняет в CMS: сервер
+   подставляет их поверх этих значений. */
+@import '@fontsource/ysabeau/latin-500.css';
+@import '@fontsource/ysabeau/latin-ext-500.css';
+@import '@fontsource/ysabeau/cyrillic-500.css';
+@import '@fontsource/ysabeau-office/latin-500.css';
+@import '@fontsource/ysabeau-office/latin-ext-500.css';
+@import '@fontsource/ysabeau-office/cyrillic-500.css';
+@import '@fontsource/ysabeau-office/latin-700.css';
+@import '@fontsource/ysabeau-office/latin-ext-700.css';
+@import '@fontsource/ysabeau-office/cyrillic-700.css';
+
+:root {
+  --ink: #0b2a3f;
+  --ink-soft: #46606f;
+  --lake: #0e5a86;
+  --action: #b01e55;
+  --status: #f2b33d;
+  --paper: #f7fafb;
+  --white: #ffffff;
+  --line: #c9d8e0;
+  --line-strong: #6f8794;
+  --wash: #ddeaf1;
+  --deep: #082438;
+
+  --font-display: 'Ysabeau', 'Ysabeau Fallback', sans-serif;
+  --font-text: 'Ysabeau Office', 'Ysabeau Fallback', sans-serif;
+
+  --text: 21px;
+  --text-small: 18px;
+  --tap: 48px;
+  --radius: 4px;
+  --page: 1320px;
+  --gutter: clamp(20px, 4vw, 60px);
+}
+
+/* Метрики запасного шрифта подогнаны, чтобы текст не прыгал при загрузке */
+@font-face {
+  font-family: 'Ysabeau Fallback';
+  src: local('Arial');
+  size-adjust: 94%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 var(--text) / 1.55 var(--font-text);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+a {
+  color: var(--lake);
+}
+a:hover {
+  color: var(--action);
+}
+:focus-visible {
+  outline: 4px solid var(--status);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

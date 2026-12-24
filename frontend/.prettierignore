@@ -1,0 +1,6 @@
+dist
+coverage
+package-lock.json
+src/three/engine.js
+src/shared/api.gen.ts
+public/3d
