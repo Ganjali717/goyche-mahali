@@ -63,22 +63,29 @@ func (a *Auth) Login(ctx context.Context, email, password string, c Client) (str
 	if !a.Attempts.Allow("login:"+c.IP, 10, time.Minute) {
 		return "", ErrLocked
 	}
+	// Ошибки считаем и для незнакомых адресов: иначе отказ «слишком много попыток» выдал бы, кто зарегистрирован.
+	key := "failed:" + strings.ToLower(strings.TrimSpace(email))
+	if a.Attempts.Blocked(key, 5, 15*time.Minute) {
+		return "", ErrLocked
+	}
 	u, err := a.q().UserByEmail(ctx, strings.TrimSpace(email))
 	if errors.Is(err, pgx.ErrNoRows) {
 		secure.CheckPassword("", password)
+		a.Attempts.Hit(key)
 		return "", ErrBadLogin
 	}
 	if err != nil {
 		return "", err
 	}
-	if u.LockedUntil != nil && u.LockedUntil.After(a.now()) {
-		return "", ErrLocked
-	}
 	if !secure.CheckPassword(u.PasswordHash, password) || !u.Active {
+		a.Attempts.Hit(key)
 		if err := a.q().LoginFailed(ctx, u.ID); err != nil {
 			return "", err
 		}
 		return "", errors.Join(ErrBadLogin, postgres.Audit(ctx, a.Store.Pool, actorOf(u), "login_failed", "user", u.ID, u.Name, nil))
+	}
+	if u.LockedUntil != nil && u.LockedUntil.After(a.now()) {
+		return "", ErrLocked // об этом узнаёт только тот, кто знает пароль
 	}
 	return a.open(ctx, a.q(), u.ID, stagePassword, c)
 }
@@ -387,10 +394,42 @@ type Limiter struct {
 
 func NewLimiter() *Limiter { return &Limiter{hits: map[string][]time.Time{}, Now: time.Now} }
 
-// Allow разрешает не больше n событий за окно.
+// Allow разрешает не больше n событий за окно и засчитывает это событие.
 func (l *Limiter) Allow(key string, n int, window time.Duration) bool {
 	l.mu.Lock()
 	defer l.mu.Unlock()
+	if l.full(key, n, window) {
+		return false
+	}
+	l.add(key)
+	return true
+}
+
+// Blocked проверяет, исчерпан ли предел, и ничего не засчитывает.
+func (l *Limiter) Blocked(key string, n int, window time.Duration) bool {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	return l.full(key, n, window)
+}
+
+// Hit засчитывает событие.
+func (l *Limiter) Hit(key string) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	l.add(key)
+}
+
+func (l *Limiter) full(key string, n int, window time.Duration) bool {
+	now, fresh := l.Now(), 0
+	for _, t := range l.hits[key] {
+		if now.Sub(t) < window {
+			fresh++
+		}
+	}
+	return fresh >= n
+}
+
+func (l *Limiter) add(key string) {
 	now := l.Now()
 	if len(l.hits) > 10_000 { // забываем старое, чтобы память не росла
 		for k, v := range l.hits {
@@ -399,14 +438,6 @@ func (l *Limiter) Allow(key string, n int, window time.Duration) bool {
 			}
 		}
 	}
-	list := l.hits[key]
-	for len(list) > 0 && now.Sub(list[0]) >= window {
-		list = list[1:]
-	}
-	if len(list) >= n {
-		l.hits[key] = list
-		return false
-	}
-	l.hits[key] = append(list, now)
-	return true
+	list := append(l.hits[key], now)
+	l.hits[key] = list[max(0, len(list)-20):] // пределы меньше двадцати, старше помнить незачем
 }

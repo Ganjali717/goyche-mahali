@@ -69,18 +69,22 @@ func TestLoginIsRateLimitedAndDoesNotRevealUsers(t *testing.T) {
 	if unknown.Code != 401 || unknown.Body.String() != wrong.Body.String() {
 		t.Errorf("ответы различаются: %s / %s", unknown.Body, wrong.Body)
 	}
-	for range 4 {
-		a.do("POST", "/auth/login", loginIn{"editor@site.example", "x"})
+	for i := range 5 { // ответы совпадают на каждом шаге, в том числе когда попытки кончились
+		b.now = b.now.Add(time.Minute)
+		unknown, wrong := a.do("POST", "/auth/login", loginIn{"yoxdur@site.example", "x"}), a.do("POST", "/auth/login", loginIn{"editor@site.example", "x"})
+		if unknown.Code != wrong.Code || unknown.Body.String() != wrong.Body.String() || (wrong.Code == 429) != (i == 4) {
+			t.Errorf("попытка %d: %d %s / %d %s", i+2, unknown.Code, unknown.Body, wrong.Code, wrong.Body)
+		}
 	}
 	if w := a.do("POST", "/auth/login", loginIn{"editor@site.example", password}); w.Code != 429 {
 		t.Errorf("после пяти ошибок вход открыт: %d", w.Code)
 	}
 	b.now = b.now.Add(16 * time.Minute)
 	a.want(200, "POST", "/auth/login", loginIn{"editor@site.example", password})
-	for range 12 {
-		a.do("POST", "/auth/login", loginIn{"yoxdur@site.example", "x"})
+	for i := range int64(12) {
+		a.do("POST", "/auth/login", loginIn{itoa(i) + "@site.example", "x"})
 	}
-	if w := a.do("POST", "/auth/login", loginIn{"yoxdur@site.example", "x"}); w.Code != 429 {
+	if w := a.do("POST", "/auth/login", loginIn{"yeni@site.example", "x"}); w.Code != 429 {
 		t.Errorf("перебор адресов не ограничен: %d", w.Code)
 	}
 }
