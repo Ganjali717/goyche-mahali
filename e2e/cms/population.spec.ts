@@ -25,6 +25,15 @@ test('население: клавиатура, вставка из Excel, ис�
   await page.keyboard.type('120');
   await page.keyboard.press('Enter'); // последняя строка: появляется новая
   await expect(cell(page, 1, 1)).toBeFocused();
+  // Фокус обязан перейти в том же событии: иначе первая цифра при быстром наборе уходит в соседнюю ячейку.
+  const next = await cell(page, 0, 1).evaluate((input: HTMLInputElement) => {
+    input.focus();
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    return (document.activeElement as HTMLElement).dataset.cell;
+  });
+  expect(next).toBe('1.1');
+  await expect(cell(page, 0, 0)).toHaveValue('1897');
+  await expect(cell(page, 0, 1)).toHaveValue('120');
   await page.keyboard.type('5');
   await page.getByRole('button', { name: 'Yadda saxla və saytı yenilə' }).click();
   await expect(cell(page, 1, 0)).toHaveAttribute('aria-invalid', 'true');

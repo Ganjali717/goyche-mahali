@@ -9,6 +9,7 @@ import {
   type ClipboardEvent,
   type KeyboardEvent,
 } from 'react';
+import { flushSync } from 'react-dom';
 import { Link, useParams } from 'react-router';
 import { api, infoOf, type Draft, type ErrorInfo, type Item, type PopRow, type Population } from '../api';
 import { errorText, useI18n, type Key } from '../i18n';
@@ -119,12 +120,14 @@ function Editor(props: { village: Item; table: Population; draft: Draft | null }
     setRows((list) => list.map((r) => (r.key === key ? { ...r, ...set } : r)));
     setErrors({});
   };
-  const focus = (row: number, col: number) =>
-    requestAnimationFrame(() => {
-      const input = grid.current?.querySelector<HTMLInputElement>(`[data-cell="${row}.${col}"]`);
-      input?.focus();
-      input?.select();
-    });
+  // Фокус переходит сразу, без ожидания кадра: иначе при быстром наборе первая цифра
+  // попадала в прежнюю ячейку. flushSync нужен, чтобы новая строка уже была на экране.
+  const focus = (row: number, col: number, before: () => void = () => {}) => {
+    flushSync(before);
+    const input = grid.current?.querySelector<HTMLInputElement>(`[data-cell="${row}.${col}"]`);
+    input?.focus();
+    input?.select();
+  };
   const refuse = (fields: Record<string, string>, info: ErrorInfo) => {
     setErrors(fields);
     setProblem(info);
@@ -193,8 +196,8 @@ function Editor(props: { village: Item; table: Population; draft: Draft | null }
     const whole = input.selectionStart === 0 && input.selectionEnd === input.value.length;
     const go = (r: number, c: number) => {
       e.preventDefault();
-      if (r === rows.length) setRows([...rows, emptyRow()]);
-      if (r >= 0 && c >= 0 && c < COLS.length) focus(r, c);
+      const add = r === rows.length;
+      if (r >= 0 && c >= 0 && c < COLS.length) focus(r, c, () => add && setRows([...rows, emptyRow()]));
     };
     if (e.key === 'Enter') go(row + 1, col);
     else if (e.key === 'ArrowDown' && row + 1 < rows.length) go(row + 1, col);
@@ -350,8 +353,7 @@ function Editor(props: { village: Item; table: Population; draft: Draft | null }
           <Btn
             icon={Plus}
             onClick={() => {
-              setRows([...rows, emptyRow()]);
-              focus(rows.length, 0);
+              focus(rows.length, 0, () => setRows([...rows, emptyRow()]));
             }}
           >
             {t('pop.add')}
