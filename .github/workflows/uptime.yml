@@ -1,0 +1,31 @@
+name: Uptime
+
+# Взгляд снаружи: если лежит весь сервер, сам он об этом не напишет.
+# Адреса в переменной SITE_URLS через пробел. Пусто: проверка пропускается.
+# О падении сообщает issue, а GitHub присылает о нём письмо.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+
+jobs:
+  check:
+    name: Сайт открывается
+    if: vars.SITE_URLS != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          SITE_URLS: ${{ vars.SITE_URLS }}
+          GH_TOKEN: ${{ github.token }}
+        run: infra/monitor/uptime.sh

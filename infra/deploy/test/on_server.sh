@@ -49,7 +49,7 @@ says 'не изменились' infra/deploy/install.sh || die "повторн�
 echo "IMAGE_REPO=$repo" >"$etc/deploy.conf"
 if $g deploy staging "$A" >"$tmp/o" 2>&1; then die "деплой без секретов прошёл"; fi
 r2=$(openssl rand -hex 32)
-printf '%s\n' staging.example.az example.az "$(sha 1 | cut -c1-32)" a@example.com "${r2:0:32}" "$r2" '' '' '' | infra/server/secrets.sh staging >/dev/null 2>&1 || true
+printf '%s\n' staging.example.az example.az "$(sha 1 | cut -c1-32)" a@example.com "${r2:0:32}" "$r2" '' '' '' '' '' | infra/server/secrets.sh staging >/dev/null 2>&1 || true
 source infra/server/lib.sh
 need_env staging
 for kv in TURNSTILE_SITE_KEY=site TURNSTILE_SECRET_KEY=secret R2_BUCKET_PUBLIC=t-public R2_BUCKET_PROTECTED=t-protected R2_BUCKET_MASTERS=t-masters \
@@ -142,6 +142,19 @@ web >/dev/null || die "сайт лёг после восстановления"
 [[ $(psql "select count(*) from pg_database where datname like 'goyce_old_%'") == 1 ]] || die "прежняя база не сохранена"
 [[ -z $(find /var/backups/goyce-mahali -name '.restore*') ]] || die "остался расшифрованный дамп"
 ok "бэкап, таймер, восстановление: удалённые строки вернулись, прежняя база сохранена"
+
+# --- наблюдение
+$g health staging >"$tmp/o" 2>&1 || die "здоровый стек признан больным: $(cat "$tmp/o")"
+docker stop goyce-mahali-staging-api-1 >/dev/null
+says 'контейнер api: Exited' $g health staging || die "остановленный api не замечен"
+docker start goyce-mahali-staging-api-1 >/dev/null
+sleep 2
+$g health staging >/dev/null 2>&1 || die "после починки всё ещё плохо"
+if [[ -d /run/systemd/system ]]; then
+  systemctl is-active -q goyce-mahali-monitor@staging.timer || die "таймер наблюдения не включён"
+  systemctl start goyce-mahali-monitor@staging.service || die "наблюдение через systemd"
+fi
+ok "наблюдение: здоровый стек молчит, остановленный api замечен"
 
 # --- ключ GitHub может только обновлять своё окружение
 if id goyce-mahali >/dev/null 2>&1; then

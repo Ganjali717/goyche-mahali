@@ -16,7 +16,7 @@ check_file "$ENV_FILE"
 
 readonly REQUIRED=(SITE_HOST CF_ACCOUNT_ID CF_ZONE EDITORS SESSION_KEY TOTP_KEY MEDIA_SIGNING_KEY POSTGRES_PASSWORD
   R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY TUNNEL_TOKEN TURNSTILE_SITE_KEY TURNSTILE_SECRET_KEY)
-readonly OPTIONAL=(SMTP_URL BACKUP_R2_ACCESS_KEY_ID BACKUP_R2_SECRET_ACCESS_KEY)
+readonly OPTIONAL=(SMTP_URL BACKUP_R2_ACCESS_KEY_ID BACKUP_R2_SECRET_ACCESS_KEY TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID)
 # Потерять эти ключи нельзя: сессии, коды входа и ссылки перестанут работать.
 readonly KEEP=(TOTP_KEY POSTGRES_PASSWORD)
 
@@ -61,6 +61,8 @@ ask R2_ACCESS_KEY_ID "R2 Access Key ID (Enter, если бакетов ещё н
 ask R2_SECRET_ACCESS_KEY "R2 Secret Access Key (Enter, если бакетов ещё нет)" '^[0-9a-f]{64}$' hidden optional
 ask BACKUP_R2_ACCESS_KEY_ID "Бэкапы, R2 Access Key ID (Enter, если бакетов ещё нет)" '^[0-9a-f]{32}$' hidden optional
 ask BACKUP_R2_SECRET_ACCESS_KEY "Бэкапы, R2 Secret Access Key (Enter, если бакетов ещё нет)" '^[0-9a-f]{64}$' hidden optional
+ask TELEGRAM_BOT_TOKEN "Тревоги: токен бота Telegram (Enter, чтобы пропустить)" '^[0-9]+:[A-Za-z0-9_-]{30,}$' hidden optional
+ask TELEGRAM_CHAT_ID "Тревоги: номер чата Telegram (Enter, чтобы пропустить)" '^-?[0-9]+$' optional
 ask SMTP_URL "SMTP, smtp://user:pass@host:587 (Enter, чтобы пропустить)" '^smtps?://.+@.+:[0-9]+$' hidden optional
 
 echo "$ENV_FILE:"

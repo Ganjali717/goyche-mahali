@@ -1,0 +1,144 @@
+#!/usr/bin/env bash
+# Наблюдение за одним окружением. Каждые 2 минуты его запускает systemd, вручную:
+#   goyce-mahali health staging
+# Пишет о проблеме, когда она подтвердилась двумя проверками подряд, один раз,
+# напоминает раз в 6 часов и сообщает, когда всё прошло.
+#
+# Сообщения идут в Telegram (TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID в файле
+# секретов). Без них: только в журнал systemd.
+set -euo pipefail
+opt=${GOYCE_OPT:-/opt/goyce-mahali}
+# shellcheck source=infra/server/lib.sh
+source "$opt/app/lib.sh"
+need_env "${1:-}"
+check_file "$ENV_FILE"
+
+state=$opt/state/$ENV_NAME
+seen=$state/monitor
+install -d -m 700 "$seen"
+project=goyce-mahali-$ENV_NAME
+meminfo=${MEMINFO:-/proc/meminfo}
+slice=${SLICE_DIR:-/sys/fs/cgroup/goyce.slice/goyce-mahali.slice}
+api=${TELEGRAM_API:-https://api.telegram.org}
+now=$(date +%s)
+
+# Пороги
+readonly DISK_PCT=85 DISK_FREE_MB=3072 MEM_FREE_MB=200 SLICE_PCT=90 BACKUP_HOURS=26 ERR_COUNT=5 REMIND=21600
+
+problems=() # «код|текст»
+bad() { problems+=("$1|$2"); }
+
+c_containers() {
+  local name status want
+  for want in postgres api web caddy; do
+    status=$(docker ps -a --filter "label=com.docker.compose.project=$project" --filter "label=com.docker.compose.service=$want" \
+      --filter "label=com.docker.compose.oneoff=False" --format '{{.Status}}')
+    case $status in
+      '') bad "container-$want" "контейнер $want не запущен" ;;
+      Up*unhealthy*) bad "container-$want" "контейнер $want не отвечает на проверку" ;;
+      Up*) ;;
+      *) bad "container-$want" "контейнер $want: $status" ;;
+    esac
+  done
+  if [[ -n $(env_get "$ENV_FILE" TUNNEL_TOKEN) ]]; then
+    name=$(docker ps --filter "label=com.docker.compose.project=$project" --filter "label=com.docker.compose.service=cloudflared" --format '{{.Status}}')
+    [[ $name == Up* && $name != *unhealthy* ]] || bad tunnel "туннель Cloudflare не работает: ${name:-не запущен}"
+  fi
+}
+
+c_site() {
+  local path code
+  for path in /healthz /; do
+    docker exec "$project-caddy-1" wget -q -T 10 -O /dev/null "http://127.0.0.1:8080$path" 2>/dev/null || bad "site$path" "сайт не отвечает внутри сервера: $path"
+  done
+  docker exec "$project-caddy-1" wget -q -T 10 -O /dev/null http://api:8080/readyz 2>/dev/null || bad ready "приложение не видит базу"
+  if [[ -n $(env_get "$ENV_FILE" TUNNEL_TOKEN) ]]; then
+    code=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "https://$(env_get "$ENV_FILE" SITE_HOST)/healthz" || true)
+    [[ $code == 200 ]] || bad public "сайт не открывается из интернета, код $code"
+  fi
+}
+
+c_disk() {
+  local pct free
+  read -r free pct < <(df -Pm "$(docker info --format '{{.DockerRootDir}}')" | awk 'NR == 2 { sub("%", "", $5); print $4, $5 }')
+  if ((pct >= DISK_PCT || free < DISK_FREE_MB)); then bad disk "диск заполнен на $pct%, свободно $free МБ"; fi
+}
+
+c_memory() {
+  local avail used max kills before
+  avail=$(awk '$1 == "MemAvailable:" { print int($2 / 1024) }' "$meminfo")
+  if ((avail < MEM_FREE_MB)); then bad memory "на сервере осталось $avail МБ памяти"; fi
+  [[ -r $slice/memory.stat ]] || return 0
+  # Кэш файлов не считаем: ядро отдаёт его первым.
+  used=$(awk '$1 == "anon" || $1 == "kernel" || $1 == "shmem" { s += $2 } END { print int(s / 1048576) }' "$slice/memory.stat")
+  max=$(($(<"$slice/memory.max") / 1048576))
+  if ((used * 100 >= max * SLICE_PCT)); then bad slice "наш стек занял $used МБ из $max"; fi
+  kills=$(awk '$1 == "oom_kill" { print $2 }' "$slice/memory.events")
+  before=$(cat "$seen/oom" 2>/dev/null || echo "$kills")
+  echo "$kills" >"$seen/oom"
+  if ((kills > before)); then once "ядро остановило процесс нашего стека из-за нехватки памяти (раз: $((kills - before)))"; fi
+}
+
+c_backup() {
+  local kind file age
+  for kind in backup media; do
+    file=$state/$kind-ok
+    if [[ ! -s $file ]]; then bad "$kind" "проверенного бэкапа ($kind) ещё не было"; continue; fi
+    age=$(((now - $(<"$file")) / 3600))
+    if ((age >= BACKUP_HOURS)); then bad "$kind" "последний проверенный бэкап ($kind) был $age ч назад"; fi
+  done
+}
+
+c_errors() {
+  local count total
+  read -r count total < <(docker logs --since 5m "$project-caddy-1" 2>&1 |
+    jq -rRn '[inputs | fromjson? | select(.status? != null and .request.uri != "/caddy-health") | .status] | "\([.[] | select(. >= 500)] | length) \(length)"')
+  if ((count >= ERR_COUNT)); then bad errors "ошибок 5xx за 5 минут: $count из $total запросов"; fi
+}
+
+# --- сообщения ---------------------------------------------------------------
+
+send() {
+  local text token chat
+  text="$1"$'\n'"$ENV_NAME, $(env_get "$ENV_FILE" SITE_HOST)"
+  echo "СООБЩЕНИЕ: ${text//$'\n'/ | }"
+  token=$(env_get "$ENV_FILE" TELEGRAM_BOT_TOKEN)
+  chat=$(env_get "$ENV_FILE" TELEGRAM_CHAT_ID)
+  [[ -n $token && -n $chat ]] || return 0
+  # Токен в адресе запроса: передаём через файл настроек, чтобы его не было в списке процессов.
+  curl -sS -m 20 -o /dev/null --fail -K <(printf 'url = "%s/bot%s/sendMessage"\n' "$api" "$token") \
+    --data-urlencode "chat_id=$chat" --data-urlencode "text=$text" 2>/dev/null || { echo "Telegram не принял сообщение"; return 1; }
+}
+
+once() { send "⚠️ $1" || true; } # событие, а не состояние
+
+report() {
+  local p code text file first last current=" "
+  for p in "${problems[@]}"; do
+    code=${p%%|*} text=${p#*|}
+    code=${code//\//_}
+    current+="$code "
+    file=$seen/$code.bad
+    echo "ПЛОХО: $text"
+    if [[ ! -f $file ]]; then echo "$now 0" >"$file"; continue; fi # ждём второй проверки
+    read -r first last <"$file"
+    if ((now - last >= REMIND)); then
+      if send "🔴 $text"; then echo "$first $now" >"$file"; fi
+    fi
+  done
+  for file in "$seen"/*.bad; do
+    [[ -e $file ]] || continue
+    code=$(basename "$file" .bad)
+    [[ $current != *" $code "* ]] || continue
+    read -r first last <"$file"
+    if ((last > 0)); then send "🟢 прошло: $code, длилось $(((now - first) / 60)) мин" || continue; fi
+    rm -f -- "$file"
+  done
+}
+
+for c in c_containers c_site c_disk c_memory c_backup c_errors; do
+  $c || bad "check-$c" "проверка $c сама не сработала"
+done
+report
+if ((${#problems[@]})); then exit 1; fi
+echo "$ENV_NAME: всё в порядке"

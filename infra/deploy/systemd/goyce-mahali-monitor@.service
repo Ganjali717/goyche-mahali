@@ -1,0 +1,10 @@
+[Unit]
+Description=Göyçə Mahalı: наблюдение за %i
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/goyce-mahali/app/monitor %i
+# 1 значит «нашлись проблемы», о них уже сообщено; сама служба исправна.
+SuccessExitStatus=1
+TimeoutStartSec=110
