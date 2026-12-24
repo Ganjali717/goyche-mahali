@@ -9,6 +9,7 @@ import (
 	"net/http"
 
 	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/postgres"
+	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/scanner"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/app"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/domain"
 )
@@ -69,6 +70,10 @@ func writeError(w http.ResponseWriter, r *http.Request, err error) {
 		status, info = http.StatusUnauthorized, errorInfo{Code: "bad_code"}
 	case errors.Is(err, app.ErrBadLink):
 		status, info = http.StatusGone, errorInfo{Code: "bad_link"}
+	case errors.Is(err, scanner.ErrInfected):
+		status, info = http.StatusUnprocessableEntity, errorInfo{Code: "invalid", Fields: map[string]string{"file": "infected"}}
+	case errors.Is(err, app.ErrScanner):
+		status, info = http.StatusServiceUnavailable, errorInfo{Code: "scanner_unavailable"}
 	case errors.Is(err, app.ErrLocked):
 		w.Header().Set("Retry-After", "60")
 		status, info = http.StatusTooManyRequests, errorInfo{Code: "rate_limited"}

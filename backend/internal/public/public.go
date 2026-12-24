@@ -19,6 +19,7 @@ import (
 type Site struct {
 	Store          *postgres.Store
 	ShowUnreviewed bool
+	CaptchaKey     string
 	Now            func() time.Time
 }
 
@@ -199,7 +200,7 @@ type Bootstrap struct {
 }
 
 func (s *Site) Bootstrap(ctx context.Context, lang string) (Bootstrap, error) {
-	b := Bootstrap{Texts: map[string]string{}, Theme: map[string]string{}, Contact: map[string]string{}}
+	b := Bootstrap{Captcha: s.CaptchaKey, Texts: map[string]string{}, Theme: map[string]string{}, Contact: map[string]string{}}
 	var err error
 	label := "label_az"
 	if lang == "ru" || lang == "en" {

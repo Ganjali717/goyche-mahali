@@ -13,6 +13,7 @@ import (
 
 	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/postgres"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/postgres/gen"
+	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/turnstile"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/app"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/config"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/public"
@@ -29,6 +30,9 @@ type Server struct {
 	Store   *postgres.Store
 	Auth    *app.Auth
 	Content *app.Content
+	Media   *app.Media
+	Captcha turnstile.Checker
+	Limiter *app.Limiter
 }
 
 func (s *Server) queries() *gen.Queries { return gen.New(s.Store.Pool) }
@@ -58,7 +62,7 @@ func (s *Server) health(mux *http.ServeMux) {
 }
 
 func (s *Server) routes() []route {
-	return slices.Concat(s.publicRoutes(), s.authRoutes(), s.userRoutes(), s.contentRoutes(), s.workRoutes())
+	return slices.Concat(s.publicRoutes(), s.authRoutes(), s.userRoutes(), s.contentRoutes(), s.workRoutes(), s.mediaRoutes(), s.submissionRoutes())
 }
 
 func (s *Server) handle(r route) http.Handler {
@@ -86,6 +90,8 @@ func (s *Server) Handler() http.Handler {
 	for _, r := range s.routes() {
 		mux.Handle(r.Method+" "+r.Path, s.handle(r))
 	}
+	mux.Handle("GET /media/p/{key...}", s.handle(route{Handle: s.publicFile}))
+	mux.Handle("GET /media/s/{key...}", s.handle(route{Handle: s.signedFile}))
 	mux.Handle("GET /sitemap.xml", s.handle(route{Handle: s.sitemap}))
 	mux.Handle("GET /robots.txt", s.handle(route{Handle: s.robots}))
 	mux.HandleFunc("/api/", func(w http.ResponseWriter, _ *http.Request) {

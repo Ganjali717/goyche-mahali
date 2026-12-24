@@ -13,6 +13,9 @@ import (
 	"time"
 
 	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/postgres"
+	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/scanner"
+	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/storage"
+	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/turnstile"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/app"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/config"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/httpapi"
@@ -80,7 +83,15 @@ func serve(ctx context.Context) error {
 	defer db.Close()
 	store := &postgres.Store{Pool: db}
 	auth := &app.Auth{Store: store, SessionKey: cfg.SessionKey, TOTPKey: cfg.TOTPKey, PublicURL: cfg.PublicURL, Attempts: app.NewLimiter()}
-	api := &httpapi.Server{Config: cfg, DB: db, Store: store, Auth: auth, Content: &app.Content{Store: store}, Site: &public.Site{Store: store, ShowUnreviewed: cfg.ShowUnreviewed}}
+	files, err := storage.Open(cfg)
+	if err != nil {
+		return err
+	}
+	content := &app.Content{Store: store}
+	media := &app.Media{Store: store, Files: files, Scanner: antivirus(cfg), Content: content, Key: cfg.MediaKey}
+	content.AfterChange = map[string]func(context.Context, int64) error{"media": media.AfterChange}
+	go every(ctx, 5*time.Minute, "медиатека", media.Reconcile)
+	api := &httpapi.Server{Config: cfg, DB: db, Store: store, Auth: auth, Content: content, Media: media, Captcha: captcha(cfg), Limiter: app.NewLimiter(), Site: &public.Site{Store: store, ShowUnreviewed: cfg.ShowUnreviewed, CaptchaKey: cfg.TurnstileSiteKey}}
 	srv := &http.Server{
 		Addr: cfg.Addr, Handler: api.Handler(),
 		ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 2 * time.Minute,
@@ -96,6 +107,41 @@ func serve(ctx context.Context) error {
 	stopCtx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
 	return srv.Shutdown(stopCtx)
+}
+
+func antivirus(cfg config.Config) scanner.Scanner {
+	switch {
+	case cfg.ClamAVAddr != "":
+		return scanner.ClamAV{Addr: cfg.ClamAVAddr}
+	case cfg.Dev():
+		return scanner.Off{}
+	}
+	slog.Warn("CLAMAV_ADDR не задан: файлы не принимаются")
+	return scanner.Missing{}
+}
+
+func captcha(cfg config.Config) turnstile.Checker {
+	if cfg.TurnstileSecretKey != "" {
+		return turnstile.Turnstile{Secret: cfg.TurnstileSecretKey}
+	}
+	if !cfg.Dev() {
+		slog.Warn("TURNSTILE_SECRET_KEY не задан: форму защищает только ограничение частоты")
+	}
+	return turnstile.Off{}
+}
+
+// every повторяет фоновую работу, пока процесс жив. Сбой не останавливает следующие попытки.
+func every(ctx context.Context, pause time.Duration, name string, f func(context.Context) error) {
+	for {
+		if err := f(ctx); err != nil && ctx.Err() == nil {
+			slog.Error("фоновая работа не выполнена", "name", name, "err", err)
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(pause):
+		}
+	}
 }
 
 func importData(ctx context.Context, args []string) error {
