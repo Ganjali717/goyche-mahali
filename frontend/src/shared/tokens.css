@@ -1,14 +1,9 @@
 /* Токены из docs/PLAN.md, раздел 2. Цвета и шрифт темы редактор меняет в CMS: сервер
    подставляет их поверх этих значений. */
-@import '@fontsource/ysabeau/latin-500.css';
-@import '@fontsource/ysabeau/latin-ext-500.css';
-@import '@fontsource/ysabeau/cyrillic-500.css';
-@import '@fontsource/ysabeau-office/latin-500.css';
-@import '@fontsource/ysabeau-office/latin-ext-500.css';
-@import '@fontsource/ysabeau-office/cyrillic-500.css';
-@import '@fontsource/ysabeau-office/latin-700.css';
-@import '@fontsource/ysabeau-office/latin-ext-700.css';
-@import '@fontsource/ysabeau-office/cyrillic-700.css';
+/* Файлы со всеми алфавитами: у них есть unicode-range, браузер качает только нужные куски */
+@import '@fontsource/ysabeau/500.css';
+@import '@fontsource/ysabeau-office/500.css';
+@import '@fontsource/ysabeau-office/700.css';
 
 :root {
   --ink: #0b2a3f;
