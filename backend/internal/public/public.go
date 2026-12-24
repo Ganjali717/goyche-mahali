@@ -19,6 +19,7 @@ import (
 type Site struct {
 	Store          *postgres.Store
 	ShowUnreviewed bool
+	CaptchaKey     string
 	Now            func() time.Time
 }
 
@@ -199,7 +200,7 @@ type Bootstrap struct {
 }
 
 func (s *Site) Bootstrap(ctx context.Context, lang string) (Bootstrap, error) {
-	b := Bootstrap{Texts: map[string]string{}, Theme: map[string]string{}, Contact: map[string]string{}}
+	b := Bootstrap{Captcha: s.CaptchaKey, Texts: map[string]string{}, Theme: map[string]string{}, Contact: map[string]string{}}
 	var err error
 	label := "label_az"
 	if lang == "ru" || lang == "en" {
@@ -242,7 +243,7 @@ func (s *Site) Rayon(ctx context.Context, lang, slug string) (Rayon, error) {
 	var id int64
 	err := s.q().QueryRow(ctx, "SELECT r.id, "+tr("rayon", "r", "description", lang)+" FROM rayon r WHERE r.slug = $1 AND "+s.vis("r"), slug).Scan(&id, &out.Description)
 	if err != nil {
-		return out, notFound(err)
+		return out, postgres.NotFound(err)
 	}
 	rayons, err := s.rayons(ctx, lang)
 	if err != nil {
@@ -260,13 +261,6 @@ func (s *Site) Rayon(ctx context.Context, lang, slug string) (Rayon, error) {
 	out.Villages = slices.DeleteFunc(all, func(v VillageRef) bool { return v.Rayon != slug })
 	out.Sources, err = s.sources(ctx, "rayon", id)
 	return out, err
-}
-
-func notFound(err error) error {
-	if err == pgx.ErrNoRows { //nolint:errorlint // pgx возвращает именно это значение
-		return postgres.ErrNotFound
-	}
-	return err
 }
 
 type NameRow struct {
@@ -332,7 +326,7 @@ func (s *Site) Village(ctx context.Context, lang, slug string) (Village, error) 
 	err := s.q().QueryRow(ctx, `SELECT v.id, `+tr("rayon", "r", "name_az", lang)+`, `+tr("village", "v", "description", lang)+`, `+tr("village", "v", "resettled", lang)+`, v.wikipedia_az
 		FROM village v JOIN rayon r ON r.id = v.rayon_id WHERE v.slug = $1 AND `+s.vis("v")+` AND `+s.vis("r"), slug).Scan(&id, &out.RayonName, &out.Description, &out.Resettled, &out.Wikipedia)
 	if err != nil {
-		return out, notFound(err)
+		return out, postgres.NotFound(err)
 	}
 	all, err := s.villages(ctx, lang)
 	if err != nil {

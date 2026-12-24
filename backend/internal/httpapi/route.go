@@ -9,6 +9,7 @@ import (
 	"net/http"
 
 	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/postgres"
+	"github.com/Ganjali717/goyche-mahali/backend/internal/adapters/scanner"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/app"
 	"github.com/Ganjali717/goyche-mahali/backend/internal/domain"
 )
@@ -20,6 +21,8 @@ type route struct {
 	Summary      string
 	Query        []string // параметры строки запроса
 	In, Out      any      // образцы тел для openapi.yaml
+	Stage        string   // ступень входа, если не нужен полный сеанс
+	BigBody      int64    // предел тела, если он больше обычного
 	Handle       func(w http.ResponseWriter, r *http.Request) error
 }
 
@@ -61,6 +64,19 @@ func writeError(w http.ResponseWriter, r *http.Request, err error) {
 		status, info = http.StatusNotFound, errorInfo{Code: "not_found"}
 	case errors.Is(err, app.ErrForbidden):
 		status, info = http.StatusForbidden, errorInfo{Code: "forbidden"}
+	case errors.Is(err, app.ErrBadLogin):
+		status, info = http.StatusUnauthorized, errorInfo{Code: "bad_login"}
+	case errors.Is(err, app.ErrBadCode):
+		status, info = http.StatusUnauthorized, errorInfo{Code: "bad_code"}
+	case errors.Is(err, app.ErrBadLink):
+		status, info = http.StatusGone, errorInfo{Code: "bad_link"}
+	case errors.Is(err, scanner.ErrInfected):
+		status, info = http.StatusUnprocessableEntity, errorInfo{Code: "invalid", Fields: map[string]string{"file": "infected"}}
+	case errors.Is(err, app.ErrScanner):
+		status, info = http.StatusServiceUnavailable, errorInfo{Code: "scanner_unavailable"}
+	case errors.Is(err, app.ErrLocked):
+		w.Header().Set("Retry-After", "60")
+		status, info = http.StatusTooManyRequests, errorInfo{Code: "rate_limited"}
 	case errors.As(err, &tooBig):
 		status, info = http.StatusRequestEntityTooLarge, errorInfo{Code: "too_large"}
 	case r.Context().Err() != nil:

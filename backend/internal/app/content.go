@@ -219,13 +219,17 @@ func (c *Content) Restore(ctx context.Context, actor domain.Actor, e domain.Enti
 }
 
 func (c *Content) SetStatus(ctx context.Context, actor domain.Actor, e domain.Entity, id int64, version int, to domain.Status) (postgres.Item, error) {
-	return c.change(ctx, actor, e, id, version, string(to), func(tx pgx.Tx, old postgres.Item) (map[string]any, []postgres.Citation, domain.Status, domain.Fact, error) {
+	return c.change(ctx, actor, e, id, version, string(to), c.toStatus(ctx, actor, e, id, to))
+}
+
+func (c *Content) toStatus(ctx context.Context, actor domain.Actor, e domain.Entity, id int64, to domain.Status) changeFunc {
+	return func(tx pgx.Tx, old postgres.Item) (map[string]any, []postgres.Citation, domain.Status, domain.Fact, error) {
 		if !domain.CheckTransition(actor.Role, owns(actor, old), old.Status, to) {
 			return nil, nil, "", "", ErrForbidden
 		}
 		cites, err := postgres.Citations(ctx, tx, e.Name, id)
 		return map[string]any{}, cites, to, old.Fact, err
-	})
+	}
 }
 
 type changeFunc func(tx pgx.Tx, old postgres.Item) (map[string]any, []postgres.Citation, domain.Status, domain.Fact, error)
@@ -233,38 +237,43 @@ type changeFunc func(tx pgx.Tx, old postgres.Item) (map[string]any, []postgres.C
 func (c *Content) change(ctx context.Context, actor domain.Actor, e domain.Entity, id int64, version int, action string, f changeFunc) (postgres.Item, error) {
 	var it postgres.Item
 	err := c.Store.Tx(ctx, func(tx pgx.Tx) error {
-		old, err := postgres.GetItem(ctx, tx, e, id, true)
-		if err != nil {
-			return err
-		}
-		if !mayEdit(actor, e, old) {
-			return ErrForbidden
-		}
-		if old.Version != version {
-			return &ConflictError{Version: old.Version, By: old.UpdatedBy}
-		}
-		data, cites, status, fact, err := f(tx, old)
-		if err != nil {
-			return err
-		}
-		if _, err := postgres.UpdateItem(ctx, tx, e, id, data, status, domain.SettleFact(fact, len(cites)), actor); err != nil {
-			return err
-		}
-		if e.Fact {
-			if err := postgres.ReplaceCitations(ctx, tx, e.Name, id, cites, actor); err != nil {
-				return err
-			}
-		}
-		if err := moveAddress(ctx, tx, e, old, data); err != nil {
-			return err
-		}
-		it, err = c.record(ctx, tx, actor, e, id, action)
+		var err error
+		it, err = c.changeTx(ctx, tx, actor, e, id, version, action, f)
 		return err
 	})
 	if err != nil {
 		return it, explain(err)
 	}
 	return it, c.after(ctx, e, id)
+}
+
+func (c *Content) changeTx(ctx context.Context, tx pgx.Tx, actor domain.Actor, e domain.Entity, id int64, version int, action string, f changeFunc) (postgres.Item, error) {
+	old, err := postgres.GetItem(ctx, tx, e, id, true)
+	if err != nil {
+		return old, err
+	}
+	if !mayEdit(actor, e, old) {
+		return old, ErrForbidden
+	}
+	if old.Version != version {
+		return old, &ConflictError{Version: old.Version, By: old.UpdatedBy}
+	}
+	data, cites, status, fact, err := f(tx, old)
+	if err != nil {
+		return old, err
+	}
+	if _, err := postgres.UpdateItem(ctx, tx, e, id, data, status, domain.SettleFact(fact, len(cites)), actor); err != nil {
+		return old, err
+	}
+	if e.Fact {
+		if err := postgres.ReplaceCitations(ctx, tx, e.Name, id, cites, actor); err != nil {
+			return old, err
+		}
+	}
+	if err := moveAddress(ctx, tx, e, old, data); err != nil {
+		return old, err
+	}
+	return c.record(ctx, tx, actor, e, id, action)
 }
 
 // moveAddress: у опубликованной страницы сменился адрес, старые ссылки должны работать.
