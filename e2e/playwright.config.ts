@@ -2,7 +2,6 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: '.',
-  testMatch: '**/*.spec.ts',
   timeout: 90_000,
   // 3D рисует процессор: параллельные страницы мешают друг другу
   workers: 1,
@@ -24,4 +23,10 @@ export default defineConfig({
       ],
     },
   },
+  projects: [
+    { name: 'public', testMatch: 'public/*.spec.ts' },
+    // вход в CMS один на роль: код одноразовый, а число входов ограничено
+    { name: 'cms-login', testMatch: 'cms/login.setup.ts' },
+    { name: 'cms', testMatch: 'cms/*.spec.ts', dependencies: ['cms-login'] },
+  ],
 });
