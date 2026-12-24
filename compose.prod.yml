@@ -99,6 +99,33 @@ services:
     networks: [db, out]
     mem_limit: 256m
 
+  # Бэкап и проверка восстановления: goyce-mahali backup
+  backup:
+    <<: *common
+    profiles: [tools]
+    restart: "no"
+    image: ${IMAGE_BACKUP:?}
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?}
+      BACKUP_BUCKET: ${R2_BUCKET_BACKUPS-}
+      BACKUP_RECIPIENTS: ${BACKUP_RECIPIENTS-}
+      BACKUP_IDENTITY: ${BACKUP_IDENTITY-}
+      R2_BUCKET_MASTERS: ${R2_BUCKET_MASTERS:?}
+      R2_BUCKET_PROTECTED: ${R2_BUCKET_PROTECTED:?}
+      R2_BUCKET_QUARANTINE: ${R2_BUCKET_QUARANTINE:?}
+      RCLONE_CONFIG_R2_TYPE: s3
+      RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+      RCLONE_CONFIG_R2_ENDPOINT: ${R2_ENDPOINT:?}
+      RCLONE_CONFIG_R2_REGION: auto
+      RCLONE_CONFIG_R2_NO_CHECK_BUCKET: "true"
+      RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${BACKUP_R2_ACCESS_KEY_ID-}
+      RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${BACKUP_R2_SECRET_ACCESS_KEY-}
+      GOMEMLIMIT: 96MiB
+    tmpfs: ["/tmp"]
+    volumes: ["backup_work:/work"]
+    networks: [db, out]
+    mem_limit: 256m
+
   api:
     <<: *common
     image: ${IMAGE_BACKEND:?}
@@ -175,3 +202,4 @@ networks:
 volumes:
   pg:
   api_tmp:
+  backup_work:

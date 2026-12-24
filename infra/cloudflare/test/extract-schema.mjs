@@ -8,6 +8,7 @@ const wanted = [
   ["POST", `${A}/access/policies`], ["PUT", `${A}/access/policies/{policy_id}`],
   ["POST", `${A}/access/apps`], ["PUT", `${A}/access/apps/{app_id}`],
   ["POST", `${A}/r2/buckets`], ["PUT", `${A}/r2/buckets/{bucket_name}/lifecycle`], ["PUT", `${A}/r2/buckets/{bucket_name}/domains/managed`],
+  ["PUT", `${A}/r2/buckets/{bucket_name}/lock`],
   ["PUT", `${A}/workers/scripts/{script_name}`, "metadata"],
   ["POST", `${A}/challenges/widgets`], ["PUT", `${A}/challenges/widgets/{sitekey}`],
   ["POST", `${Z}/workers/routes`], ["PUT", `${Z}/workers/routes/{route_id}`],

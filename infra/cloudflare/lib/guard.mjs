@@ -34,6 +34,7 @@ const RULES = [
   { m: "PUT", re: `${acc}/access/apps/${seg}$`, id: 2, name: (_, b) => b.name, what: "приложение Access" },
   { m: "POST", re: `${acc}/r2/buckets$`, name: (_, b) => b.name, what: "бакет" },
   { m: "PUT", re: `${acc}/r2/buckets/${seg}/lifecycle$`, name: (p) => p[2], what: "бакет" },
+  { m: "PUT", re: `${acc}/r2/buckets/${seg}/lock$`, name: (p) => p[2], what: "бакет" },
   { m: "PUT", re: `${acc}/r2/buckets/${seg}/domains/managed$`, name: (p) => p[2], what: "бакет" },
   { m: "PUT", re: `${acc}/workers/scripts/${seg}$`, name: (p) => p[2], what: "Worker" },
   { m: "POST", re: `${acc}/challenges/widgets$`, name: (_, b) => b.name, what: "виджет Turnstile" },

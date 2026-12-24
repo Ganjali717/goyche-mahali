@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Деплой по-настоящему: на сервере, где уже прошёл bootstrap. Запускать от root
 # ТОЛЬКО на одноразовой машине: тест пишет в /etc/goyce-mahali и /opt/goyce-mahali.
-# Нужны локальные образы goyce-backend:dev, goyce-frontend:dev, goyce-clamav:dev.
+# Нужны локальные образы goyce-backend:dev, goyce-frontend:dev, goyce-clamav:dev, goyce-backup:dev.
 # shellcheck disable=SC2016
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
@@ -31,7 +31,7 @@ docker run -d --name neighbour busybox:1.37 sleep 100000 >/dev/null
 started=$(docker inspect -f '{{.State.StartedAt}}' neighbour)
 push() { # версия, образ backend
   local v
-  for v in "backend=$2" frontend=goyce-frontend:dev clamav=goyce-clamav:dev; do
+  for v in "backend=$2" frontend=goyce-frontend:dev clamav=goyce-clamav:dev backup=goyce-backup:dev; do
     # у каждой версии свой digest, как в жизни
     printf 'FROM %s\nLABEL v=%s\n' "${v#*=}" "$1" | docker build -q -t "$repo/${v%%=*}:sha-$1" - >/dev/null
     docker push -q "$repo/${v%%=*}:sha-$1" >/dev/null
@@ -49,10 +49,11 @@ says 'не изменились' infra/deploy/install.sh || die "повторн�
 echo "IMAGE_REPO=$repo" >"$etc/deploy.conf"
 if $g deploy staging "$A" >"$tmp/o" 2>&1; then die "деплой без секретов прошёл"; fi
 r2=$(openssl rand -hex 32)
-printf '%s\n' staging.example.az example.az "$(sha 1 | cut -c1-32)" a@example.com "${r2:0:32}" "$r2" '' | infra/server/secrets.sh staging >/dev/null 2>&1 || true
+printf '%s\n' staging.example.az example.az "$(sha 1 | cut -c1-32)" a@example.com "${r2:0:32}" "$r2" '' '' '' | infra/server/secrets.sh staging >/dev/null 2>&1 || true
 source infra/server/lib.sh
 need_env staging
-for kv in TURNSTILE_SITE_KEY=site TURNSTILE_SECRET_KEY=secret R2_BUCKET_PUBLIC=p R2_BUCKET_PROTECTED=q R2_BUCKET_MASTERS=m R2_BUCKET_QUARANTINE=k; do
+for kv in TURNSTILE_SITE_KEY=site TURNSTILE_SECRET_KEY=secret R2_BUCKET_PUBLIC=t-public R2_BUCKET_PROTECTED=t-protected R2_BUCKET_MASTERS=t-masters \
+  R2_BUCKET_QUARANTINE=t-quarantine R2_BUCKET_BACKUPS=t-backups R2_ENDPOINT=http://test-storage:7070; do
   env_set "$ENV_FILE" "${kv%%=*}" <<<"${kv#*=}"
 done
 if $g deploy staging 'latest; reboot' >"$tmp/o" 2>&1; then die "принята кривая версия"; fi
@@ -116,6 +117,31 @@ says "staging: $B" $g status staging || die "откат отката"
 $g restart staging >/dev/null 2>&1 || die "restart"
 $g run staging migrate status >"$tmp/o" 2>&1 || die "run: $(cat "$tmp/o")"
 ok "откат одной командой туда и обратно, данные на месте"
+
+# --- бэкап и восстановление
+says 'бэкап не настроен' $g backup staging || die "бэкап без настроек"
+docker rm -f test-storage >/dev/null 2>&1 || true
+env_set "$ENV_FILE" BACKUP_R2_ACCESS_KEY_ID <<<"${r2:0:32}"
+env_set "$ENV_FILE" BACKUP_R2_SECRET_ACCESS_KEY <<<"$r2"
+docker run -d --name test-storage --network goyce-mahali-staging_out -e ROOT_ACCESS_KEY="${r2:0:32}" -e ROOT_SECRET_KEY="$r2" --entrypoint /bin/sh \
+  versity/versitygw:v1.12.0 -c 'mkdir -p /data/t-masters /data/t-protected /data/t-quarantine /data/t-backups && echo foto >/data/t-masters/a.jpg && exec versitygw --port :7070 --allow-any-region posix /data' >/dev/null
+docker run --rm --entrypoint age-keygen goyce-backup:dev -pq=false 2>/dev/null | sed -n 's/^# public key: //p' >"$etc/backup-recipients.txt"
+$g backup staging >"$tmp/o" 2>&1 || die "$(cat "$tmp/o")"
+grep -q 'всё сошлось' "$tmp/o" || die "бэкап без сверки: $(cat "$tmp/o")"
+if [[ -d /run/systemd/system ]]; then
+  systemctl is-active -q goyce-mahali-backup@staging.timer || die "таймер бэкапа не включён"
+  systemctl start goyce-mahali-backup@staging.service || die "бэкап через systemd: $(journalctl -u goyce-mahali-backup@staging -n 20 --no-pager)"
+fi
+$g verify staging >/dev/null 2>&1 || die "verify"
+psql 'delete from probe where x > 10'
+says 'отменено' bash -c "echo prod | $g restore staging latest" || die "восстановление без подтверждения"
+[[ $(psql 'select count(*) from probe') == 10 ]] || die "отмена что-то изменила"
+echo staging | $g restore staging latest >"$tmp/o" 2>&1 || die "$(cat "$tmp/o")"
+[[ $(psql 'select count(*) from probe') == 1000 ]] || die "строки не вернулись"
+web >/dev/null || die "сайт лёг после восстановления"
+[[ $(psql "select count(*) from pg_database where datname like 'goyce_old_%'") == 1 ]] || die "прежняя база не сохранена"
+[[ -z $(find /var/backups/goyce-mahali -name '.restore*') ]] || die "остался расшифрованный дамп"
+ok "бэкап, таймер, восстановление: удалённые строки вернулись, прежняя база сохранена"
 
 # --- ключ GitHub может только обновлять своё окружение
 if id goyce-mahali >/dev/null 2>&1; then

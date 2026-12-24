@@ -50,7 +50,7 @@ for t in "${TARGETS[@]}"; do
 done
 
 images=()
-for app in backend frontend infra/clamav; do
+for app in backend frontend infra/clamav infra/backup; do
   if [[ -f $app/Dockerfile ]]; then
     images+=("\"$app\"")
   elif [[ -n $(at_base "$app/Dockerfile") ]]; then

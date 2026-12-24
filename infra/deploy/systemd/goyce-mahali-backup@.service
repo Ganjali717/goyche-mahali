@@ -1,0 +1,11 @@
+[Unit]
+Description=Göyçə Mahalı: бэкап %i с проверкой восстановления
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/goyce-mahali backup %i
+TimeoutStartSec=3h
+Nice=10
+IOSchedulingClass=idle

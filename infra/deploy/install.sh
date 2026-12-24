@@ -62,6 +62,10 @@ if command -v restorecon >/dev/null; then restorecon -R "$opt/app" || true; fi
 
 install -m 755 infra/deploy/ci-gate "$sbin/goyce-mahali-ci-gate"
 ln -sfn "$opt/app/goyce-mahali" "$sbin/goyce-mahali"
+if [[ -d /run/systemd/system ]]; then
+  for f in "$opt/app"/goyce-mahali*.service "$opt/app"/goyce-mahali*.timer; do install -m 644 "$f" /etc/systemd/system/; done
+  systemctl daemon-reload
+fi
 tmp=$(mktemp)
 echo "$user ALL=(root) NOPASSWD: $sbin/goyce-mahali-ci-gate \"\"" >"$tmp"
 visudo -cqf "$tmp" || die "правило sudo не принято"

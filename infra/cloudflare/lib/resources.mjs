@@ -12,7 +12,7 @@ export const names = (env) => ({
   worker: `${PREFIX}${env}-media`,
   widget: `${PREFIX}${env}`,
   dns: `${PREFIX}${env}`,
-  buckets: Object.fromEntries(["public", "protected", "masters", "quarantine"].map((b) => [b, `${PREFIX}${env}-${b}`])),
+  buckets: Object.fromEntries(["public", "protected", "masters", "quarantine", "backups"].map((b) => [b, `${PREFIX}${env}-${b}`])),
 });
 
 const pending = (kind) => `<${kind} появится после apply>`;
@@ -60,9 +60,25 @@ export async function buckets(api, c, n) {
         conditions: { prefix: "upload/" },
         deleteObjectsTransition: { condition: { type: "Age", maxAge: 30 * DAY } },
       });
+    // Дневные бэкапы 35 дней, месячные год. Медиа в копии хранятся всегда.
+    if (kind === "backups")
+      for (const [part, days] of [["db/daily/", 35], ["db/monthly/", 370], ["secrets/", 90]])
+        rules.push({
+          id: `${PREFIX}expire-${part.replaceAll("/", "-").replace(/-$/, "")}`,
+          enabled: true,
+          conditions: { prefix: part },
+          deleteObjectsTransition: { condition: { type: "Age", maxAge: days * DAY } },
+        });
     const current = fresh ? [] : ((await api.getOrNull(`${base}/${name}/lifecycle`))?.rules ?? []);
     if (current.length !== rules.length || !rules.every((r) => same(r, current.find((x) => x.id === r.id))))
       await api.change(`${name}: сроки хранения`, "PUT", `${base}/${name}/lifecycle`, { rules });
+
+    // Взломанный сервер не сможет стереть бэкапы: 30 дней их не удалит и не заменит никто.
+    if (kind === "backups") {
+      const lock = [{ id: `${PREFIX}lock-db`, enabled: true, prefix: "db/", condition: { type: "Age", maxAgeSeconds: 30 * DAY } }];
+      const locked = fresh ? [] : ((await api.getOrNull(`${base}/${name}/lock`))?.rules ?? []);
+      if (locked.length !== lock.length || !same(lock, locked)) await api.change(`${name}: запрет удаления на 30 дней`, "PUT", `${base}/${name}/lock`, { rules: lock });
+    }
   }
 }
 

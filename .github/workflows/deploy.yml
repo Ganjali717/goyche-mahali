@@ -146,7 +146,7 @@ jobs:
         run: |
           [[ $GITHUB_REF_NAME =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Тег должен быть вида vX.Y.Z"; exit 1; }
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::Этого коммита нет в main"; exit 1; }
-          for app in backend frontend clamav; do
+          for app in backend frontend clamav backup; do
             # Тот же образ, что работал на staging, а не новая сборка.
             docker buildx imagetools create -t "$REPO/$app:$GITHUB_REF_NAME" "$REPO/$app:sha-$GITHUB_SHA" ||
               { echo "::error::Нет образа $app для этого коммита: дождитесь сборки main"; exit 1; }

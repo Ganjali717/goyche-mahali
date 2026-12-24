@@ -9,6 +9,10 @@
 #   goyce-mahali run staging|prod <команда>      команда goyce, например: run staging admin create
 #   goyce-mahali restart staging|prod            пересоздать контейнеры с текущими секретами
 #   goyce-mahali stop staging|prod               остановить, данные остаются
+#   goyce-mahali backup staging|prod             бэкап базы, медиа и секретов с проверкой восстановления
+#   goyce-mahali backups staging|prod            список бэкапов
+#   goyce-mahali verify staging|prod [имя]       проверить бэкап, восстановив его в чистую базу
+#   goyce-mahali restore staging|prod <имя>      вернуть базу из бэкапа (latest или имя из списка)
 set -euo pipefail
 APP=${GOYCE_OPT:-/opt/goyce-mahali}/app
 STATE=${GOYCE_OPT:-/opt/goyce-mahali}/state
@@ -23,7 +27,7 @@ HEALTH_WAIT=${HEALTH_WAIT:-90}
 
 say() { echo "$(date -u +%H:%M:%S) $*"; }
 
-usage() { sed -n '4,11s/^# \{0,1\}//p' "$0"; exit 2; }
+usage() { sed -n '4,15s/^# \{0,1\}//p' "$0"; exit 2; }
 
 # --- compose -----------------------------------------------------------------
 
@@ -41,7 +45,7 @@ prepare() { # файл выпуска
     [[ -n $v ]] || die "в $ENV_FILE нет $k. Чего не хватает: infra/server/secrets.sh $ENV_NAME --status"
     printf '%s=%s\n' "$k" "$v"
   done >"$VARS"
-  for k in SMTP_URL TUNNEL_TOKEN SHOW_UNREVIEWED; do
+  for k in SMTP_URL TUNNEL_TOKEN SHOW_UNREVIEWED R2_BUCKET_BACKUPS BACKUP_R2_ACCESS_KEY_ID BACKUP_R2_SECRET_ACCESS_KEY BACKUP_IDENTITY; do
     printf '%s=%s\n' "$k" "$(env_get "$ENV_FILE" "$k")"
   done >>"$VARS"
   host=$(env_get "$ENV_FILE" SITE_HOST)
@@ -57,6 +61,8 @@ prepare() { # файл выпуска
     echo "CADDYFILE=$APP/Caddyfile"
     # Меняется файл, меняется переменная, и compose пересоздаёт Caddy.
     echo "CADDYFILE_HASH=$(sha256sum <"$APP/Caddyfile" | cut -c1-16)"
+    # Публичные ключи владельца, по одному в строке: age1... или ssh-ed25519 ...
+    echo "BACKUP_RECIPIENTS=$(sed '/^[[:space:]]*\(#\|$\)/d' "$ETC/backup-recipients.txt" 2>/dev/null | paste -sd ';')"
   } >>"$VARS"
   use_release "$1"
 }
@@ -143,7 +149,7 @@ cmd_deploy() {
   {
     echo "VERSION=$version"
     echo "DEPLOYED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-    for ref in backend frontend clamav; do
+    for ref in backend frontend clamav backup; do
       printf 'IMAGE_%s=' "${ref^^}"
       resolve "$ref" "$tag" || die "образа $IMAGE_REPO/$ref:$tag нет или он недоступен. Ничего не изменено"
       echo
@@ -171,6 +177,7 @@ cmd_deploy() {
     use_release "$dir/current"
     cleanup_images
     [[ ${#PROFILES[@]} -gt 0 ]] || say "внимание: TUNNEL_TOKEN не задан, сайт снаружи не виден"
+    [[ -f $dir/backup-ok ]] || say "внимание: бэкапа ещё не было, запустите goyce-mahali backup $ENV_NAME"
     say "готово: $ENV_NAME $version"
     return 0
   fi
@@ -214,6 +221,80 @@ cleanup_images() { # только свои образы и только те, н
   done <<<"$(docker image ls --no-trunc --format '{{.Repository}} {{.ID}}' | awk -v r="$IMAGE_REPO/" 'index($1, r) == 1 { print $2 }' | sort -u)"
 }
 
+backup_ready() {
+  local k
+  for k in R2_BUCKET_BACKUPS BACKUP_R2_ACCESS_KEY_ID BACKUP_R2_SECRET_ACCESS_KEY; do
+    [[ -n $(env_get "$ENV_FILE" "$k") ]] || die "бэкап не настроен: в $ENV_FILE нет $k. См. docs/SECRETS.md"
+  done
+  grep -qE '^(age1|ssh-ed25519 )' "$ETC/backup-recipients.txt" 2>/dev/null ||
+    die "бэкап не настроен: нет ключа владельца в $ETC/backup-recipients.txt. См. docs/SECRETS.md"
+  # age не даёт смешивать постквантовые ключи с обычными, а SSH-ключи обычные.
+  if grep -q '^age1pq' "$ETC/backup-recipients.txt"; then
+    die "постквантовый ключ age1pq… не подходит. Создайте обычный: age-keygen -pq=false, или возьмите SSH-ключ ed25519"
+  fi
+  if [[ -z $(env_get "$ENV_FILE" BACKUP_IDENTITY) ]]; then
+    dc run --rm --no-deps -T --entrypoint age-keygen backup -pq=false 2>/dev/null | grep '^AGE-SECRET-KEY-' | env_set "$ENV_FILE" BACKUP_IDENTITY
+    [[ -n $(env_get "$ENV_FILE" BACKUP_IDENTITY) ]] || die "не удалось создать ключ сервера"
+    say "создан ключ сервера BACKUP_IDENTITY"
+    rm -f "$VARS"
+    prepare "$RELEASE"
+  fi
+}
+backup() { dc run --rm --no-deps -T backup "$@"; }
+mark() { date -u +%s >"$STATE/$ENV_NAME/$1"; } # отметки читает наблюдение
+
+cmd_backup() {
+  local failed=0
+  backup_ready
+  if backup run; then mark backup-ok; else failed=1; echo "БЭКАП БАЗЫ НЕ СОСТОЯЛСЯ" >&2; fi
+  if backup secrets <"$ENV_FILE"; then :; else failed=1; echo "КОПИЯ СЕКРЕТОВ НЕ СОСТОЯЛАСЬ" >&2; fi
+  if backup media; then mark media-ok; else failed=1; echo "КОПИЯ МЕДИА НЕ СОСТОЯЛАСЬ" >&2; fi
+  ((!failed)) || die "бэкап неполный"
+  if [[ -d /run/systemd/system ]] && ! systemctl is-enabled --quiet "goyce-mahali-backup@$ENV_NAME.timer" 2>/dev/null; then
+    systemctl enable --quiet --now "goyce-mahali-backup@$ENV_NAME.timer"
+    say "включён ежедневный бэкап в 22:15 UTC (02:15 в Баку)"
+  fi
+  say "бэкап $ENV_NAME готов и проверен"
+}
+
+admin_sql() { dc exec -T postgres psql -U goyce -d postgres -v ON_ERROR_STOP=1 -Atqc "$1"; }
+
+cmd_restore() {
+  local name=${1:?имя бэкапа или latest} answer old
+  backup_ready
+  echo "База $ENV_NAME будет заменена бэкапом $name. Всё, что внесли после него, останется только в старой копии базы."
+  printf 'Для подтверждения напишите имя окружения: '
+  IFS= read -r answer
+  [[ $answer == "$ENV_NAME" ]] || die "отменено, ничего не изменено"
+  # Не local: ловушка срабатывает уже после выхода из функции.
+  RESTORE_FILE=$(mktemp "$BACKUPS/.restore.XXXXXX")
+  trap 'rm -f "$VARS" "$RESTORE_FILE"' EXIT
+  say "скачиваю и проверяю бэкап"
+  backup fetch "$name" >"$RESTORE_FILE" || die "бэкап не годится, ничего не изменено"
+  admin_sql 'drop database if exists goyce_new' && admin_sql 'create database goyce_new'
+  dc exec -T postgres pg_restore -U goyce -d goyce_new --no-owner --no-acl --exit-on-error <"$RESTORE_FILE" ||
+    die "восстановление не прошло, работает прежняя база"
+  old=goyce_old_$(date -u +%Y%m%d%H%M%S)
+  say "переключаю базу"
+  dc stop api web
+  admin_sql "select pg_terminate_backend(pid) from pg_stat_activity where datname in ('goyce', 'goyce_new')" >/dev/null
+  admin_sql "alter database goyce rename to $old"
+  admin_sql 'alter database goyce_new rename to goyce'
+  # Бэкап мог быть снят до последних миграций.
+  if dc run --rm --no-deps migrate && switch; then
+    say "готово. Прежняя база сохранена как $old. Когда станет не нужна:"
+    echo "  docker exec goyce-mahali-$ENV_NAME-postgres-1 dropdb -U goyce $old"
+    return 0
+  fi
+  say "сайт не поднялся на восстановленной базе, возвращаю прежнюю"
+  dc stop api web
+  admin_sql "select pg_terminate_backend(pid) from pg_stat_activity where datname = 'goyce'" >/dev/null
+  admin_sql 'alter database goyce rename to goyce_new'
+  admin_sql "alter database $old rename to goyce"
+  switch || true
+  die "восстановление отменено, работает прежняя база"
+}
+
 cmd_status() {
   local e f
   for e in ${1:-staging prod}; do
@@ -233,10 +314,10 @@ main() {
   [[ -n $cmd ]] || usage
   shift
   [[ $cmd != status ]] || { [[ -z ${1:-} ]] || need_env "$1"; cmd_status "${1:-}"; return; }
-  case $cmd in deploy | rollback | logs | run | restart | stop) ;; *) usage ;; esac
+  case $cmd in deploy | rollback | logs | run | restart | stop | backup | backups | verify | restore) ;; *) usage ;; esac
   need_env "${1:-}"
   shift
-  if [[ $cmd == deploy || $cmd == rollback || $cmd == restart || $cmd == stop ]]; then
+  if [[ $cmd == deploy || $cmd == rollback || $cmd == restart || $cmd == stop || $cmd == restore ]]; then
     install -d -m 700 "$RUN"
     exec 9>"$RUN/lock"
     flock -n 9 || die "уже идёт другая операция"
@@ -258,6 +339,10 @@ main() {
           healthy || die "после перезапуска не отвечает: goyce-mahali logs $ENV_NAME"
           say "готово"
           ;;
+        backup) cmd_backup ;;
+        backups) backup_ready && backup list ;;
+        verify) backup_ready && backup verify "${1:-latest}" ;;
+        restore) cmd_restore "$@" ;;
         stop) dc --profile tunnel stop ;;
       esac
       ;;

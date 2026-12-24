@@ -80,6 +80,7 @@ export class Fake {
         }
         const bucket = d.buckets[c];
         if (e === "lifecycle") return method === "PUT" ? (bucket.lifecycle = body) && {} : bucket.lifecycle;
+        if (e === "lock") return method === "PUT" ? (bucket.lock = body) && {} : bucket.lock;
         if (e === "domains") return method === "PUT" ? Object.assign(bucket.managed, body) : bucket.managed;
       }
       if (a === "workers") {
