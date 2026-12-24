@@ -10,12 +10,36 @@ own() { awk '$1 == "anon" || $1 == "kernel" || $1 == "shmem" { s += $2 } END { p
 
 declare -A idle load
 names=("$p-postgres-1" "$p-api-1" "$p-web-1" "$p-caddy-1" goyce-mahali-shared-clamav-1)
-for n in "${names[@]}"; do idle[$n]=$(own "$(cg "$n")"); done
+for n in "${names[@]}"; do
+  idle[$n]=$(own "$(cg "$n")")
+  load[$n]=${idle[$n]}
+done
 total_idle=$(own "$slice")
 
-for _ in $(seq 25); do
-  docker exec "$p-caddy-1" sh -c 'i=0; while [ $i -lt 60 ]; do for u in / /az /api/v1/villages /healthz; do wget -q -T 20 -O /dev/null http://127.0.0.1:8080$u; done; i=$((i+1)); done' >/dev/null 2>&1 &
-done
+caddy_ip=$(docker inspect -f '{{(index .NetworkSettings.Networks "goyce-mahali-staging_inner").IPAddress}}' "$p-caddy-1")
+python3 - "$caddy_ip" <<'PY' &
+# 25 посетителей без пауз, 30 секунд
+import collections, http.client, sys, threading, time
+paths = ["/", "/az", "/ru", "/api/v1/villages", "/api/v1/people", "/sitemap.xml"]
+codes, end = collections.Counter(), time.time() + 30
+def visitor(n):
+    while time.time() < end:
+        for p in paths:
+            try:
+                c = http.client.HTTPConnection(sys.argv[1], 8080, timeout=30)
+                c.request("GET", p)
+                r = c.getresponse()
+                r.read()
+                codes[r.status // 100] += 1
+            except Exception:
+                codes["сбой"] += 1
+ts = [threading.Thread(target=visitor, args=(i,)) for i in range(25)]
+[t.start() for t in ts]
+[t.join() for t in ts]
+total = sum(codes.values())
+print(f"нагрузка: {total} запросов за 30 с, {total / 30:.0f} в секунду, ответы {dict(codes)}")
+assert not codes[5] and not codes["сбой"], codes
+PY
 peak_total=0
 while [[ -n $(jobs -rp) ]]; do
   for n in "${names[@]}"; do v=$(own "$(cg "$n")"); ((v <= ${load[$n]:-0})) || load[$n]=$v; done
