@@ -72,6 +72,42 @@ jobs:
           persist-credentials: false
       - run: infra/dev/smoke.sh --clamav
 
+  bootstrap:
+    name: Сервер, Rocky Linux 10 ARM64
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Профили AppArmor самого раннера Ubuntu действуют и внутри контейнера и
+      # ломают там chronyd и PAM. На сервере Rocky их нет.
+      - run: |
+          for p in usr.sbin.chronyd unix-chkpwd; do
+            [[ ! -f /etc/apparmor.d/$p ]] || sudo apparmor_parser -R "/etc/apparmor.d/$p"
+          done
+      - run: infra/bootstrap/test/run.sh
+
+  vm:
+    name: ВМ с SELinux, ${{ matrix.t.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        t:
+          - { name: общий сервер, run: infra/bootstrap/test/shared.sh }
+          - { name: свой сервер, run: infra/bootstrap/test/vm.sh }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends qemu-system-x86 qemu-utils genisoimage
+          sudo chmod 0666 /dev/kvm
+      - run: ${{ matrix.t.run }}
+
   lint:
     name: make lint
     needs: detect
@@ -194,7 +230,7 @@ jobs:
   gate:
     name: CI
     if: ${{ always() }}
-    needs: [detect, infra, stack, lint, test, build, e2e, images]
+    needs: [detect, infra, stack, bootstrap, vm, lint, test, build, e2e, images]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
