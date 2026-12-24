@@ -1,0 +1,88 @@
+# Единая точка входа: одинаково в разработке, staging и prod.
+#   API_UPSTREAM, WEB_UPSTREAM   адреса приложения внутри сети
+#   HSTS                         значение заголовка, пусто в разработке
+{
+	admin off
+	auto_https off
+	servers {
+		# Снаружи к Caddy приходит только cloudflared из сети Docker.
+		trusted_proxies static private_ranges
+		trusted_proxies_strict
+		client_ip_headers Cf-Connecting-Ip
+	}
+	log {
+		output stderr
+		format json
+		level INFO
+	}
+}
+
+:8080 {
+	log {
+		format filter {
+			wrap json
+			# Адреса посетителей и подписанные ссылки в логах не храним.
+			request>remote_ip delete
+			request>client_ip delete
+			request>headers delete
+			resp_headers delete
+			request>uri query {
+				delete e
+				delete s
+				delete token
+				delete code
+			}
+		}
+	}
+
+	encode zstd gzip
+	request_body {
+		max_size {$MAX_BODY:100MB}
+	}
+
+	header {
+		-Server
+		-X-Powered-By
+		X-Content-Type-Options nosniff
+		# YouTube не проигрывает ролик без Referer, поэтому не no-referrer.
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy same-origin
+		?Content-Security-Policy "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
+		Strict-Transport-Security "{$HSTS}"
+		defer
+	}
+
+	@nohsts expression `"{$HSTS}" == ""`
+	header @nohsts -Strict-Transport-Security
+
+	# Проверки наружу не нужны никому, кроме мониторинга на самом сервере.
+	@internal path /readyz /metrics /debug/*
+	handle @internal {
+		respond 404
+	}
+
+	handle /caddy-health {
+		respond "ok" 200
+	}
+
+	@api path /api/* /media/* /sitemap.xml /robots.txt /healthz
+	handle @api {
+		reverse_proxy {$API_UPSTREAM:api:8080} {
+			header_up X-Real-IP {client_ip}
+			header_up X-Forwarded-For {client_ip}
+		}
+	}
+
+	handle {
+		reverse_proxy {$WEB_UPSTREAM:web:3000} {
+			header_up X-Real-IP {client_ip}
+			header_up X-Forwarded-For {client_ip}
+		}
+	}
+
+	handle_errors {
+		header Cache-Control no-store
+		respond "{err.status_code} {err.status_text}" {err.status_code}
+	}
+}
