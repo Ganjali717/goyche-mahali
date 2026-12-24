@@ -6,9 +6,10 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "node server.mjs --dev",
+    "3d": "node scripts/build-3d.mjs",
+    "dev": "npm run 3d && node server.mjs --dev",
     "start": "node server.mjs",
-    "build": "npm run build:client && npm run build:server",
+    "build": "npm run 3d && npm run build:client && npm run build:server && node scripts/compress.mjs",
     "build:client": "vite build --outDir dist/client",
     "build:server": "vite build --ssr src/public/entry-server.tsx --outDir dist/server",
     "lint": "tsc --noEmit && eslint . && prettier --check .",
@@ -24,9 +25,7 @@
     "react-router": "^8.5.5"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.39.5",
-    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
