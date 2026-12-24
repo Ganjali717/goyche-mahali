@@ -562,6 +562,7 @@ export const en: Record<keyof typeof az, string> = {
   'sub.done.reject': 'The submission was declined',
   'sub.done.accept': 'The item is created and waits for an editor',
   'sub.already': 'Someone else has already accepted this submission',
+  'sub.taken': '{who} is already working on this submission',
   'sub.result': 'An item was created from this submission.',
   'sub.openResult': 'Open the item: {what}',
   'sub.scanning': 'The file is still being scanned for viruses: {name}. Come back in a few minutes.',

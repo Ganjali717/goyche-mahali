@@ -131,7 +131,7 @@ function OneSubmission({ x, reload }: { x: Submission; reload: () => void }) {
     } catch (e) {
       const info = infoOf(e);
       if (info.code === 'conflict') {
-        say(t('sub.already')); // решил кто-то другой
+        say(info.by && info.by !== 'accepted' ? t('sub.taken', { who: info.by }) : t('sub.already')); // решил кто-то другой
         reload();
       } else if (info.fields) {
         setError(info);
