@@ -21,6 +21,10 @@ format: deps ## привести код к формату
 	cd backend && golangci-lint fmt ./...
 	cd frontend && npm run format
 
+generate: deps ## openapi.yaml из кода Go и типы TypeScript из него
+	cd backend && go run ./cmd/apispec > api/openapi.yaml.tmp && mv api/openapi.yaml.tmp api/openapi.yaml
+	cd frontend && npx openapi-typescript ../backend/api/openapi.yaml -o src/shared/api.gen.ts
+
 test: deps ## unit и интеграционные тесты, DATABASE_URL из окружения
 	@test -n "$$DATABASE_URL" || { echo "DATABASE_URL не задан: интеграционным тестам нужна база"; exit 1; }
 	cd backend && go test -count=1 ./...
