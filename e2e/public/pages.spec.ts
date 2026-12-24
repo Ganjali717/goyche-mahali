@@ -129,8 +129,15 @@ test('история показывает события с пометками',
 });
 
 test('крупный шрифт запоминается и приходит с сервера', async ({ page, request }) => {
+  const button = page.getByRole('button', { name: 'Böyük şrift' });
+  // страница приходит готовой раньше, чем оживает: первый щелчок может прийтись на ещё неживую кнопку
+  const turn = (on: boolean) =>
+    expect(async () => {
+      if ((await button.getAttribute('aria-pressed')) !== String(on)) await button.click();
+      await expect(button).toHaveAttribute('aria-pressed', String(on), { timeout: 1_000 });
+    }).toPass();
   await page.goto('/tarix');
-  await page.getByRole('button', { name: 'Böyük şrift' }).click();
+  await turn(true);
   const size = () =>
     page
       .locator('.events p')
@@ -138,11 +145,11 @@ test('крупный шрифт запоминается и приходит с 
       .evaluate((e) => e.getBoundingClientRect().height);
   const big = await size();
   await page.goto('/insanlar');
-  await expect(page.getByRole('button', { name: 'Böyük şrift' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
   const html = await (await request.get('/insanlar', { headers: { cookie: 'big=1' } })).text();
   expect(html).toContain('<html lang="az" data-big>');
   await page.goto('/tarix');
-  await page.getByRole('button', { name: 'Böyük şrift' }).click();
+  await turn(false);
   expect(await size()).toBeLessThan(big);
 });
 
