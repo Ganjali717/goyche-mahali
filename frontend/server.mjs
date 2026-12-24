@@ -10,6 +10,10 @@ const dev = process.argv.includes('--dev');
 const port = Number(process.env.PORT ?? 3000);
 const apiUrl = new URL(process.env.API_URL ?? (dev ? 'http://localhost:8080' : 'http://api:8080'));
 process.env.API_URL = apiUrl.origin;
+// адрес сайта для canonical и соцсетей; без него страница обходится без абсолютных ссылок
+const origin = /^https?:\/\//.test(process.env.PUBLIC_URL ?? '')
+  ? new URL(process.env.PUBLIC_URL).origin
+  : '';
 
 const TYPES = {
   '.js': 'text/javascript; charset=utf-8',
@@ -135,7 +139,8 @@ function sendHTML(res, status, html, extra = {}) {
     // vite в разработке вставляет инлайновый скрипт обновления
     ...(dev ? {} : { 'Content-Security-Policy': CSP }),
     'Content-Type': 'text/html; charset=utf-8',
-    'Cache-Control': 'no-cache',
+    // правка в CMS видна сразу, а вид зависит от cookie: общему кэшу страница не достаётся
+    'Cache-Control': 'private, no-cache',
     ...extra,
   });
   res.end(html);
@@ -154,7 +159,9 @@ async function page(req, res, url) {
     html = await vite.transformIndexHtml(req.url, await readFile(path.join(root, 'index.html'), 'utf8'));
     ({ render: fn } = await vite.ssrLoadModule('/src/public/entry-server.tsx'));
   }
-  const out = await fn(url);
+  // «Böyük şrift» хранится в cookie: страница сразу приходит крупной и не мигает
+  const big = /(?:^|;\s*)big=1(?:;|$)/.test(req.headers.cookie ?? '');
+  const out = await fn(url, { origin, big });
   if (out.redirect) {
     res.writeHead(out.status, { Location: out.redirect, 'Cache-Control': 'no-cache' });
     return res.end();
@@ -163,7 +170,7 @@ async function page(req, res, url) {
     res,
     out.status,
     html
-      .replace('<html lang="az"', () => `<html lang="${out.lang}"`)
+      .replace('<html lang="az"', () => `<html lang="${out.lang}"${big ? ' data-big' : ''}`)
       .replace('<!--head-->', () => out.head)
       .replace('<!--app-->', () => out.html)
       .replace('<!--state-->', () => out.state),
