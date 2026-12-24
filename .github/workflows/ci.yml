@@ -166,7 +166,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/image"
           docker buildx build -f "$APP/Dockerfile" -t "goyce-$APP:ci" \
             --output "type=docker,dest=$RUNNER_TEMP/image/$APP.tar" \
-            "$(infra/ci/build-context.sh "$APP")"
+            .
           docker load -i "$RUNNER_TEMP/image/$APP.tar"
           docker image inspect "goyce-$APP:ci" --format '{{.Architecture}} {{.Size}} байт, user={{.Config.User}}'
       - name: Известные уязвимости с готовым исправлением
