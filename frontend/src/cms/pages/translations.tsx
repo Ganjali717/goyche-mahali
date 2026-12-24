@@ -4,6 +4,7 @@ import { Link, useParams, useSearchParams } from 'react-router';
 import {
   api,
   infoOf,
+  type Draft,
   type Entity,
   type ErrorInfo,
   type FieldDef,
@@ -20,7 +21,7 @@ import { Async, Btn, Loading, Note, Page, useLoad } from '../ui/base';
 import { DataTable } from '../ui/DataTable';
 import { Check, Field } from '../ui/Field';
 import { useToast } from '../ui/toast';
-import { LeaveGuard } from '../ui/work';
+import { DraftOffer, LeaveGuard, useAutosave } from '../ui/work';
 
 const RichText = lazy(() => import('../ui/RichText'));
 
@@ -163,21 +164,27 @@ export function TranslationsPage() {
 
 export function TranslationRoute() {
   const { entity: name = '', id = '' } = useParams();
-  const { entity } = useSession();
+  const { entity, can } = useSession();
   const e = entity(name);
-  const loaded = useLoad(`${name}/${id}`, () => api.get<Translations>(`/translations/${name}/${id}`));
+  const loaded = useLoad(`${name}/${id}`, async () => {
+    const [first, draft] = await Promise.all([
+      api.get<Translations>(`/translations/${name}/${id}`),
+      can('translate') ? api.get<Draft>(`/drafts/tr.${name}/${id}`) : null,
+    ]);
+    return { first, draft: draft?.found ? draft : null };
+  });
   if (!e || loaded.error?.code === 'not_found') return <NotFound />;
   return (
-    <Async of={loaded}>
-      {(first) => <Editor key={`${name}/${id}`} entity={e} id={Number(id)} first={first} />}
-    </Async>
+    <Async of={loaded}>{(d) => <Editor key={`${name}/${id}`} entity={e} id={Number(id)} {...d} />}</Async>
   );
 }
 
+const AUTOSAVED = { idle: 'unsaved', saved: 'autosaved', failed: 'autosaveFailed' } as const;
 const NAMES: Record<To, string> = { ru: 'Русский', en: 'English' };
 type Edits = Record<To, Record<string, Edit>>;
 
-function Editor({ entity, id, first }: { entity: Entity; id: number; first: Translations }) {
+function Editor(props: { entity: Entity; id: number; first: Translations; draft: Draft | null }) {
+  const { entity, id, first } = props;
   const i18n = useI18n();
   const { t, l } = i18n;
   const { can } = useSession();
@@ -185,6 +192,7 @@ function Editor({ entity, id, first }: { entity: Entity; id: number; first: Tran
   const [query] = useSearchParams();
   const [data, setData] = useState(first);
   const [edits, setEdits] = useState<Edits>({ ru: {}, en: {} });
+  const [draft, setDraft] = useState(props.draft);
   const [error, setError] = useState<{ lang: To; info: ErrorInfo } | null>(null);
   const [busy, setBusy] = useState('');
   const [tab, setTab] = useState<To>(query.get('lang') === 'en' ? 'en' : 'ru');
@@ -193,6 +201,7 @@ function Editor({ entity, id, first }: { entity: Entity; id: number; first: Tran
   const mayPublish = can('translate.publish');
 
   const dirty = (['ru', 'en'] as const).some((x) => isDirty(data.langs[x] ?? [], edits[x]));
+  const autosave = useAutosave(`tr.${entity.name}/${id}`, 0, edits, dirty, mayEdit && !draft);
   const guard = useRef(dirty);
   useEffect(() => {
     guard.current = dirty;
@@ -282,7 +291,7 @@ function Editor({ entity, id, first }: { entity: Entity; id: number; first: Tran
           <div className="savebar tr-row">
             <div className="col-az">
               <p className="saving" role="status">
-                {t(dirty ? 'unsaved' : 'allSaved')}
+                {t(!dirty ? 'allSaved' : AUTOSAVED[autosave.state])}
               </p>
             </div>
             {(['ru', 'en'] as const).map((lang) => (
@@ -319,6 +328,22 @@ function Editor({ entity, id, first }: { entity: Entity; id: number; first: Tran
           </div>
         )}
       </div>
+      {draft && (
+        <DraftOffer
+          draft={draft}
+          onRestore={() => {
+            const saved = draft.data as Edits;
+            setEdits({ ru: saved.ru ?? {}, en: saved.en ?? {} });
+            setRound((n) => n + 1);
+            autosave.markStored();
+            setDraft(null);
+          }}
+          onDrop={() => {
+            void autosave.clear();
+            setDraft(null);
+          }}
+        />
+      )}
       {mayEdit && <LeaveGuard dirty={isGuarded} onSave={saveAll} />}
     </Page>
   );

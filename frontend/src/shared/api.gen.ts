@@ -4524,6 +4524,12 @@ export interface components {
             review: components["schemas"]["ReviewRow"][];
             submissions: number | null;
         };
+        Dispute: {
+            a: string;
+            b: string;
+            kind: string;
+            versions: components["schemas"]["Version"][];
+        };
         Document: {
             body: string;
             date_label: string;
@@ -4598,6 +4604,7 @@ export interface components {
             fact: string;
             founder: string;
             hidden: number;
+            kin: components["schemas"]["Kin"];
             links: components["schemas"]["TreeLink"][];
             members: number;
             name: string;
@@ -4669,6 +4676,10 @@ export interface components {
             url: string;
             version: number;
         };
+        Kin: {
+            disputes: components["schemas"]["Dispute"][];
+            unchecked: boolean;
+        };
         LangIn: {
             lang: string;
         };
@@ -4718,6 +4729,7 @@ export interface components {
             fact: string;
             households: number | null;
             note: string;
+            versions: components["schemas"]["Version"][];
             village: string;
             village_slug: string;
             year: number | null;
@@ -4727,6 +4739,7 @@ export interface components {
             fact: string;
             name: string;
             note: string;
+            versions: components["schemas"]["Version"][];
             year_from: number | null;
             year_to: number | null;
         };
@@ -4755,6 +4768,7 @@ export interface components {
             died: number | null;
             fact: string;
             family: components["schemas"]["FamilyRef"] | null;
+            kin: components["schemas"]["Kin"];
             media: components["schemas"]["Media"][];
             name: string;
             occupation: string;
@@ -4975,6 +4989,11 @@ export interface components {
             name: string;
             url: string;
             width: number | null;
+        };
+        Version: {
+            claim: string;
+            page: string;
+            title: string;
         };
         Village: {
             aliases: string[];

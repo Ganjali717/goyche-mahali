@@ -64,6 +64,47 @@ export function Fact({ status, explain = false }: { status: string; explain?: bo
   );
 }
 
+/** Что говорит каждый источник о спорном факте. У бесспорных список пуст. */
+export function Versions({ list }: { list: Api['Version'][] }) {
+  const { t } = useSite();
+  if (!list.length) return null;
+  return (
+    <ul className="versions">
+      {list.map((v, i) => (
+        <li key={i}>
+          {v.claim && <b>{v.claim}</b>}
+          <span className="soft">
+            {[v.title, v.page && t('sources.page', { page: v.page })].filter(Boolean).join(', ')}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Насколько надёжны связи родства на странице. */
+export function KinFacts({ kin }: { kin: Api['Kin'] }) {
+  const { t } = useSite();
+  return (
+    <>
+      {kin.unchecked && (
+        <p className="fact-note">
+          <span className="badge">{t('fact.unchecked')}</span> {t('kin.unchecked')}
+        </p>
+      )}
+      {kin.disputes.map((d, i) => (
+        <div key={i} className="dispute">
+          <p>
+            {t(d.kind === 'parent' ? 'kin.parent' : 'kin.spouse', { a: d.a, b: d.b })}{' '}
+            <Fact status="disputed" />
+          </p>
+          <Versions list={d.versions} />
+        </div>
+      ))}
+    </>
+  );
+}
+
 const unchecked = (list: { fact: string }[]) => list.length > 0 && list.every((x) => x.fact === 'yoxlanilir');
 
 /** Если не проверен весь список, пометка одна на список. Иначе она стоит у каждого такого пункта. */

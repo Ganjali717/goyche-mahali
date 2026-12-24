@@ -41,6 +41,35 @@ func (s *Site) People(ctx context.Context, lang string) ([]PersonRef, error) {
 	return s.persons(ctx, lang, "true")
 }
 
+// Dispute это родство, о котором источники говорят разное. A для родителя, B для ребёнка; у супругов порядок не важен.
+type Dispute struct {
+	Kind     string    `json:"kind"`
+	A        string    `json:"a"`
+	B        string    `json:"b"`
+	Versions []Version `json:"versions"`
+}
+
+// Kin говорит, насколько надёжны показанные связи родства.
+type Kin struct {
+	Unchecked bool      `json:"unchecked"` // среди связей есть непроверенные
+	Disputes  []Dispute `json:"disputes"`
+}
+
+// kin смотрит только на связи, оба человека которых видны на сайте.
+func (s *Site) kin(ctx context.Context, lang, where string, arg any) (Kin, error) {
+	open := func(col string) string {
+		return "(SELECT " + tr("person", "p", "name_az", lang) + " FROM person p WHERE p.id = k." + col + " AND " + s.vis("p") + " AND NOT " + s.protected() + ")"
+	}
+	links := "SELECT k.id, k.kind, k.fact_status, " + open("person_a") + " AS a, " + open("person_b") + " AS b, " + versions("kinship", "k") + " AS versions FROM kinship k WHERE " + s.vis("k") + " AND " + where
+	out := Kin{}
+	var err error
+	if out.Disputes, err = collect[Dispute](ctx, s.q(), "SELECT kind, a, b, versions FROM ("+links+") x WHERE a IS NOT NULL AND b IS NOT NULL AND fact_status = 'disputed' ORDER BY id", arg); err != nil {
+		return out, err
+	}
+	err = s.q().QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM ("+links+") x WHERE a IS NOT NULL AND b IS NOT NULL AND fact_status = 'yoxlanilir')", arg).Scan(&out.Unchecked)
+	return out, err
+}
+
 type Person struct {
 	PersonRef
 	Biography string       `json:"biography"`
@@ -50,6 +79,7 @@ type Person struct {
 	Parents   []PersonRef  `json:"parents"`
 	Spouses   []PersonRef  `json:"spouses"`
 	Children  []PersonRef  `json:"children"`
+	Kin       Kin          `json:"kin"`
 	Media     []Media      `json:"media"`
 	Articles  []ArticleRef `json:"articles"`
 	Sources   []Source     `json:"sources"`
@@ -83,6 +113,7 @@ func (s *Site) Person(ctx context.Context, lang, slug string) (Person, error) {
 	if out.Sources, err = s.sources(ctx, "person", id); err != nil {
 		return out, err
 	}
+	out.Kin.Disputes = []Dispute{}
 	if out.Private {
 		out.Sources = withoutDetails(out.Sources)
 		return out, nil
@@ -102,6 +133,9 @@ func (s *Site) Person(ctx context.Context, lang, slug string) (Person, error) {
 		return out, err
 	}
 	if out.Children, err = s.persons(ctx, lang, open+"k.kind = 'parent' AND k.person_a = $1 AND k.person_b = p.id)", id); err != nil {
+		return out, err
+	}
+	if out.Kin, err = s.kin(ctx, lang, "$1 IN (k.person_a, k.person_b)", id); err != nil {
 		return out, err
 	}
 	out.Spouses, err = s.persons(ctx, lang, open+"k.kind = 'spouse' AND ((k.person_a = $1 AND k.person_b = p.id) OR (k.person_b = $1 AND k.person_a = p.id)))", id)
@@ -170,6 +204,7 @@ type Family struct {
 	Root        int64      `json:"root"`
 	Nodes       []TreeNode `json:"nodes"`
 	Links       []TreeLink `json:"links"`
+	Kin         Kin        `json:"kin"`
 	Hidden      int        `json:"hidden"` // сколько родственников скрыто без согласия
 	Sources     []Source   `json:"sources"`
 }
@@ -222,6 +257,9 @@ func (s *Site) Family(ctx context.Context, lang, slug string) (Family, error) {
 		return out, err
 	}
 	if out.Links, err = collect[TreeLink](ctx, s.q(), "SELECT k.kind, k.person_a, k.person_b, k.fact_status::text FROM kinship k WHERE "+s.vis("k")+" AND k.person_a = ANY($1) AND k.person_b = ANY($1) ORDER BY k.id", shown); err != nil {
+		return out, err
+	}
+	if out.Kin, err = s.kin(ctx, lang, "k.person_a = ANY($1) AND k.person_b = ANY($1)", shown); err != nil {
 		return out, err
 	}
 	out.Sources, err = s.sources(ctx, "family", id)
