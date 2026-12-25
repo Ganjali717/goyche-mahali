@@ -1,5 +1,13 @@
 import { defineConfig } from '@playwright/test';
 
+// Firefox и WebKit (движок Safari): E2E_BROWSERS=firefox,webkit. По умолчанию только Chromium.
+const more = (process.env.E2E_BROWSERS ?? '').split(',').filter(Boolean) as ('firefox' | 'webkit')[];
+const launch = {
+  // без видеокарты Firefox отключает WebGL, пока его не попросить
+  firefox: { firefoxUserPrefs: { 'webgl.force-enabled': true } },
+  webkit: {},
+};
+
 export default defineConfig({
   testDir: '.',
   timeout: 90_000,
@@ -10,6 +18,8 @@ export default defineConfig({
   use: {
     baseURL: process.env.E2E_BASE_URL ?? 'http://localhost:3000',
     locale: 'az-AZ',
+    // свой сертификат на своём компьютере: в WebKit вход работает только по https
+    ignoreHTTPSErrors: new URL(process.env.E2E_BASE_URL ?? 'http://localhost:3000').hostname === 'localhost',
     reducedMotion: 'reduce',
     trace: 'retain-on-failure',
     launchOptions: {
@@ -30,5 +40,12 @@ export default defineConfig({
     { name: 'cms', testMatch: 'cms/*.spec.ts', dependencies: ['cms-login'] },
     // меняет владельца, поэтому после всех
     { name: 'cms-last', testMatch: 'cms/*.last.ts', dependencies: ['cms'] },
+    ...more.flatMap((browserName) => {
+      const use = { browserName, launchOptions: launch[browserName] };
+      return [
+        { name: `public-${browserName}`, testMatch: 'public/*.spec.ts', use },
+        { name: `cms-${browserName}`, testMatch: 'cms/*.spec.ts', dependencies: ['cms-login'], use },
+      ];
+    }),
   ],
 });
