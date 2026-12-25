@@ -4,7 +4,9 @@ import { localPath } from '../shared/i18n';
 import { norm } from '../shared/norm';
 import type { Scene, Target } from '../three/scene';
 import type { Api } from './api';
+import { hasGpu, isLite, savesData } from './device';
 import sky from './img/hero.webp';
+import sky1440 from './img/hero-1440.webp';
 import kend from './img/kend.webp';
 import lake from './img/lake.webp';
 import phone from './img/phone.webp';
@@ -44,18 +46,6 @@ let weak = false;
 
 const calmAsked = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Без видеокарты один кадр рисуется секунды, и страница всё это время не отвечает. */
-let gpu: boolean | undefined;
-function hasGpu(): boolean {
-  if (gpu !== undefined) return gpu;
-  const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
-  // не каждый браузер признаётся, что рисует процессором, поэтому смотрим и на название отрисовщика
-  const info = gl?.getExtension('WEBGL_debug_renderer_info');
-  const name = gl ? String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) : '';
-  gl?.getExtension('WEBGL_lose_context')?.loseContext();
-  return (gpu = !!gl && !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name));
-}
-
 /** asleep: читатель экономит трафик, 3D откроется по кнопке. off: 3D нет, остаётся постер. */
 type State = 'waiting' | 'asleep' | 'live' | 'off';
 
@@ -76,9 +66,6 @@ function whenIdle(run: () => void): () => void {
     else clearTimeout(idle);
   };
 }
-
-const savesData = () =>
-  (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 
 /** Общая сцена главной, района и села: переход между ними это перелёт, а не новая страница. */
 export function HeroLayout() {
@@ -142,6 +129,7 @@ export function HeroLayout() {
             tags: tags.current!,
             ...(filmSeen && { start: 'home' as const }),
             still: weak,
+            small: isLite(),
             on: (mode) => {
               if (mode === 'home') filmSeen = true;
               if (mode === 'still') {
@@ -239,7 +227,14 @@ function Poster({ kind, live }: { kind: Place['kind']; live: boolean }) {
   return (
     <picture>
       {shown === 'home' && <source media="(max-width: 700px)" srcSet={phone} />}
-      <img className="hero-poster" src={src} alt="" fetchPriority="high" />
+      <img
+        className="hero-poster"
+        srcSet={shown === 'home' ? `${sky1440} 1440w, ${sky} 2000w` : undefined}
+        sizes="100vw"
+        src={src}
+        alt=""
+        fetchPriority="high"
+      />
     </picture>
   );
 }

@@ -7,6 +7,7 @@ import {
   type SubmitEvent,
 } from 'react';
 import { useSearchParams } from 'react-router';
+import { Backdrop } from '../backdrop';
 import { TEXTS, type TextKey } from '../../shared/i18n';
 import type { Api } from '../api';
 import { page } from '../page';
@@ -124,6 +125,7 @@ export function SubmitForm({ full = false }: { full?: boolean }) {
   const kind = KINDS.find((k) => k === params.get('nov')) ?? 'memory';
   return (
     <section id="xatire" className="meadow">
+      <Backdrop view="meadow" />
       <Page className="meadow-in">
         <div className="form-card">
           <Title>{t('form.title')}</Title>

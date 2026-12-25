@@ -46,7 +46,7 @@ async function open(host: HTMLElement, opt: FilmOptions, signal: AbortSignal): P
   const rest = new AbortController();
   let g: Film | null;
   try {
-    window.GOYCE_DATA = await loadLand(signal);
+    window.GOYCE_DATA = await loadLand(signal, opt.small === true);
     g = await film(canvas, { ...opt, detail: detail(rest.signal) });
   } catch (e) {
     close();

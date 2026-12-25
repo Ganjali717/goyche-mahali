@@ -82,6 +82,14 @@ async function build() {
       roads: await save('roads', 'bin', await readFile(path.join(design, 'engine/roads.bin'))),
       tracks: await save('tracks', 'bin', await readFile(path.join(design, 'engine/tracks.bin'))),
     },
+    // телефонам и слабым компьютерам: тот же край, 1,1 МБ вместо 3,8
+    lite: {
+      gx: 512,
+      gz: 446,
+      relief: await save('relief-lite', 'bin', await readFile(path.join(design, 'engine/lite/relief.bin'))),
+      sat: await save('sat-lite', 'jpg', await readFile(path.join(design, 'engine/lite/sat.jpg'))),
+      aux: await save('aux-lite', 'jpg', await readFile(path.join(design, 'engine/lite/aux.jpg'))),
+    },
     detail: await saveDetail(),
     villages: {},
   };

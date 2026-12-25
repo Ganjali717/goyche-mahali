@@ -1,3 +1,4 @@
+import { Backdrop } from '../backdrop';
 import type { Api } from '../api';
 import { page } from '../page';
 import { useSite } from '../site';
@@ -13,6 +14,7 @@ export function Events({ events, full = false }: { events: Event[]; full?: boole
   const Item = full ? 'h2' : 'h3';
   return (
     <section id="tarix" className="dusk">
+      <Backdrop view="dusk" />
       <div className="dusk-shade">
         <Page className="dusk-in">
           <Title className="h-huge">{t('history.title')}</Title>

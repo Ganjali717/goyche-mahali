@@ -1,8 +1,17 @@
 import type { Detail, Land, Pack } from './engine';
 import manifest from './manifest.json';
 
+interface Base {
+  gx: number;
+  gz: number;
+  relief: string;
+  sat: string;
+  aux: string;
+}
 export interface Manifest {
-  land: { gx: number; gz: number; relief: string; sat: string; aux: string; roads: string; tracks: string };
+  land: Base & { roads: string; tracks: string };
+  /** тот же край меньшего размера для лёгких устройств */
+  lite: Base;
   /** папка с плитками подробного снимка */
   detail: string;
   villages: Record<string, string>;
@@ -35,8 +44,8 @@ async function bytes(url: string, signal: AbortSignal): Promise<ArrayBuffer> {
   return res.arrayBuffer();
 }
 
-export async function loadLand(signal: AbortSignal): Promise<Land> {
-  const { gx, gz, relief, sat, aux } = files.land;
+export async function loadLand(signal: AbortSignal, lite: boolean): Promise<Land> {
+  const { gx, gz, relief, sat, aux } = lite ? files.lite : files.land;
   const [h, s, a] = await Promise.all(
     [relief, sat, aux].map(async (f) => new Uint8Array(await bytes(`/3d/${f}`, signal))),
   );

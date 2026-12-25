@@ -172,3 +172,28 @@ test('прямой заход в село сразу показывает его
   await expect(page.locator('.pin[aria-current=page]')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('.pin[aria-current=page]')).toBeInViewport();
 });
+
+test('лёгкое устройство получает лёгкий комплект', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const files: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().includes('/3d/')) files.push(r.url().split('/3d/')[1]!);
+  });
+  await page.goto('/');
+  await sceneReady(page);
+  expect(files.filter((f) => /^(relief|sat|aux)-lite\./.test(f))).toHaveLength(3);
+  expect(files.filter((f) => /^(relief|sat|aux)\./.test(f))).toEqual([]);
+});
+
+test('картины разделов не качаются, пока до них не дошли', async ({ page }) => {
+  const seen: string[] = [];
+  page.on('request', (r) => {
+    if (/\/dusk[-.]/.test(r.url())) seen.push(r.url());
+  });
+  await page.setViewportSize({ width: 1280, height: 400 });
+  await page.goto('/');
+  await page.waitForLoadState('load');
+  expect(seen).toEqual([]);
+  await page.locator('.dusk').scrollIntoViewIfNeeded();
+  await expect.poll(() => seen.length).toBe(1);
+});
