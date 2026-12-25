@@ -3,6 +3,7 @@
 #
 #   backup run            база: снять, зашифровать, отправить, скачать обратно, восстановить, сверить
 #   backup media          скопировать новые файлы медиатеки
+#   backup media-restore  вернуть из копии файлы, которых нет в медиатеке
 #   backup secrets        зашифровать файл секретов (stdin) ключом владельца
 #   backup verify <имя>   проверить бэкап из хранилища, latest или имя
 #   backup fetch <имя>    расшифрованный дамп в stdout, для восстановления
@@ -180,6 +181,17 @@ copy_new() { # источник, папка в копии, ключи rclone
   say "медиа $2: в источнике $n, все есть в копии"
 }
 
+cmd_media_restore() { # только недостающее: то, что есть на сайте, не меняем
+  local pair src dst n
+  for pair in "masters $R2_BUCKET_MASTERS" "protected $R2_BUCKET_PROTECTED" "submission ${R2_BUCKET_QUARANTINE:?}/submission"; do
+    read -r src dst <<<"$pair"
+    [[ -n $(r lsf "$(bucket)/media/" --dirs-only --include "/$src/**" 2>/dev/null) ]] || { say "медиа $src: в копии пусто"; continue; }
+    r copy --ignore-existing --transfers 2 --checkers 4 --buffer-size 4M "$(bucket)/media/$src" "r2:$dst" || die "медиа $src: возврат не прошёл"
+    n=$(r lsf -R --files-only "$(bucket)/media/$src" | wc -l)
+    say "медиа $src: все $n файлов копии есть в медиатеке"
+  done
+}
+
 cmd_secrets() {
   local name
   name=$(date -u +%Y-%m-%d).env.age
@@ -195,9 +207,10 @@ cmd=${1:-}
 case $cmd in
   run) cmd_run ;;
   media) cmd_media ;;
+  media-restore) cmd_media_restore ;;
   secrets) cmd_secrets ;;
   verify) cmd_verify "$@" ;;
   fetch) cmd_fetch "$@" ;;
   list) r lsl "$(bucket)" --include 'db/**' --include 'secrets/**' | sort -k4 ;;
-  *) sed -n '4,9s/^# \{0,1\}//p' "$0"; exit 2 ;;
+  *) sed -n '4,10s/^# \{0,1\}//p' "$0"; exit 2 ;;
 esac

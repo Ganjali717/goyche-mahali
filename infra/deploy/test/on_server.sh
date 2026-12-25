@@ -125,7 +125,8 @@ env_set "$ENV_FILE" BACKUP_R2_ACCESS_KEY_ID <<<"${r2:0:32}"
 env_set "$ENV_FILE" BACKUP_R2_SECRET_ACCESS_KEY <<<"$r2"
 docker run -d --name test-storage --network goyce-mahali-staging_out -e ROOT_ACCESS_KEY="${r2:0:32}" -e ROOT_SECRET_KEY="$r2" --entrypoint /bin/sh \
   versity/versitygw:v1.12.0 -c 'mkdir -p /data/t-masters /data/t-protected /data/t-quarantine /data/t-backups && echo foto >/data/t-masters/a.jpg && exec versitygw --port :7070 --allow-any-region posix /data' >/dev/null
-docker run --rm --entrypoint age-keygen goyce-backup:dev -pq=false 2>/dev/null | sed -n 's/^# public key: //p' >"$etc/backup-recipients.txt"
+ssh-keygen -q -t ed25519 -N '' -C 'owner laptop' -f "$tmp/owner"
+{ echo '# ключи владельца'; cat "$tmp/owner.pub"; docker run --rm --entrypoint age-keygen goyce-backup:dev -pq=false 2>/dev/null | sed -n "s/^# public key: //p"; } >"$etc/backup-recipients.txt"
 $g backup staging >"$tmp/o" 2>&1 || die "$(cat "$tmp/o")"
 grep -q 'всё сошлось' "$tmp/o" || die "бэкап без сверки: $(cat "$tmp/o")"
 if [[ -d /run/systemd/system ]]; then
@@ -185,4 +186,24 @@ left=$(docker image ls --format '{{.Repository}}' | grep -c "^$repo/backend" || 
 ok "сосед не тронут, старые свои образы убраны"
 $g status
 if [[ -n ${MEASURE:-} ]]; then infra/deploy/test/measure.sh; fi
+
+# --- учебная авария: сервера больше нет, есть только хранилище и SSH-ключ владельца
+$g backup staging >/dev/null 2>&1 || die "бэкап перед аварией"
+$g stop staging >/dev/null 2>&1
+docker cp -q test-storage:/data/t-backups/secrets "$tmp/secrets"
+docker network disconnect goyce-mahali-staging_out test-storage
+docker ps -aq --filter label=com.docker.compose.project=goyce-mahali-staging | xargs -r docker rm -f >/dev/null
+docker volume rm goyce-mahali-staging_pg goyce-mahali-staging_api_tmp goyce-mahali-staging_backup_work >/dev/null
+docker network rm goyce-mahali-staging_db goyce-mahali-staging_inner goyce-mahali-staging_out >/dev/null
+mv "$etc/staging.env" "$tmp/lost.env"
+mv /opt/goyce-mahali/state/staging "$tmp/lost-state"
+docker run --rm -v "$tmp:/k:ro,z" --user 0 --entrypoint sh goyce-backup:dev -c 'age -d -i /k/owner /k/secrets/*.env.age' >"$tmp/found.env" || die "SSH-ключ владельца не открывает секреты"
+cmp "$tmp/found.env" "$tmp/lost.env" || die "секреты вернулись не те"
+install -m 600 "$tmp/found.env" "$etc/staging.env"
+$g deploy staging "$B" >"$tmp/o" 2>&1 || die "деплой на пустой сервер: $(cat "$tmp/o")"
+docker network connect goyce-mahali-staging_out test-storage
+echo staging | $g restore staging latest >"$tmp/o" 2>&1 || die "$(cat "$tmp/o")"
+[[ $(psql 'select count(*) from probe') == 1000 ]] || die "данные не вернулись"
+web >/dev/null || die "сайт не поднялся"
+ok "авария: сервер стёрт, секреты и база подняты из хранилища ключом владельца"
 echo "Деплой исправен."

@@ -13,7 +13,7 @@ bad=$(jq -r '
     elif $r == "skipped" and (
         (["lint","test","build","e2e"] | index($job) != null) and $o[$job] == "false"
         or ($job == "images" and $o.images == "[]")
-        or ($job == "deploy" and ($o.images | (contains("backend") and contains("frontend")) | not))
+        or (($job == "deploy" or $job == "deploy-arm") and ($o.images | (contains("backend") and contains("frontend")) | not))
       ) then empty
     else "\($job): \($r)" end' <<<"$NEEDS")
 

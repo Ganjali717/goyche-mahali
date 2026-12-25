@@ -14,6 +14,7 @@
 #   goyce-mahali backups staging|prod            список бэкапов
 #   goyce-mahali verify staging|prod [имя]       проверить бэкап, восстановив его в чистую базу
 #   goyce-mahali restore staging|prod <имя>      вернуть базу из бэкапа (latest или имя из списка)
+#   goyce-mahali restore-media staging|prod      вернуть из копии пропавшие файлы медиатеки
 set -euo pipefail
 APP=${GOYCE_OPT:-/opt/goyce-mahali}/app
 STATE=${GOYCE_OPT:-/opt/goyce-mahali}/state
@@ -28,7 +29,7 @@ HEALTH_WAIT=${HEALTH_WAIT:-90}
 
 say() { echo "$(date -u +%H:%M:%S) $*"; }
 
-usage() { sed -n '4,16s/^# \{0,1\}//p' "$0"; exit 2; }
+usage() { sed -n '4,17s/^# \{0,1\}//p' "$0"; exit 2; }
 
 # --- compose -----------------------------------------------------------------
 
@@ -320,7 +321,7 @@ main() {
   [[ -n $cmd ]] || usage
   shift
   [[ $cmd != status ]] || { [[ -z ${1:-} ]] || need_env "$1"; cmd_status "${1:-}"; return; }
-  case $cmd in deploy | rollback | logs | run | restart | stop | backup | backups | verify | restore | health) ;; *) usage ;; esac
+  case $cmd in deploy | rollback | logs | run | restart | stop | backup | backups | verify | restore | restore-media | health) ;; *) usage ;; esac
   need_env "${1:-}"
   shift
   if [[ $cmd == deploy || $cmd == rollback || $cmd == restart || $cmd == stop || $cmd == restore ]]; then
@@ -350,6 +351,7 @@ main() {
         backups) backup_ready && backup list ;;
         verify) backup_ready && backup verify "${1:-latest}" ;;
         restore) cmd_restore "$@" ;;
+        restore-media) backup_ready && backup media-restore ;;
         stop)
           # Остановили намеренно: наблюдение и бэкап не должны поднимать тревогу.
           if [[ -d /run/systemd/system ]]; then systemctl disable --quiet --now "goyce-mahali-monitor@$ENV_NAME.timer" "goyce-mahali-backup@$ENV_NAME.timer" || true; fi
