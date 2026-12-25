@@ -4,7 +4,7 @@
     "gz": 892,
     "relief": "relief.df073e0bf9.bin",
     "sat": "sat.fdf4596ed9.jpg",
-    "aux": "aux.ca8002d20f.jpg",
+    "aux": "shade.ca8002d20f.jpg",
     "roads": "roads.e42d7b4e31.bin",
     "tracks": "tracks.dc5f120b87.bin"
   },
@@ -13,7 +13,7 @@
     "gz": 446,
     "relief": "relief-lite.e397732293.bin",
     "sat": "sat-lite.96f7bd1cd6.jpg",
-    "aux": "aux-lite.21fcee88ee.jpg"
+    "aux": "shade-lite.21fcee88ee.jpg"
   },
   "detail": "detail.a41e157005",
   "villages": {

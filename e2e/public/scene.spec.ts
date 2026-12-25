@@ -181,8 +181,8 @@ test('лёгкое устройство получает лёгкий компл
   });
   await page.goto('/');
   await sceneReady(page);
-  expect(files.filter((f) => /^(relief|sat|aux)-lite\./.test(f))).toHaveLength(3);
-  expect(files.filter((f) => /^(relief|sat|aux)\./.test(f))).toEqual([]);
+  expect(files.filter((f) => /^(relief|sat|shade)-lite\./.test(f))).toHaveLength(3);
+  expect(files.filter((f) => /^(relief|sat|shade)\./.test(f))).toEqual([]);
 });
 
 test('картины разделов не качаются, пока до них не дошли', async ({ page }) => {

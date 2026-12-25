@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { inflateRawSync } from 'node:zlib';
@@ -39,4 +40,14 @@ test.each(['roads', 'tracks'])('%s.bin: длины сходятся, точки 
     expect(Math.abs(b.readInt32LE(8 + roads * 8 + r * 4))).toBeLessThan(60000);
   }
   expect(sum).toBe(points);
+});
+
+// Windows не создаёт файлы с такими именами, и git pull там останавливается
+test('имена файлов годятся для Windows', () => {
+  const root = path.dirname(design);
+  const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0');
+  const bad = (part) => /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(part) || /[<>:"|?*\\]|[ .]$/.test(part);
+  expect(files.filter((f) => f && f.split('/').some(bad))).toEqual([]);
+  const lower = files.map((f) => f.toLowerCase());
+  expect(files.filter((f, i) => lower.indexOf(lower[i]) !== i)).toEqual([]);
 });
