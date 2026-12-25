@@ -30,12 +30,14 @@ export interface Film {
   mem(): number;
   destroy(): void;
 }
-export type Mode = 'film' | 'home' | 'village' | 'lost';
+export type Mode = 'film' | 'home' | 'village' | 'lost' | 'still';
 export interface FilmOptions {
   stage?: HTMLElement;
   tags?: HTMLElement;
   on?: (mode: Mode) => void;
   start?: 'home';
+  /** сразу готовый кадр без движения; о переходе в этот режим движок сообщает сам: on('still') */
+  still?: boolean;
 }
 export const GL: WebGLContextAttributes;
 export function film(canvas: HTMLCanvasElement, opt: FilmOptions): Promise<Film | null>;

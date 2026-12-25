@@ -126,6 +126,26 @@ test('уход со сцены освобождает контекст, возв
   }
 });
 
+test.describe('движение включено, видеокарты нет', () => {
+  test.use({ reducedMotion: 'no-preference' });
+  test('остаётся постер, меню отвечает сразу', async ({ page, request, browserName }) => {
+    test.skip(browserName !== 'chromium', 'программную отрисовку просим только у Chromium');
+    const { villages } = await site(request);
+    await countGl(page);
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(4000); // сцена открывается не позже трёх секунд после загрузки
+    await expect(page.locator('.hero-poster')).toBeVisible();
+    await expect(page.locator('.hero canvas')).toHaveCount(0);
+    expect(await page.evaluate(() => window.gl.contexts())).toBe(0);
+    await page.locator('#axtar').fill(villages[0]!.name);
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(`/kend/${villages[0]!.slug}`, { timeout: 2000 });
+    await page.getByRole('link', { name: 'Tarix', exact: true }).click({ timeout: 2000 });
+    await expect(page).toHaveURL('/tarix', { timeout: 2000 });
+  });
+});
+
 test('прямой заход в село сразу показывает его в 3D', async ({ page, request }) => {
   const { villages } = await site(request);
   const v = villages[0]!;

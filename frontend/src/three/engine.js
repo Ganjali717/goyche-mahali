@@ -210,6 +210,9 @@ async function mount(canvas, opt) {
 async function film(canvas, opt) {
   var g = await mount(canvas, opt); if (!g) return null;
   var stage = opt.stage || canvas, tags = opt.tags, mq = window.matchMedia('(prefers-reduced-motion: reduce)'), R = D2R, dead = false, raf = 0, seen = true, last = 0, time = 7, ft = 0, mode = 'film', vt = 0, from = null, tgt = null, orb = 200 * R, off = [0, 0], offT = [0, 0], scale = opt.scale || (g.small ? 1 : 1.25), cap = scale, acc = 0, cnt = 0, paused = false, zoomK = 1;
+  /* still: устройство не успевает рисовать, показываем готовый кадр, как при prefers-reduced-motion */
+  var still = !!opt.still, lag = 0, drawn = 0;
+  function calm() { return mq.matches || still; }
   var fseq = 0, rT = 0, idle = 0, FY = 200 * R, HX = g.wx(45.548), HZ = g.wz(40.352), HY = g.ground(HX, HZ) + .05, END = 18.5;
   /* t, lon, lat, y km, yaw, pitch, fov, daylight, cloud cover */
   var K = [[0, 45.37, 40.36, 60, -16, -89, 48, 1, .50], [3.6, 45.36, 40.40, 33, 12, -84, 48, .95, .49], [6.8, 45.13, 40.605, 8.6, 100, -44, 48, .85, .47], [9.2, 45.155, 40.545, 2.0, 132, -12, 46, .82, .48], [12.2, 45.245, 40.435, .34, 146, -4, 42, .86, .49], [15.4, 45.43, 40.372, .20, 176, -1.6, 34, .92, .50], [END, 0, 0, 0, 200, -.9, 22, .96, .50]].map(function (k) { return k[0] === END ? [END, HX, HZ, HY, 200, k[5], k[6], k[7], k[8]] : [k[0], g.wx(k[1]), g.wz(k[2])].concat(k.slice(3)); });
@@ -217,7 +220,7 @@ async function film(canvas, opt) {
   function pose() {
     var c = { fyaw: FY, birds: null, up: -9 }, tall = canvas.offsetWidth / Math.max(1, canvas.offsetHeight) < .8;
     if (mode === 'film' || mode === 'home') {
-      var k = at(ft), sway = mq.matches ? 0 : ease2((ft - END) / 6); c.p = [k[0], Math.max(k[2], g.ground(k[0], k[1]) + .05), k[1]]; c.yaw = k[3] * R + Math.sin(time * .07) * .012 * sway; c.pitch = k[4] * R + Math.sin(time * .11) * .003 * sway; c.fov = k[5]; c.dn = k[6]; c.cv = k[7]; c.up = -9 + 9 * ease2((ft - END + 4.2) / 4.2);
+      var k = at(ft), sway = calm() ? 0 : ease2((ft - END) / 6); c.p = [k[0], Math.max(k[2], g.ground(k[0], k[1]) + .05), k[1]]; c.yaw = k[3] * R + Math.sin(time * .07) * .012 * sway; c.pitch = k[4] * R + Math.sin(time * .11) * .003 * sway; c.fov = k[5]; c.dn = k[6]; c.cv = k[7]; c.up = -9 + 9 * ease2((ft - END + 4.2) / 4.2);
       if (c.up < -7.5) c.up = -9; if (tall) { c.fov += 7 * ease2((ft - 10) / 8); c.pitch += .8 * R * ease2((ft - 10) / 8); }
       if (ft > 8.6) { var a = c.yaw - FY, s = ft - 16.2, D, sd, y; if (s < 0) { D = 46 - 8 * Math.sin(ft * .5); sd = 7 - (16.2 - ft) * .5; y = 4.6 + Math.sin(ft * .8) * .5; D += Math.max(0, 11 - ft) * 30; } else { var q = s % 64, n = s >= 64; D = n ? 30 + q * 8 : 46 + 8 * .3 + q * 8.5; sd = n ? -34 + q * 1.35 : 7 + q * .55; y = n ? 9 + q * .10 : 4.6 + q * .42; } var fx = Math.sin(a), fz = -Math.cos(a), rx = Math.cos(a), rz = Math.sin(a); if (s >= 0) a = 0.0, fx = 0, fz = -1, rx = 1, rz = 0; if (D < 560) c.birds = [fx * D + rx * sd, y, fz * D + rz * sd, -a - (s > 0 ? .12 : 0)]; }
     } else {
@@ -230,14 +233,19 @@ async function film(canvas, opt) {
   var cur = null, told = '';
   function tell() { var s = mode === 'film' && ft >= END ? 'home' : mode; if (s === 'home') mode = 'home'; if (s !== told) { told = s; if (opt.on) opt.on(s); } }
   function frame(now, once) {
-    raf = 0; if (dead) return; var dt = Math.min(opt.maxdt || .05, Math.max(0, (now - (last || now)) / 1000)); if (last) { acc += now - last; cnt++; } last = now; if (paused && !once) return;
-    if (mq.matches) { ft = END; vt = 99; } else { time += dt; if (mode === 'film' || mode === 'home') ft += dt; else { vt += dt; if (rT && tgt.r < 6) tgt.r += (rT - tgt.r) * Math.min(1, dt * 1.6); if (!drag) orb += dt * .022 * ease2((vt - 5) / 3); } }
+    raf = 0; if (dead) return; var was = last, dt = Math.min(opt.maxdt || .05, Math.max(0, (now - (last || now)) / 1000)); if (last) { acc += now - last; cnt++; if (++drawn > 1) lag = now - last > 250 ? lag + (now - last > 1000 ? 2 : 1) : 0; } last = now; if (paused && !once) return;
+    if (calm()) { ft = END; vt = 99; } else { time += dt; if (mode === 'film' || mode === 'home') ft += dt; else { vt += dt; if (rT && tgt.r < 6) tgt.r += (rT - tgt.r) * Math.min(1, dt * 1.6); if (!drag) orb += dt * .022 * ease2((vt - 5) / 3); } }
+    /* три кадра подряд дольше 250 мс: сразу самое простое качество; не помогло или кадр дольше секунды: останавливаемся */
+    if (!opt.scale && !calm() && (lag > 2 || cnt >= 24 && scale <= .45 && acc / cnt > 150)) {
+      if (scale > .45 && now - was < 1000) { scale = .45; g.coarse(true); lag = acc = cnt = 0; }
+      else { still = true; scale = Math.max(scale, .8); ft = END; vt = 99; if (rT) tgt.r = rT; if (opt.on) opt.on('still'); }
+    }
     if (!opt.scale && cnt >= 24) { var ms = acc / cnt; acc = cnt = 0; if (ms > 27 && scale > .45) scale *= .82; else if (ms > 34) g.coarse(true); else if (ms < 14 && scale < cap) scale = Math.min(cap, scale * 1.12); }
     off[0] += (offT[0] - off[0]) * Math.min(1, dt * 7); off[1] += (offT[1] - off[1]) * Math.min(1, dt * 7);
     var cw = canvas.offsetWidth || 1, ch = canvas.offsetHeight || 1, k = Math.min(scale, (window.devicePixelRatio || 1) * 1.25, Math.sqrt((g.small ? 0.9e6 : 2.3e6) / (cw * ch))), W = Math.max(2, Math.round(cw * k)), Hh = Math.max(2, Math.round(ch * k));
     if (canvas.width !== W || canvas.height !== Hh) { canvas.width = W; canvas.height = Hh; }
     var side = 0, top = .16, sh = mode === 'village' ? g.ease(vt / 6.5) : 0; cur = pose(); var v = g.draw(time, cur, W, Hh, side * sh, top * sh); if (tags) label(v, cw, ch); tell();
-    if (!raf && seen && !mq.matches && !paused) raf = requestAnimationFrame(frame);
+    if (!raf && seen && !calm() && !paused) raf = requestAnimationFrame(frame);
   }
   var memo = new Map();
   function label(v, cw, ch) {
@@ -247,10 +255,10 @@ async function film(canvas, opt) {
     list.forEach(function (l) { var el = l[0], x = l[1], y = l[2], bw = el.offsetWidth, bh = el.offsetHeight, opts = l[4] ? [74] : tgt.r > 6 ? [18, 54, 90, 126, 162] : [26, 64, 104], was = memo.get(el), ok = null; if (was != null && opts.indexOf(was) >= 0) opts = [was].concat(opts.filter(function (o) { return o !== was; })); for (var i = 0; i < opts.length && ok === null; i++) { var o = opts[i], b = [x - bw / 2 - 5, y - o - bh - 4, x + bw / 2 + 5, y - o + 4], p = [x - 5, y - o, x + 5, y]; if (l[4] || (b[0] > 6 && b[2] < cw - 6 && b[1] > (cw > 900 ? 100 : 190) && !(b[0] < cw * .46 && b[1] < 290) && y < ch - 250 && !used.some(function (u) { return hit(b, u) || hit(p, u); }) && !poles.some(function (q) { return hit(b, q); }))) { ok = o; used.push(b); poles.push(p); } } if (ok === null) { hide(el); return; } memo.set(el, ok); el.style.visibility = 'visible'; el.style.opacity = show; el.style.transform = 'translate(' + (x - bw / 2).toFixed(1) + 'px,' + (y - ok - bh).toFixed(1) + 'px)'; el.style.setProperty('--pole', ok + 'px'); });
   }
   function hide(el) { memo.delete(el); el.style.visibility = 'hidden'; el.style.opacity = 0; }
-  function kick() { if (dead) return; if (mq.matches || paused) { last = 0; frame(performance.now(), true); return; } if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+  function kick() { if (dead) return; if (calm() || paused) { last = 0; frame(performance.now(), true); return; } if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
   var drag = null;
   function down(e) { drag = [e.clientX, e.clientY, offT[0], offT[1], orb]; if (stage.setPointerCapture) stage.setPointerCapture(e.pointerId); stage.style.cursor = 'grabbing'; }
-  function move(e) { if (!drag) return; var dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (mode === 'village') orb = drag[4] + dx * .005; else { offT[0] = Math.max(-1.1, Math.min(1.1, drag[2] - dx * .0011)); if (e.pointerType !== 'touch') offT[1] = Math.max(-.12, Math.min(.2, drag[3] + dy * .0008)); } if (mq.matches || paused) { off = offT.slice(); kick(); } }
+  function move(e) { if (!drag) return; var dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (mode === 'village') orb = drag[4] + dx * .005; else { offT[0] = Math.max(-1.1, Math.min(1.1, drag[2] - dx * .0011)); if (e.pointerType !== 'touch') offT[1] = Math.max(-.12, Math.min(.2, drag[3] + dy * .0008)); } if (calm() || paused) { off = offT.slice(); kick(); } }
   function end() { drag = null; stage.style.cursor = 'grab'; }
   var evs = [['pointerdown', down], ['pointermove', move], ['pointerup', end], ['pointercancel', end]]; evs.forEach(function (x) { stage.addEventListener(x[0], x[1]); });
   var io = new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; clearTimeout(idle); if (seen) kick(); else idle = setTimeout(function () { if (!seen && !dead) g.rest(); }, 4000); }, { rootMargin: '80px' }); io.observe(canvas);
@@ -259,10 +267,10 @@ async function film(canvas, opt) {
   return {
     scene: g,
     fly: function (lon, lat, o) { o = o || {}; from = cur || pose(); var x = g.wx(lon), z = g.wz(lat), my = ++fseq; g.drop(); rT = 0; tgt = { x: x, z: z, y: g.ground(x, z), r: o.r || 1.9, k: o.r > 6 ? .95 : .36 }; var a = Math.atan2(x - from.p[0], -(z - from.p[2])); orb = Math.hypot(x - from.p[0], z - from.p[2]) > 9 ? a : from.yaw; mode = 'village'; vt = 0; zoomK = 1; off = [0, 0]; offT = [0, 0]; paused = false; memo.clear(); kick(); setTimeout(kick, 80);
-      if (o.data) Promise.resolve(o.data).then(function (d) { if (d && !dead && my === fseq) return g.patch(d, x, z).then(function (ok) { if (ok && my === fseq) { rT = Math.max(1.0, Math.min(2.3, .62 + g.vil().ext * 1.2)); if (mq.matches || paused) tgt.r = rT; tgt.y = g.ground(x, z); kick(); } }); }).catch(function (e) { console.warn('patch', e); }); },
+      if (o.data) Promise.resolve(o.data).then(function (d) { if (d && !dead && my === fseq) return g.patch(d, x, z).then(function (ok) { if (ok && my === fseq) { rT = Math.max(1.0, Math.min(2.3, .62 + g.vil().ext * 1.2)); if (calm() || paused) tgt.r = rT; tgt.y = g.ground(x, z); kick(); } }); }).catch(function (e) { console.warn('patch', e); }); },
     zoom: function (k) { zoomK = Math.max(.45, Math.min(2.4, zoomK * k)); kick(); }, mem: g.mem,
     home: function () { fseq++; g.drop(); mode = 'home'; ft = END; off = [0, 0]; offT = [0, 0]; kick(); }, replay: function () { fseq++; g.drop(); mode = 'film'; ft = 0; told = ''; off = [0, 0]; offT = [0, 0]; paused = false; kick(); },
-    turn: function (a) { if (mode === 'village') orb += a; else offT[0] = Math.max(-1.1, Math.min(1.1, offT[0] + a * .5)); if (mq.matches || paused) { off = offT.slice(); kick(); } },
+    turn: function (a) { if (mode === 'village') orb += a; else offT[0] = Math.max(-1.1, Math.min(1.1, offT[0] + a * .5)); if (calm() || paused) { off = offT.slice(); kick(); } },
     pause: function (p) { paused = p; kick(); },
     debug: function (m, t) { paused = true; if (m === 'film') { mode = 'film'; ft = t; } else { vt = t; } time = 7 + t; last = 0; frame(0, true); },
     destroy: function () { dead = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); mq.removeEventListener('change', kick); evs.forEach(function (x) { stage.removeEventListener(x[0], x[1]); }); g.kill(); }

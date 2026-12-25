@@ -39,6 +39,23 @@ function targetOf(p: Place): Target {
 /** Долгий пролёт показываем один раз за посещение, потом сразу стоим у озера. */
 let filmSeen = false;
 
+/** Устройство не успевает рисовать движение: до конца посещения показываем готовые кадры. */
+let weak = false;
+
+const calmAsked = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Без видеокарты один кадр рисуется секунды, и страница всё это время не отвечает. */
+let gpu: boolean | undefined;
+function hasGpu(): boolean {
+  if (gpu !== undefined) return gpu;
+  const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+  // не каждый браузер признаётся, что рисует процессором, поэтому смотрим и на название отрисовщика
+  const info = gl?.getExtension('WEBGL_debug_renderer_info');
+  const name = gl ? String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) : '';
+  gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  return (gpu = !!gl && !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name));
+}
+
 /** asleep: читатель экономит трафик, 3D откроется по кнопке. off: 3D нет, остаётся постер. */
 type State = 'waiting' | 'asleep' | 'live' | 'off';
 
@@ -94,7 +111,7 @@ export function HeroLayout() {
 
   useEffect(() => {
     const mq = matchMedia('(prefers-reduced-motion: reduce)');
-    const read = () => setCalm(mq.matches);
+    const read = () => setCalm(mq.matches || weak);
     read();
     mq.addEventListener('change', read);
     return () => mq.removeEventListener('change', read);
@@ -102,6 +119,11 @@ export function HeroLayout() {
 
   useEffect(() => {
     if (typeof WebGL2RenderingContext === 'undefined') {
+      setState('off');
+      return;
+    }
+    // просившим «без движения» рисуется один кадр: это терпимо и без видеокарты
+    if (!calmAsked() && !hasGpu()) {
       setState('off');
       return;
     }
@@ -119,8 +141,13 @@ export function HeroLayout() {
             stage: stage.current!,
             tags: tags.current!,
             ...(filmSeen && { start: 'home' as const }),
+            still: weak,
             on: (mode) => {
               if (mode === 'home') filmSeen = true;
+              if (mode === 'still') {
+                weak = true;
+                setCalm(true);
+              }
               if (mode !== 'lost') return;
               // видеокарта забрала контекст: освобождаем всё и остаёмся с постером
               scene.current?.destroy();
