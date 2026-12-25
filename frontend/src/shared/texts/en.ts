@@ -314,7 +314,7 @@ export const en: Texts = {
   'footer.menu': 'More links',
   'footer.terrain': 'Terrain: NASA SRTM, height exaggerated 2 times. Satellite image:',
   'footer.satellite':
-    '(CC BY 4.0, modified Copernicus Sentinel data). Buildings and roads: © OpenStreetMap contributors, Microsoft, Overture Maps (ODbL), present-day state. Villages: GeoNames (CC BY 4.0), Wikidata (CC0). Roof colours, trees, flowers, snow and clouds are illustrative.',
+    '(modified Copernicus Sentinel data). Buildings and roads: © OpenStreetMap contributors, Microsoft, Overture Maps (ODbL), present-day state. Villages: GeoNames (CC BY 4.0), Wikidata (CC0). Roof colours, trees, flowers, snow and clouds are illustrative.',
 
   'occupation.alim': 'Scholar',
   'occupation.asiq': 'Ashiq',

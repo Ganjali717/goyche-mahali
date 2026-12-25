@@ -15,6 +15,11 @@ export interface Pack {
   b: Uint8Array;
   t: Uint8Array;
 }
+/** Плитки снимка 512x512: уровень 0 это 10 м на точку, уровень 1 это 20 м; дороги: 0 улицы и шоссе, 1 полевые и тропы. */
+export interface Detail {
+  tile(level: number, i: number, j: number): Promise<Uint8Array>;
+  roads(kind: number): Promise<Uint8Array>;
+}
 export interface FlyOptions {
   /** расстояние до цели в км; больше 6 это вид на район */
   r?: number;
@@ -38,6 +43,8 @@ export interface FilmOptions {
   start?: 'home';
   /** сразу готовый кадр без движения; о переходе в этот режим движок сообщает сам: on('still') */
   still?: boolean;
+  /** без него движок рисует только общий снимок края */
+  detail?: Detail;
 }
 export const GL: WebGLContextAttributes;
 export function film(canvas: HTMLCanvasElement, opt: FilmOptions): Promise<Film | null>;

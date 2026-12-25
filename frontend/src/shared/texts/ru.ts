@@ -314,7 +314,7 @@ export const ru: Texts = {
   'footer.menu': 'Дополнительное меню',
   'footer.terrain': 'Рельеф: NASA SRTM, высота увеличена в 2 раза. Спутниковый снимок:',
   'footer.satellite':
-    '(CC BY 4.0, изменённые данные Copernicus Sentinel). Здания и дороги: © участники OpenStreetMap, Microsoft, Overture Maps (ODbL), современное состояние. Сёла: GeoNames (CC BY 4.0), Викиданные (CC0). Цвет крыш, деревья, цветы, снег и облака условные.',
+    '(изменённые данные Copernicus Sentinel). Здания и дороги: © участники OpenStreetMap, Microsoft, Overture Maps (ODbL), современное состояние. Сёла: GeoNames (CC BY 4.0), Викиданные (CC0). Цвет крыш, деревья, цветы, снег и облака условные.',
 
   'occupation.alim': 'Учёный',
   'occupation.asiq': 'Ашыг',

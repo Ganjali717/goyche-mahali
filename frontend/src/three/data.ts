@@ -1,8 +1,10 @@
-import type { Land, Pack } from './engine';
+import type { Detail, Land, Pack } from './engine';
 import manifest from './manifest.json';
 
 export interface Manifest {
-  land: { gx: number; gz: number; relief: string; sat: string; aux: string };
+  land: { gx: number; gz: number; relief: string; sat: string; aux: string; roads: string; tracks: string };
+  /** папка с плитками подробного снимка */
+  detail: string;
   villages: Record<string, string>;
 }
 
@@ -39,6 +41,15 @@ export async function loadLand(signal: AbortSignal): Promise<Land> {
     [relief, sat, aux].map(async (f) => new Uint8Array(await bytes(`/3d/${f}`, signal))),
   );
   return { gx, gz, h: h!, sat: s!, aux: a! };
+}
+
+/** Подробный снимок и дороги. Движок просит их сам, когда камера прилетела; кэширует их браузер. */
+export function detail(signal: AbortSignal): Detail {
+  const get = async (f: string) => new Uint8Array(await bytes(`/3d/${f}`, signal));
+  return {
+    tile: (level, i, j) => get(`${files.detail}/${level}_${i}_${j}.webp`),
+    roads: (kind) => get(kind ? files.land.tracks : files.land.roads),
+  };
 }
 
 export async function loadVillage(scene: string, signal: AbortSignal): Promise<Pack | null> {
