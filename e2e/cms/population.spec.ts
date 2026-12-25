@@ -9,12 +9,7 @@ async function village(api: Api): Promise<Item> {
 const cell = (page: import('@playwright/test').Page, row: number, col: number) =>
   page.locator(`[data-cell="${row}.${col}"]`);
 
-test('население: клавиатура, вставка из Excel, источник всем, сайт, возврат', async ({
-  page,
-  api,
-  context,
-}) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('население: клавиатура, вставка из Excel, источник всем, сайт, возврат', async ({ page, api }) => {
   const v = await village(api);
   const read = async () => (await site<Village>(page, `/villages/${String(v.data.slug)}`)).body.population;
   await page.goto(`/cms/content/village/${v.id}/population`);
@@ -46,11 +41,17 @@ test('население: клавиатура, вставка из Excel, ис�
     { year: 1914, total: 5 },
   ]);
 
-  await page.evaluate(() =>
-    navigator.clipboard.writeText('İl\tCəmi\tKişi\tQadın\n1914\t1 250\t650\t600\n1926\t1.300\n19x9\t7\n'),
-  );
+  const table = 'İl\tCəmi\tKişi\tQadın\n1914\t1 250\t650\t600\n1926\t1.300\n19x9\t7\n';
+  // копируем по-настоящему, клавишами: так буфер работает во всех браузерах и без разрешений
+  await page.evaluate((text) => {
+    const from = document.body.appendChild(document.createElement('textarea'));
+    from.value = text;
+    from.select();
+  }, table);
+  await page.keyboard.press('ControlOrMeta+C');
+  await page.evaluate(() => document.querySelector('body > textarea')!.remove());
   await cell(page, 0, 1).click();
-  await page.keyboard.press('Control+V');
+  await page.keyboard.press('ControlOrMeta+V');
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByRole('status')).toHaveText('Yeni: 1. Dəyişəcək: 1. Səhvdir, yazılmayacaq: 1');
   await dialog.getByRole('button', { name: 'Cədvələ yaz: 2' }).click();

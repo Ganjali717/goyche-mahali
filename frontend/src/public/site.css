@@ -6,7 +6,11 @@
 html[data-big] body {
   zoom: 1.2;
 }
+/* длинное слово или адрес переносится и не распирает страницу; в таблицах слова целые, там своя прокрутка */
 body {
+  overflow-wrap: anywhere;
+}
+table {
   overflow-wrap: break-word;
 }
 #root {

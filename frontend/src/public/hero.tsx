@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type SubmitEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type SubmitEvent } from 'react';
 import { Outlet, useLocation, useMatches, useNavigate } from 'react-router';
 import { localPath } from '../shared/i18n';
 import { norm } from '../shared/norm';
@@ -248,12 +248,20 @@ function VillageSearch() {
     if (focus) input.current?.focus({ preventScroll: true });
   }, [focus]);
 
+  const keys = (v: Api['VillageRef']) =>
+    [fullName(v, site), v.name, v.current, ...v.aliases].filter(Boolean).map(norm);
+  const find = (f: (k: string) => boolean) => site.villages.find((v) => keys(v).some(f));
+
+  // В Safari первый Enter только закрывает список подсказок. Название введено целиком: летим сразу.
+  const enter = (e: KeyboardEvent<HTMLInputElement>) => {
+    const q = norm(e.currentTarget.value);
+    if (e.key !== 'Enter' || e.nativeEvent.isComposing || !q || !find((k) => k === q)) return;
+    e.preventDefault();
+    e.currentTarget.form?.requestSubmit();
+  };
   const search = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const q = norm(input.current!.value);
-    const keys = (v: Api['VillageRef']) =>
-      [fullName(v, site), v.name, v.current, ...v.aliases].filter(Boolean).map(norm);
-    const find = (f: (k: string) => boolean) => site.villages.find((v) => keys(v).some(f));
     const hit = q && (find((k) => k === q) ?? find((k) => k.startsWith(q)) ?? find((k) => k.includes(q)));
     if (hit) void navigate(localPath(lang, `/kend/${hit.slug}`));
     else setMessage(t(q ? 'hero.search.notFound' : 'hero.search.empty'));
@@ -269,6 +277,7 @@ function VillageSearch() {
           id="axtar"
           name="q"
           list="kendadlari"
+          onKeyDown={enter}
           autoComplete="off"
           placeholder={t('hero.search.placeholder')}
         />

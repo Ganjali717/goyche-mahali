@@ -135,6 +135,8 @@ test('крупный шрифт запоминается и приходит с 
     expect(async () => {
       if ((await button.getAttribute('aria-pressed')) !== String(on)) await button.click();
       await expect(button).toHaveAttribute('aria-pressed', String(on), { timeout: 1_000 });
+      // кнопка и сама страница должны говорить одно и то же
+      expect(await page.evaluate(() => document.documentElement.hasAttribute('data-big'))).toBe(on);
     }).toPass();
   await page.goto('/tarix');
   await turn(true);
