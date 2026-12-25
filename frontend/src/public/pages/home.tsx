@@ -1,3 +1,4 @@
+import { Backdrop } from '../backdrop';
 import type { Api } from '../api';
 import { page } from '../page';
 import { useSite } from '../site';
@@ -106,12 +107,19 @@ function Lake() {
   const { t } = useSite();
   return (
     <section id="gol" className="lake">
+      <Backdrop view="gol" />
       <div className="lake-shade">
         <Page className="lake-in">
           <h2>{t('lake.title')}</h2>
           <div>
             <p className="lead">{t('lake.text')}</p>
-            <p className="fine">{t('lake.source')}</p>
+            <p className="fine">
+              {t('lake.source')}
+              <br />
+              {t('lake.photo')}{' '}
+              <a href="https://commons.wikimedia.org/wiki/File:Sevan_Lake_08.jpg">AKB7, Wikimedia Commons</a>,{' '}
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, {t('lake.cropped')}.
+            </p>
           </div>
         </Page>
       </div>

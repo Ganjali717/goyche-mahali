@@ -53,6 +53,8 @@ export const en: Texts = {
     'The mahal lay around the lake and took its name from it. It was one of the largest mahals of the Irevan Khanate.',
   'lake.source': 'Source: S. Əliyeva, «Filologiya məsələləri», 2024, No. 6, p. 316.',
 
+  'lake.photo': 'Photo:',
+  'lake.cropped': 'cropped',
   'people.title': 'People of Göyçə',
   'people.text':
     '{n} well-known {n|Azerbaijani|Azerbaijanis} born in the villages of Göyçə. The list is still growing.',

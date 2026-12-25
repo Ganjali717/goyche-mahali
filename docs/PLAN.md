@@ -147,7 +147,7 @@ PR готов, когда есть код, тесты, зелёный CI, скр
 
 ## 11. Лицензии данных, указать в подвале сайта
 
-NASA SRTM; Copernicus Sentinel-2, снимки лета 2025 и 2026 годов, мозаика собрана нами (`data/scripts/sentinel`; лицензия Copernicus разрешает использование с подписью, готовые мозаики EOX новее 2017 года некоммерческие, их не брать); OpenStreetMap и Overture Maps, включая Microsoft Buildings (ODbL); GeoNames (CC BY 4.0); Vikidata (CC0).
+NASA SRTM; Copernicus Sentinel-2, снимки лета 2025 и 2026 годов, мозаика собрана нами (`data/scripts/sentinel`; лицензия Copernicus разрешает использование с подписью, готовые мозаики EOX новее 2017 года некоммерческие, их не брать); OpenStreetMap и Overture Maps, включая Microsoft Buildings (ODbL); GeoNames (CC BY 4.0); Vikidata (CC0). Фото озера на главной: AKB7, «Sevan Lake 08.jpg», Wikimedia Commons, CC BY-SA 4.0, обрезано; подпись стоит под текстом раздела.
 
 ## 12. Ждут решения Ganjali, работу не останавливают
 

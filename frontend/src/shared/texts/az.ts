@@ -54,6 +54,8 @@ export const az = {
     'Mahal gölün ətrafında yerləşirdi və adını da ondan almışdı. İrəvan xanlığının ən böyük mahallarından biri idi.',
   'lake.source': 'Mənbə: S. Əliyeva, «Filologiya məsələləri», 2024, № 6, s. 316.',
 
+  'lake.photo': 'Foto:',
+  'lake.cropped': 'kəsilib',
   'people.title': 'Göyçənin insanları',
   'people.text': 'Göyçə kəndlərində doğulmuş {n} tanınmış azərbaycanlı. Siyahı tamamlanır.',
   'people.filter.name': 'Ad və ya kənd',
