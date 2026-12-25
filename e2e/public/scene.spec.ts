@@ -116,7 +116,8 @@ test('уход со сцены освобождает контекст, возв
   await sceneReady(page);
   for (let i = 0; i < 2; i++) {
     await page.getByRole('link', { name: 'Tarix', exact: true }).click();
-    await expect(page).toHaveURL('/tarix');
+    // сразу после появления сцены программная отрисовка держит страницу несколько секунд
+    await expect(page).toHaveURL('/tarix', slow);
     await expect.poll(() => page.evaluate(() => window.gl.contexts()), slow).toBe(0);
     await expect(page.locator('canvas')).toHaveCount(0);
     await page.goBack();
