@@ -309,7 +309,7 @@ export const az = {
   'footer.menu': 'Əlavə menyu',
   'footer.terrain': 'Relyef: NASA SRTM, hündürlük 2 dəfə artırılıb. Peyk görüntüsü:',
   'footer.satellite':
-    '(CC BY 4.0, dəyişdirilmiş Copernicus Sentinel məlumatı). Binalar və yollar: © OpenStreetMap iştirakçıları, Microsoft, Overture Maps (ODbL), bugünkü vəziyyət. Kəndlər: GeoNames (CC BY 4.0), Vikidata (CC0). Damların rəngi, ağaclar, çiçəklər, qar və buludlar şərtidir.',
+    '(dəyişdirilmiş Copernicus Sentinel məlumatı). Binalar və yollar: © OpenStreetMap iştirakçıları, Microsoft, Overture Maps (ODbL), bugünkü vəziyyət. Kəndlər: GeoNames (CC BY 4.0), Vikidata (CC0). Damların rəngi, ağaclar, çiçəklər, qar və buludlar şərtidir.',
 
   'occupation.alim': 'Alim',
   'occupation.asiq': 'Aşıq',

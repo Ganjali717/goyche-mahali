@@ -184,7 +184,7 @@ function Footer() {
           )}
         </div>
         <p className="footer-legal">
-          {t('footer.terrain')} <a href="https://cloudless.eox.at">Sentinel-2 cloudless 2017, EOX</a>{' '}
+          {t('footer.terrain')} <a href="https://dataspace.copernicus.eu">Copernicus Sentinel-2, 2025–2026</a>{' '}
           {t('footer.satellite')}
         </p>
       </Page>

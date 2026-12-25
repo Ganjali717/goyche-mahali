@@ -2,7 +2,7 @@
 // манифест src/three/manifest.json и модуль src/three/engine.js. Зачем: docs/adr/0003-3d-data.md.
 //   node scripts/build-3d.mjs
 import { createHash } from 'node:crypto';
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -48,6 +48,18 @@ export function packVillage(v) {
   return Buffer.concat([head, ...parts]);
 }
 
+/** Плитки снимка «уровень_столбец_строка.webp» в папке с общим хешем: 700 имён в манифесте весили бы больше кода сцены. */
+async function saveDetail() {
+  const from = path.join(design, 'detail');
+  const tiles = (await readdir(from)).filter((f) => f.endsWith('.webp')).sort();
+  const hash = createHash('sha256');
+  for (const f of tiles) hash.update(f).update(await readFile(path.join(from, f)));
+  const dir = `detail.${hash.digest('hex').slice(0, 10)}`;
+  await mkdir(path.join(out, dir));
+  for (const f of tiles) await copyFile(path.join(from, f), path.join(out, dir, f));
+  return dir;
+}
+
 async function build() {
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
@@ -67,7 +79,10 @@ async function build() {
       relief: await save('relief', 'bin', bytes('h')),
       sat: await save('sat', 'jpg', bytes('sat')),
       aux: await save('aux', 'jpg', bytes('aux')),
+      roads: await save('roads', 'bin', await readFile(path.join(design, 'engine/roads.bin'))),
+      tracks: await save('tracks', 'bin', await readFile(path.join(design, 'engine/tracks.bin'))),
     },
+    detail: await saveDetail(),
     villages: {},
   };
   const packs = (await readdir(path.join(design, 'packs'))).filter((f) => f.endsWith('.json')).sort();

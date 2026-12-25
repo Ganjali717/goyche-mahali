@@ -1,4 +1,4 @@
-import { loadLand, loadVillage } from './data';
+import { detail, loadLand, loadVillage } from './data';
 import { film, GL, type Film, type FilmOptions } from './engine';
 
 export type { Mode } from './engine';
@@ -43,10 +43,11 @@ async function open(host: HTMLElement, opt: FilmOptions, signal: AbortSignal): P
     gl.getExtension('WEBGL_lose_context')?.loseContext();
     canvas.remove();
   };
+  const rest = new AbortController();
   let g: Film | null;
   try {
     window.GOYCE_DATA = await loadLand(signal);
-    g = await film(canvas, opt);
+    g = await film(canvas, { ...opt, detail: detail(rest.signal) });
   } catch (e) {
     close();
     if (signal.aborted) return null;
@@ -58,13 +59,13 @@ async function open(host: HTMLElement, opt: FilmOptions, signal: AbortSignal): P
     close();
     return null;
   }
-  const scene = wrap(g, canvas);
+  const scene = wrap(g, canvas, rest);
   if (!signal.aborted) return scene;
   scene.destroy();
   return null;
 }
 
-function wrap(g: Film, canvas: HTMLCanvasElement): Scene {
+function wrap(g: Film, canvas: HTMLCanvasElement, rest: AbortController): Scene {
   let load = new AbortController();
   const leave = () => {
     load.abort();
@@ -95,6 +96,7 @@ function wrap(g: Film, canvas: HTMLCanvasElement): Scene {
     destroy() {
       leave();
       g.destroy();
+      rest.abort();
       canvas.remove();
     },
   };
