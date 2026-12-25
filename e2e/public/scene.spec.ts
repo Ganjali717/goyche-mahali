@@ -58,8 +58,25 @@ test('потеря контекста возвращает постер', async 
 test('переходы это перелёты: сцена одна, память не растёт', async ({ page, request, browserName }) => {
   await countGl(page);
   const { villages } = await site(request);
+  // подробный снимок приходит после первого кадра: эталон берём, когда он уже в видеопамяти
+  let tiles = 0;
+  page.on('response', (r) => {
+    if (/\/3d\/detail\.\w+\/1_/.test(r.url())) tiles++;
+  });
   await page.goto('/');
-  await sceneReady(page);
+  const bare = await sceneReady(page).then(() => page.evaluate(() => window.gl.live.Texture!));
+  await expect.poll(() => tiles, slow).toBe(16);
+  let seen = -1;
+  await expect
+    .poll(
+      async () => {
+        const was = seen;
+        seen = await page.evaluate(() => window.gl.live.Texture!);
+        return seen === was && seen >= bare;
+      },
+      { ...slow, intervals: [2000] },
+    )
+    .toBe(true);
   const canvas = await page.locator('.hero-canvas canvas').elementHandle();
   // размер кучи отдаёт только Chromium; объекты видеопамяти считаются везде
   const cdp = browserName === 'chromium' ? await page.context().newCDPSession(page) : null;
@@ -77,10 +94,10 @@ test('переходы это перелёты: сцена одна, памят�
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(`/kend/${slug}`);
     await pack;
-    // ждём, пока дома и снимок села окажутся в видеопамяти
+    // рельеф, снимок и дороги села: ровно три текстуры
     await expect
-      .poll(() => page.evaluate(() => window.gl.live.Texture), { timeout: 30_000 })
-      .toBeGreaterThan(home.Texture!);
+      .poll(() => page.evaluate(() => window.gl.live.Texture), slow)
+      .toBe(home.Texture! + 3);
     const state = await page.evaluate(() => ({ ...window.gl.live }));
     await page.getByRole('link', { name: 'Başqa kənd yaz' }).click();
     await expect(page).toHaveURL('/');
